@@ -1,4 +1,4 @@
-How to install ONKI Light
+How to install Skosmos
 
 # 0. Preparation
 
