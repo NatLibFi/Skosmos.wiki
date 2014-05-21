@@ -1,0 +1,30 @@
+How to configure Skosmos
+
+# Introduction
+
+Skosmos is configured using two files:
+
+  * config.inc sets some general parameters
+  * vocabularies.ttl is used to configure the vocabularies shown in Skosmos
+
+# config.inc
+
+You can start by copying config.inc.dist to config.inc: `cp config.inc.dist config.inc`
+
+Check the settings in config.inc. The comments should describe what each setting does.
+
+# vocabularies.ttl
+
+This is a Turtle file listing all the vocabularies and containing a small SKOS classification that defines the categories shown on the front page of ONKI Light. See [[Vocabularies]] for details.
+
+# about.inc
+
+This file, found under the `view` directory, can be used to set the text shown on the About page. It is interpreted as a Twig template.
+
+# footer.inc
+
+This file, found under the `view` directory, is intended for adding !JavaScript tracking code (e.g. Google Analytics or Piwik) for all HTML pages. It is interpreted as a Twig template.
+
+# left.inc and right.inc
+
+These files, under the `view` directory, can be used to add additional boxes on the front page. They are interpreted as Twig templates. See `left.inc.dist` for an example.
