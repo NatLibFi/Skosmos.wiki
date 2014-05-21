@@ -1,0 +1,23 @@
+Upgrading Skosmos to a newer version
+
+# Generic upgrade notes
+
+The normal upgrade procedure is:
+ 
+* make a backup of your current installation, especially config.inc and vocabularies.ttl
+* upgrade your code to the new version, either:
+  * download a new version and replace the files
+  * switch to the new version tag/branch using `svn switch`
+* migrate (copy) config.inc and vocabularies.ttl to your new installation if necessary, or create new ones (see [Configuration])
+* update dependencies: `php composer.phar update --no-dev`
+  * If you want to do your own development, run unit tests, generate documentation etc., you should omit the `--no-dev` option and Composer will install required packages for development as well.
+  * if Composer asks for your Github username and password, you may have hit the Github API rate limit - see the [Composer documentation](https://getcomposer.org/doc/articles/troubleshooting.md#api-rate-limit-and-oauth-tokens) for details (either give your username/password or use an OAuth token)
+* restart Apache (this will clear gettext and APC caches - reloading is not enough!)
+* see version-specific notes below for more
+
+# Version specific notes
+
+## Upgrading from ONKI Light 0.3 to Skosmos 0.4 (not yet released)
+
+* The LANGUAGES constant in config.inc was changed to the $LANGUAGES variable, which is an array that maps language codes to system locales. If you reuse an old config.inc, be sure to change this (see config.inc.dist for an example). Use `locale -a` to list your available system locales on a `*nix` system.
+* The FEEDBACK_ENVELOPE_SENDER constant in config.inc has been added. Be sure to copy this from config.inc.dist if you reuse an old config.inc file.
