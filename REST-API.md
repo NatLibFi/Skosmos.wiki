@@ -1,10 +1,6 @@
-# REST API version 1 specification
-
-REST API in Skosmos v0.4
-
 # Introduction
 
-This document specifies the REST API in Skosmos v0.4 and earlier versions of ONKI Light.
+This document specifies the REST API (v1) in Skosmos v0.4 and earlier versions of ONKI Light.
 
 **Note**: Not all of this API has yet been implemented! THe missing parts have been labeled as *NOT IMPLEMENTED* in the documentation below.
 
@@ -47,7 +43,11 @@ Returns a list of vocabularies on the server.
 
 The returned object contains a `vocabularies` field containing an array of objects with the following fields:
 
-| uri | required | Relative URI of vocabulary | | id | required | Vocabulary identifier | | title | required | Vocabulary title |
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| uri | required | Relative URI of vocabulary | 
+| id | required | Vocabulary identifier | 
+| title | required | Vocabulary title |
 
 Example: <http://api.finto.fi/rest/v1/vocabularies?lang=en>
 
@@ -85,11 +85,23 @@ Return general information about the vocabulary in JSON-LD format. The returned 
 
 The returned object contains the following fields:
 
-| id | required | ID of vocabulary | | title | required | Title of vocabulary | | defaultLanguage | required | Default language of vocabulary | | languages | required | Array of languages supported by vocabulary | | conceptschemes | required | Array of concept schemes within vocabulary |
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| id | required | ID of vocabulary | 
+| title | required | Title of vocabulary | 
+| defaultLanguage | required | Default language of vocabulary | 
+| languages | required | Array of languages supported by vocabulary | 
+| conceptschemes | required | Array of concept schemes within vocabulary |
 
 Each concept scheme object has the following fields:
 
-| uri | required | Concept scheme URI | | type | required | Type of object (currently always `"skos:ConceptScheme"`) | | label | optional | Label of concept scheme (rdfs:label) | | prefLabel | optional | Preferred label of concept scheme (skos:prefLabel) | | title | optional | Title of concept scheme (dc:title) |
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| uri | required | Concept scheme URI | 
+| type | required | Type of object (currently always `"skos:ConceptScheme"`) | 
+| label | optional | Label of concept scheme (rdfs:label) | 
+| prefLabel | optional | Preferred label of concept scheme (skos:prefLabel) | 
+| title | optional | Title of concept scheme (dc:title) |
 
 Note that depending on how the concept scheme is defined within the vocabulary, it may have zero or more of the fields label, prefLabel and title. Users of this API need to check all three fields if they want to have a human-readable label for the concept scheme.
 
@@ -105,7 +117,11 @@ Return information about the types (classes) of objects contained in the vocabul
 
 The returned object contains a `types` field containing an array of objects with the following fields:
 
-| uri | required | Concept scheme URI | | label | optional | Label of type | | superclass | optional | URI of the superclass type, which this type is an extension/specialization of |
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| uri | required | Concept scheme URI | 
+| label | optional | Label of type | 
+| superclass | optional | URI of the superclass type, which this type is an extension/specialization of |
 
 Example: <http://api.finto.fi/rest/v1/koko/types>
 
@@ -120,7 +136,10 @@ Return the top concepts of the vocabulary in JSON-LD format. If decoded into RDF
 
 The returned object contains a `topconcepts` field containing an array of objects with the following fields:
 
-| uri | required | URI of concept | | label | optional | Label of concept |
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| uri | required | URI of concept | 
+| label | optional | Label of concept |
 
 Example: <http://api.finto.fi/rest/v1/yso/topConcepts?lang=fi>
 
@@ -152,7 +171,14 @@ Returns a list of search results in JSON-LD format. The search is performed as a
 
 The returned object contains a `results` field containing an array of objects with the following fields:
 
-| uri | required | Concept URI | | vocab | required | ID of vocabulary where concept was found | | localname | optional | Local name of concept (last part of URI). Missing if the concept is external to the vocabulary (i.e. not inside vocabulary namespace). | | prefLabel | required | Preferred label of concept | | altLabel | optional | Alternate label of concept, if found via that label | | exvocab | optional | If the concept was external to the vocabulary, the identifier of the real vocabulary where it belongs |
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| uri | required | Concept URI | 
+| vocab | required | ID of vocabulary where concept was found | 
+| localname | optional | Local name of concept (last part of URI). Missing if the concept is external to the vocabulary (i.e. not inside vocabulary namespace). | 
+| prefLabel | required | Preferred label of concept | 
+| altLabel | optional | Alternate label of concept, if found via that label | 
+| exvocab | optional | If the concept was external to the vocabulary, the identifier of the real vocabulary where it belongs |
 
 Example: <http://api.finto.fi/rest/v1/ysa/search?query=cat>*&lang=fi
 
@@ -201,7 +227,10 @@ Returns the preferred label of the requested concept in JSON-LD format. If decod
 
 The returned object contains the following fields:
 
-| uri | required | URI of concept | | prefLabel | required | Preferred label of concept |
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| uri | required | URI of concept | 
+| prefLabel | required | Preferred label of concept |
 
 Example: <http://api.finto.fi/rest/v1/yso/label?uri=http://www.yso.fi/onto/yso/p19378&lang=en>
 
@@ -231,7 +260,10 @@ Returns the broader concepts of the requested concepts in JSON-LD format. If dec
 
 The returned object contains a `broader` field containing an array of objects with the following fields:
 
-| uri | required | URI of concept | | prefLabel | required | Preferred label of concept |
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| uri | required | URI of concept | 
+| prefLabel | required | Preferred label of concept |
 
 Example: <http://api.finto.fi/rest/v1/yso/broader?uri=http://www.yso.fi/onto/yso/p19378&lang=en>
 
@@ -247,7 +279,11 @@ Returns the full transitive broader hierarchy of the requested concepts, all the
 
 The returned object contains a `broaderTransitive` field containing an object having concept URIs as keys and objects with the following fields as values:
 
-| uri | required | URI of concept (same as key) | | prefLabel | required | Preferred label of concept | | broader | optional | Array of concepts (URIs) that are broader concepts of the current concept |
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| uri | required | URI of concept (same as key) | 
+| prefLabel | required | Preferred label of concept | 
+| broader | optional | Array of concepts (URIs) that are broader concepts of the current concept |
 
 Example: <http://api.finto.fi/rest/v1/yso/broaderTransitive?uri=http://www.yso.fi/onto/yso/p19378&lang=en>
 
@@ -262,7 +298,10 @@ Returns the narrower concepts of the requested concepts in JSON-LD format. If de
 
 The returned object contains a `narrower` field containing an array of objects with the following fields:
 
-| uri | required | URI of concept | | prefLabel | required | Preferred label of concept |
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| uri | required | URI of concept | 
+| prefLabel | required | Preferred label of concept |
 
 Example: <http://api.finto.fi/rest/v1/yso/narrower?uri=http://www.yso.fi/onto/yso/p19378&lang=en>
 
@@ -278,7 +317,11 @@ Returns the full transitive broader hierarchy of the requested concepts, all the
 
 The returned object contains a `narrowerTransitive` field containing an object having concept URIs as keys and objects with the following fields as values:
 
-| uri | required | URI of concept (same as key) | | prefLabel | required | Preferred label of concept | | narrower | optional | Array of concepts (URIs) that are narrower concepts of the current concept |
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| uri | required | URI of concept (same as key) | 
+| prefLabel | required | Preferred label of concept | 
+| narrower | optional | Array of concepts (URIs) that are narrower concepts of the current concept |
 
 Example: <http://api.finto.fi/rest/v1/yso/narrowerTransitive?uri=http://www.yso.fi/onto/yso/p19378&lang=en>
 
@@ -301,11 +344,21 @@ Returns a list of concepts in JSON-LD format. If decoded into RDF, the result is
 
 The returned object contains a `broaderTransitive` field containing an object having concept URIs as keys and objects with the following fields as values:
 
-| uri | required | URI of concept | | prefLabel | required | Preferred label of concept | | top | optional | This field is present if the current concept is a toplevel concept in the vocabulary and contains the concept scheme URI | | broader | optional | Broader concepts expressed as an array of concept URIs | | narrower | optional | Narrower concepts expressed as an array of objects (see below). |
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| uri | required | URI of concept | 
+| prefLabel | required | Preferred label of concept | 
+| top | optional | This field is present if the current concept is a toplevel concept in the vocabulary and contains the concept scheme URI | 
+| broader | optional | Broader concepts expressed as an array of concept URIs | 
+| narrower | optional | Narrower concepts expressed as an array of objects (see below). |
 
 The narrower concepts are expressed as objects with the following fields:
 
-| uri | required | URI of concept | | prefLabel | required | Preferred label of concept | | hasChildren | required | Boolean value indicating whether the current concept has children (grandchildren of the requested concept) |
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| uri | required | URI of concept | 
+| prefLabel | required | Preferred label of concept | 
+| hasChildren | required | Boolean value indicating whether the current concept has children (grandchildren of the requested concept) |
 
 Example: <http://api.finto.fi/rest/v1/yso/hierarchy?uri=http://www.yso.fi/onto/yso/p19378&lang=en>
 
@@ -327,7 +380,11 @@ Returns a list of concepts in JSON-LD format. If decoded into RDF, the result is
 
 The returned object contains a `narrower` field containing an array of objects with the following fields:
 
-| uri | required | URI of concept | | prefLabel | required | Preferred label of concept | | hasChildren | required | Boolean value indicating whether the current concept has children (grandchildren of the requested concept) |
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| uri | required | URI of concept | 
+| prefLabel | required | Preferred label of concept | 
+| hasChildren | required | Boolean value indicating whether the current concept has children (grandchildren of the requested concept) |
 
 Example: <http://api.finto.fi/rest/v1/yso/children?uri=http://www.yso.fi/onto/yso/p19378&lang=en>
 
@@ -342,6 +399,9 @@ Returns the related concepts of the requested concept in JSON-LD format. If deco
 
 The returned object contains a `related` field containing an array of objects with the following fields:
 
-| uri | required | URI of concept | | prefLabel | required | Preferred label of concept |
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| uri | required | URI of concept | 
+| prefLabel | required | Preferred label of concept |
 
 Example: <http://api.finto.fi/rest/v1/yso/related?uri=http://www.yso.fi/onto/yso/p19378&lang=en>
