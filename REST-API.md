@@ -57,6 +57,7 @@ Parameters:
 
 * query (required): the term to search for
 * lang (optional): search language, e.g. "en" or "fi"
+* labellang (optional): language of returned labels, e.g. "en" or "fi" (new in Skosmos 0.4)
 * vocab (optional): vocabulary to limit search to, e.g. "yso"
 * type (optional): limit search to concepts of the given type, e.g. 'skos:Concept' or '`[`http://www.yso.fi/onto/ysa-meta/GeographicalConcept`](http://www.yso.fi/onto/ysa-meta/GeographicalConcept)`'
 * parent (optional): limit search to concepts which have the given concept (specified by URI) as parent in their transitive broader hierarchy
