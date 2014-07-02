@@ -10,7 +10,7 @@ Translations are best edited using [Poedit](http://www.poedit.net/).
 
 * Install Poedit in Debian/Ubuntu: `apt-get install poedit`
 * Install [Twig Gettext Extractor](https://github.com/umpirsky/Twig-Gettext-Extractor) to let Poedit parse translatable strings from Twig templates.
-  * Install it using Composer by running this command in the root of the ONKI Light code repository: `php composer.phar install`
+  * Install it using Composer by running this command in the root of the Skosmos code repository: `php composer.phar install`
 * Set up Poedit to use the extractor following the installation instructions on the Twig Gettext Extractor home page, except use `tools/twig-gettext-extractor` as the path because we need to use our customized version of this script due to our custom Twig filters.
 
 In Poedit, you can then update the catalog (i.e. extract all translatable strings), edit the translations for each language, and save the results.
