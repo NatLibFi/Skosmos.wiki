@@ -8,7 +8,7 @@ Vocabularies are managed in the RDF store accessed by Skosmos via SPARQL. The av
 
 ## Providing vocabularies as SKOS
 
-The vocabulary needs to be expressed using SKOS in order to publish it via ONKI Light. It is recommended that you preprocess your vocabularies using the [Skosify](http://code.google.com/p/skosify) tool. This will ensure, e.g., that the `broader/narrower` relations work in both directions and `related` relationships are symmetric. Also Skosify will report and try to correct lots of potential problems in SKOS vocabularies. It may also be used to convert non-SKOS RDF data into SKOS. See the Skosify wiki for details.
+The vocabulary needs to be expressed using SKOS in order to publish it via Skosmos. It is recommended that you preprocess your vocabularies using the [Skosify](http://code.google.com/p/skosify) tool. This will ensure, e.g., that the `broader/narrower` relations work in both directions and `related` relationships are symmetric. Also Skosify will report and try to correct lots of potential problems in SKOS vocabularies. It may also be used to convert non-SKOS RDF data into SKOS. See the Skosify wiki for details.
 
 ## Putting vocabularies into the RDF store
 
@@ -22,7 +22,7 @@ Example of adding a vocabulary into a specific named graph in Fuseki via s-put:
 
 The vocabularies to show in Skosmos are configured in the file \`vocabularies.ttl\` which is an RDF file in Turtle syntax. You can copy the \`vocabularies.ttl.dist\` file as your starting point, as it contains many examples of vocabularies.
 
-Each vocabulary is expressed as a onki:Vocabulary instance (subclass of void:Dataset). The localname of the instance determines the vocabulary identifier used within ONKI Light (e.g. as part of URLs). The vocabulary instance may have the following properties:
+Each vocabulary is expressed as a skosmos:Vocabulary instance (subclass of void:Dataset). The localname of the instance determines the vocabulary identifier used within Skosmos (e.g. as part of URLs). The vocabulary instance may have the following properties:
 
 Property | Required? | Description
 -------- | --------- | --------------------------------------------------
