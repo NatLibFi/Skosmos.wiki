@@ -21,3 +21,6 @@ The normal upgrade procedure is:
 
 * The LANGUAGES constant in config.inc was changed to the $LANGUAGES variable, which is an array that maps language codes to system locales. If you reuse an old config.inc, be sure to change this (see config.inc.dist for an example). Use `locale -a` to list your available system locales on a `*nix` system.
 * The FEEDBACK_ENVELOPE_SENDER and CUSTOM_CSS constants in config.inc have been added. Be sure to copy these from config.inc.dist if you reuse an old config.inc file.
+* The vocabularies.ttl file now uses a skosmos: namespace instead of the old onki: namespace. If you reuse an old vocabularies.ttl file, you should perform these changes:
+    * Replace the line `@prefix onki: <http://schema.onki.fi/onki#> .` with `@prefix skosmos: <http://purl.org/net/skosmos#> .`
+    * Replace all occurrences of `onki:` with `skosmos:`
