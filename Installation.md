@@ -6,7 +6,7 @@ The rest of this document assumes you have a Linux machine with Apache and PHP a
 
 Make sure that Apache works and that PHP is enabled. If you have just installed PHP, you may need to restart Apache.
 
-You will also need a SPARQL endpoint with SKOS vocabulary data. See [[InstallFusekiJenaText]] for instructions on installing Fuseki with the jena-text extension for this purpose. Alternatively, you can use the Bigdata store (see [[InstallBigdata]]) or any other SPARQL 1.1 compliant RDF store).
+You will also need a SPARQL endpoint with SKOS vocabulary data. See [[InstallFusekiJenaText]] for instructions on installing Fuseki with the jena-text extension for this purpose. Alternatively, you can use  any other SPARQL 1.1 compliant RDF store, but performance will likely not be very good with large vocabularies since there is no text index support with generic SPARQL 1.1.
 
 # 1. Get the code
 
