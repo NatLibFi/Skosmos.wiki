@@ -63,6 +63,8 @@ Now you should be able to access the front page of Skosmos using the URL http://
 
 The default PHP configuration provided by your distribution is probably fine for Skosmos, but you may want to check php.ini anyway.
 
+You can get a performance boost for Skosmos by installing the APC extension, e.g. the Debian/Ubuntu package php-apc, but this is not required.
+
 # 5. Configure Skosmos
 
 See [[Configuration]] for details.
