@@ -2,7 +2,7 @@ How to install Skosmos
 
 # 0. Preparation
 
-The rest of this document assumes you have a Linux machine with Apache and PHP already installed. This guide works with at least Ubuntu 12.04 and RHEL6.
+The rest of this document assumes you have a Linux machine with Apache and PHP already installed. This guide works with at least Ubuntu 12.04 and RHEL6/CentOS6.
 
 Make sure that Apache works and that PHP is enabled. If you have just installed PHP, you may need to restart Apache.
 
