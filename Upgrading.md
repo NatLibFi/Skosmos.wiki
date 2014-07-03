@@ -17,7 +17,7 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
-## Upgrading from ONKI Light 0.3 to Skosmos 0.4 (not yet released)
+## From ONKI Light 0.3 to Skosmos 0.4
 
 * The LANGUAGES constant in config.inc was changed to the $LANGUAGES variable, which is an array that maps language codes to system locales. If you reuse an old config.inc, be sure to change this (see config.inc.dist for an example). Use `locale -a` to list your available system locales on a `*nix` system.
 * The FEEDBACK_ENVELOPE_SENDER and CUSTOM_CSS constants in config.inc have been added. Be sure to copy these from config.inc.dist if you reuse an old config.inc file.
