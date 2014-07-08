@@ -10,8 +10,8 @@ The Skosmos REST API is a read-only interface to the data stored in the vocabula
 
 The URL namespace is the URL of the Skosmos instance, e.g.
 
-* [http://api.finto.fi](http://api.finto.fi) (at the National Library of Finland)
-* [http://light.onki.fi](http://light.onki.fi) (at the !SeCo research group, as of 2014-05-21 running ONKI Light 0.3)
+* [http://api.finto.fi](http://api.finto.fi) (at the National Library of Finland, running the latest Skosmos release)
+* [http://light.onki.fi](http://light.onki.fi) (at the !SeCo research group, as of 2014-07-08 running Skosmos 0.4)
 
 REST URLs begin with `/rest/v1`.
 
@@ -37,7 +37,7 @@ The API supports the JSONP convention of appending a `callback` parameter to any
 
 Parameters:
 
-* lang (required): language of labels, e.g. "en" or "fi"
+* lang (required): language of labels, e.g. "en" or "fi"
 
 Returns a list of vocabularies on the server.
 
@@ -55,13 +55,13 @@ Example: <http://api.finto.fi/rest/v1/vocabularies?lang=en>
 
 Parameters:
 
-* query (required): the term to search for
-* lang (optional): search language, e.g. "en" or "fi"
+* query (required): the term to search for
+* lang (optional): search language, e.g. "en" or "fi"
 * labellang (optional): language of returned labels, e.g. "en" or "fi" (new in Skosmos 0.4)
-* vocab (optional): vocabulary to limit search to, e.g. "yso"
-* type (optional): limit search to concepts of the given type, e.g. 'skos:Concept' or '`[`http://www.yso.fi/onto/ysa-meta/GeographicalConcept`](http://www.yso.fi/onto/ysa-meta/GeographicalConcept)`'
-* parent (optional): limit search to concepts which have the given concept (specified by URI) as parent in their transitive broader hierarchy
-* group (optional): limit search to concepts in the given group (specified by URI)
+* vocab (optional): vocabulary to limit search to, e.g. "yso"
+* type (optional): limit search to concepts of the given type, e.g. 'skos:Concept' or '`[`http://www.yso.fi/onto/ysa-meta/GeographicalConcept`](http://www.yso.fi/onto/ysa-meta/GeographicalConcept)`'
+* parent (optional): limit search to concepts which have the given concept (specified by URI) as parent in their transitive broader hierarchy
+* group (optional): limit search to concepts in the given group (specified by URI)
 
 Returns a list of search results in JSON-LD format. If decoded into RDF, the result is a vocabulary fragment expressed as SKOS. See the [RESTv1#/_<vocid>_/search vocabulary-specific search method] below for more details on the query language and the result format.
 
@@ -75,14 +75,14 @@ These methods exist on a single vocabulary. The URL starts with `/rest/<vocid>/`
 
 Parameters:
 
-* lang (optional): language of labels, e.g. "en" or "fi". If not given, the default language of the vocabulary will be used.
+* lang (optional): language of labels, e.g. "en" or "fi". If not given, the default language of the vocabulary will be used.
 
 Return general information about the vocabulary in JSON-LD format. The returned information includes:
 
-* vocabulary identifier and label
-* included languages
-* default language
-* concept schemes
+* vocabulary identifier and label
+* included languages
+* default language
+* concept schemes
 
 The returned object contains the following fields:
 
@@ -112,7 +112,7 @@ Example: <http://api.finto.fi/rest/v1/yso/>
 
 Parameters:
 
-* lang (optional): language of labels, e.g. "en" or "fi". If not given, the default language of the vocabulary will be used.
+* lang (optional): language of labels, e.g. "en" or "fi". If not given, the default language of the vocabulary will be used.
 
 Return information about the types (classes) of objects contained in the vocabulary, including possible subclasses of SKOS Concept, Collection and other standard classes, in JSON-LD format.
 
@@ -130,8 +130,8 @@ Example: <http://api.finto.fi/rest/v1/koko/types>
 
 Parameters:
 
-* lang (optional): language of labels, e.g. "en" or "fi"
-* scheme (optional): concept scheme whose top concepts to return. If not given, the default concept scheme of the vocabulary will be used.
+* lang (optional): language of labels, e.g. "en" or "fi"
+* scheme (optional): concept scheme whose top concepts to return. If not given, the default concept scheme of the vocabulary will be used.
 
 Return the top concepts of the vocabulary in JSON-LD format. If decoded into RDF, the result is a vocabulary fragment expressed as SKOS.
 
@@ -148,7 +148,7 @@ Example: <http://api.finto.fi/rest/v1/yso/topConcepts?lang=fi>
 
 Parameters:
 
-* format (optional): the MIME type of the serialization format, e.g. "text/turtle" or "application/rdf+xml" **NOT IMPLEMENTED**
+* format (optional): the MIME type of the serialization format, e.g. "text/turtle" or "application/rdf+xml" **NOT IMPLEMENTED**
 
 Returns the RDF data of the vocabulary. If the format is not specified, HTTP content negotiation (based on the Accept header) is used to determine a suitable serialization format.
 
@@ -160,13 +160,13 @@ Example: <http://api.finto.fi/rest/v1/yso/data>
 
 Parameters:
 
-* query (mandatory): the term to search for
-* lang (optional): search language, e.g. "en" or "fi"
-* type (optional): limit search to concepts of the given type, e.g. 'skos:Concept' or `http://www.yso.fi/onto/ysa-meta/GeographicalConcept`
-* parent (optional): limit search to concepts which have the given concept (specified by URI) as parent in their transitive broader hierarchy
-* group (optional): limit search to concepts in the given group (specified by URI)
-* maxhits (optional): Maximum number of results to return. If not given, maxhits will default to 100. (default settable in config.inc)
-* offset (optional): offset where to start in the result set, useful for paging the result. If not given, defaults to 0.
+* query (mandatory): the term to search for
+* lang (optional): search language, e.g. "en" or "fi"
+* type (optional): limit search to concepts of the given type, e.g. 'skos:Concept' or `http://www.yso.fi/onto/ysa-meta/GeographicalConcept`
+* parent (optional): limit search to concepts which have the given concept (specified by URI) as parent in their transitive broader hierarchy
+* group (optional): limit search to concepts in the given group (specified by URI)
+* maxhits (optional): Maximum number of results to return. If not given, maxhits will default to 100. (default settable in config.inc)
+* offset (optional): offset where to start in the result set, useful for paging the result. If not given, defaults to 0.
 
 Returns a list of search results in JSON-LD format. The search is performed as a case-insensitive pattern, where an asterisk (`*`) may be used as wildcard. E.g. `"cat*"` may return results such as "CATCH-22" and "categorization". If decoded into RDF, the result is a vocabulary fragment expressed as SKOS.
 
@@ -187,19 +187,19 @@ Example: <http://api.finto.fi/rest/v1/ysa/search?query=cat>*&lang=fi
 
 Parameters:
 
-* label (required): label to look up in the vocabulary, e.g. "cat"
-* lang (optional): search language, e.g. "en" or "fi"
+* label (required): label to look up in the vocabulary, e.g. "cat"
+* lang (optional): search language, e.g. "en" or "fi"
 
 If the lang parameter is given, only labels in the requested language are considered when matching. Otherwise, labels in any language are considered.
 
 The search is performed as a label match with the following precedence:
 
-1. exact match on preferred label
-2. case-insensitive match on preferred label
-3. exact match on alternate label
-4. case-insensitive match on alternate label
-5. exact match on hidden label **NOT IMPLEMENTED**
-6. case-insensitive match on hidden label **NOT IMPLEMENTED**
+1. exact match on preferred label
+2. case-insensitive match on preferred label
+3. exact match on alternate label
+4. case-insensitive match on alternate label
+5. exact match on hidden label **NOT IMPLEMENTED**
+6. case-insensitive match on hidden label **NOT IMPLEMENTED**
 
 If no match is found, a 404 Not Found HTTP error code will be returned instead.
 
@@ -219,8 +219,8 @@ These methods exist for single concepts. Each takes a `uri` parameter specifying
 
 Parameters:
 
-* uri (mandatory): URI of the concept whose label to return
-* lang (optional): Language of labels. If not given, the label is returned in the default language of the vocabulary.
+* uri (mandatory): URI of the concept whose label to return
+* lang (optional): Language of labels. If not given, the label is returned in the default language of the vocabulary.
 
 **NOTE:** Introduced in ONKI Light v0.2.
 
@@ -239,8 +239,8 @@ Example: <http://api.finto.fi/rest/v1/yso/label?uri=http://www.yso.fi/onto/yso/p
 
 Parameters:
 
-* uri (mandatory): URI of the concept whose data to return
-* format (optional): the MIME type of the serialization format, e.g. "text/turtle" or "application/rdf+xml"
+* uri (mandatory): URI of the concept whose data to return
+* format (optional): the MIME type of the serialization format, e.g. "text/turtle" or "application/rdf+xml"
 
 Returns the RDF data of the requested concept. If the format is not specified, HTTP content negotiation (based on the Accept header) is used to determine a suitable serialization format.
 
@@ -254,8 +254,8 @@ Example: <http://api.finto.fi/rest/v1/yso/data?uri=http://www.yso.fi/onto/yso/p2
 
 Parameters:
 
-* uri (mandatory): URI of the concept whose hierarchy to return
-* lang (optional): Language of labels. If not given, labels are returned in the default language of the vocabulary.
+* uri (mandatory): URI of the concept whose hierarchy to return
+* lang (optional): Language of labels. If not given, labels are returned in the default language of the vocabulary.
 
 Returns the broader concepts of the requested concepts in JSON-LD format. If decoded into RDF, the result is a vocabulary fragment expressed as SKOS.
 
@@ -272,9 +272,9 @@ Example: <http://api.finto.fi/rest/v1/yso/broader?uri=http://www.yso.fi/onto/yso
 
 Parameters:
 
-* uri (mandatory): URI of the concept whose hierarchy to return
-* lang (optional): Language of labels. If not given, labels are returned in the default language of the vocabulary.
-* limit (optional): Maximum number of results to return. If not given, limit will default to 1000.
+* uri (mandatory): URI of the concept whose hierarchy to return
+* lang (optional): Language of labels. If not given, labels are returned in the default language of the vocabulary.
+* limit (optional): Maximum number of results to return. If not given, limit will default to 1000.
 
 Returns the full transitive broader hierarchy of the requested concepts, all the way up to top-level concepts, in JSON-LD format. If decoded into RDF, the result is a vocabulary fragment expressed as SKOS.
 
@@ -292,8 +292,8 @@ Example: <http://api.finto.fi/rest/v1/yso/broaderTransitive?uri=http://www.yso.f
 
 Parameters:
 
-* uri (mandatory): URI of the concept whose hierarchy to return
-* lang (optional): Language of labels. If not given, labels are returned in the default language of the vocabulary.
+* uri (mandatory): URI of the concept whose hierarchy to return
+* lang (optional): Language of labels. If not given, labels are returned in the default language of the vocabulary.
 
 Returns the narrower concepts of the requested concepts in JSON-LD format. If decoded into RDF, the result is a vocabulary fragment expressed as SKOS.
 
@@ -310,9 +310,9 @@ Example: <http://api.finto.fi/rest/v1/yso/narrower?uri=http://www.yso.fi/onto/ys
 
 Parameters:
 
-* uri (mandatory): URI of the concept whose hierarchy to return
-* lang (optional): Language of labels. If not given, labels are returned in the default language of the vocabulary.
-* limit (optional): Maximum number of results to return. If not given, limit will default to 1000. (default settable in config.inc)
+* uri (mandatory): URI of the concept whose hierarchy to return
+* lang (optional): Language of labels. If not given, labels are returned in the default language of the vocabulary.
+* limit (optional): Maximum number of results to return. If not given, limit will default to 1000. (default settable in config.inc)
 
 Returns the full transitive broader hierarchy of the requested concepts, all the way up to top-level concepts, in JSON-LD format. If decoded into RDF, the result is a vocabulary fragment expressed as SKOS.
 
@@ -330,16 +330,16 @@ Example: <http://api.finto.fi/rest/v1/yso/narrowerTransitive?uri=http://www.yso.
 
 Parameters:
 
-* uri (mandatory): URI of the concept whose hierarchy to return
-* lang (optional): Language of labels. If not given, labels in all languages are returned.
+* uri (mandatory): URI of the concept whose hierarchy to return
+* lang (optional): Language of labels. If not given, labels in all languages are returned.
 
 Returns the hierarchical context of the requested concept. The hierarchy is intended to be used in a hierarchical display and contains the following information:
 
-1. the requested concept
-2. the transitive path leading to top-level concepts through skos:broader relationships
-3. narrower concepts one level down from all concepts mentioned in items 1 and 2
-4. preferred labels of all concepts mentioned in items 1, 2 and 3
-5. for leaf concepts (i.e., those mentioned in item 3), a boolean value indicating whether they have narrower concepts
+1. the requested concept
+2. the transitive path leading to top-level concepts through skos:broader relationships
+3. narrower concepts one level down from all concepts mentioned in items 1 and 2
+4. preferred labels of all concepts mentioned in items 1, 2 and 3
+5. for leaf concepts (i.e., those mentioned in item 3), a boolean value indicating whether they have narrower concepts
 
 Returns a list of concepts in JSON-LD format. If decoded into RDF, the result is a vocabulary fragment expressed as SKOS.
 
@@ -367,15 +367,15 @@ Example: <http://api.finto.fi/rest/v1/yso/hierarchy?uri=http://www.yso.fi/onto/y
 
 Parameters:
 
-* uri (mandatory): URI of the concept whose children to return
-* lang (optional): Language of labels. If not given, labels in all languages are returned.
+* uri (mandatory): URI of the concept whose children to return
+* lang (optional): Language of labels. If not given, labels in all languages are returned.
 
 Returns the children of the requested concept. The data is intended to be used in a hierarchical display and contains the following information:
 
-1. the requested concept
-2. narrower concepts one level down from the requested concept
-3. preferred labels of all concepts mentioned in items 1 and 2
-4. for leaf concepts (i.e., those mentioned in item 2), a boolean value indicating whether they have narrower concepts
+1. the requested concept
+2. narrower concepts one level down from the requested concept
+3. preferred labels of all concepts mentioned in items 1 and 2
+4. for leaf concepts (i.e., those mentioned in item 2), a boolean value indicating whether they have narrower concepts
 
 Returns a list of concepts in JSON-LD format. If decoded into RDF, the result is a vocabulary fragment expressed as SKOS.
 
@@ -393,8 +393,8 @@ Example: <http://api.finto.fi/rest/v1/yso/children?uri=http://www.yso.fi/onto/ys
 
 Parameters:
 
-* uri (mandatory): URI of the concept whose related concepts to return
-* lang (optional): Language of labels. If not given, labels in all languages are returned.
+* uri (mandatory): URI of the concept whose related concepts to return
+* lang (optional): Language of labels. If not given, labels in all languages are returned.
 
 Returns the related concepts of the requested concept in JSON-LD format. If decoded into RDF, the result is a vocabulary fragment expressed as SKOS.
 
