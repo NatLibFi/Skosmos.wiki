@@ -17,6 +17,10 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 0.4 to 0.5 (not yet released)
+
+* Skosmos 0.5 requires Jena Fuseki 1.1.0 if you use the JenaText index. In this version of Fuseki, text searches support leading wildcards (e.g. '*ism') and Skosmos make use of this to optimize suffix queries. You should upgrade to Fuseki 1.1.0 before attempting to use Skosmos 0.5. There is no need to rebuild TDB or the jena-text index.
+
 ## From ONKI Light 0.3 to Skosmos 0.4
 
 * The LANGUAGES constant in config.inc was changed to the $LANGUAGES variable, which is an array that maps language codes to system locales. If you reuse an old config.inc, be sure to change this (see config.inc.dist for an example). Use `locale -a` to list your available system locales on a `*nix` system.
