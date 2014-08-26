@@ -65,7 +65,7 @@ Parameters:
 
 Returns a list of search results in JSON-LD format. If decoded into RDF, the result is a vocabulary fragment expressed as SKOS. See the [RESTv1#/_<vocid>_/search vocabulary-specific search method] below for more details on the query language and the result format.
 
-Example: <http://api.finto.fi/rest/v1/search?query=cat&lang=en>
+Example: <http://api.finto.fi/rest/v1/search?query=cat*&lang=en>
 
 # Vocabulary-specific methods
 
