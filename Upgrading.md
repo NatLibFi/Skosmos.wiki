@@ -17,7 +17,7 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
-## From Skosmos 0.4 to 0.5 (not yet released)
+## From Skosmos 0.4.x to 0.5
 
 * Skosmos 0.5 requires Jena Fuseki 1.1.0 if you use the JenaText index. In this version of Fuseki, text searches support leading wildcards (e.g. '*ism') and Skosmos make use of this to optimize suffix queries. You should upgrade to Fuseki 1.1.0 before attempting to use Skosmos 0.5. There is no need to rebuild TDB or the jena-text index.
   * you may want to use Fuseki 1.1.1-SNAPSHOT from 2014-09-17 or later if you have supplementary Unicode characters in your data (e.g. in Lexvo.org data); see [issue #76](https://github.com/NatLibFi/Skosmos/issues/76) and [JENA-785](https://issues.apache.org/jira/browse/JENA-785) for details.
