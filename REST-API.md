@@ -67,6 +67,19 @@ Returns a list of search results in JSON-LD format. If decoded into RDF, the res
 
 Example: <http://api.finto.fi/rest/v1/search?query=cat*&lang=en>
 
+## /data
+
+Parameters:
+
+* uri (mandatory): URI of the concept whose data to return
+* format (optional): the MIME type of the serialization format, e.g. "text/turtle" or "application/rdf+xml"
+
+Returns the RDF data of the requested concept from all vocabularies merged together. If the format is not specified, HTTP content negotiation (based on the Accept header) is used to determine a suitable serialization format.
+
+Example: <http://api.finto.fi/rest/v1/data?uri=http://www.yso.fi/onto/yso/p21639>
+
+**NOTE:** Introduced in Skosmos v0.5.
+
 # Vocabulary-specific methods
 
 These methods exist on a single vocabulary. The URL starts with `/rest/<vocid>/` where `<vocid>` is the vocabulary identifier.
