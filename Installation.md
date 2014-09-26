@@ -64,11 +64,13 @@ Now you should be able to access the front page of Skosmos using the URL http://
 
 # 4. Configure PHP
 
-The default PHP configuration provided by your distribution is probably fine for Skosmos, but you may want to check php.ini anyway.
+The default PHP configuration provided by your distribution is probably fine for Skosmos, but you may want to check `php.ini` anyway. Here are some things to check:
 
-If you use vocabularies, such as Lexvo, that link to DBpedia or other resources with potentially a large number of triples, you may need to adjust the memory_limit setting in php.ini (see [issue #98](https://github.com/NatLibFi/Skosmos/issues/98)). The default is usually 128M but the recommended setting is 256M.
+* Make sure you have the `date.timezone` setting configured, otherwise you may get errors displaying date values.
 
-You can get a performance boost for Skosmos by installing the APC extension, e.g. the Debian/Ubuntu package php-apc, but this is not required.
+* If you use vocabularies, such as Lexvo, that link to DBpedia or other resources with potentially a large number of triples, you may need to adjust the `memory_limit` setting (see [issue #98](https://github.com/NatLibFi/Skosmos/issues/98)). The default is usually 128M but the recommended setting is 256M.
+
+* You can get a performance boost for Skosmos by installing the APC extension, e.g. the Debian/Ubuntu package php-apc, but this is not required.
 
 # 5. Configure Skosmos
 
