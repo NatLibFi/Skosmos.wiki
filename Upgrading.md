@@ -23,6 +23,7 @@ The normal upgrade procedure is:
   * you may want to use Fuseki 1.1.1-SNAPSHOT from 2014-09-17 or later if you have supplementary Unicode characters in your data (e.g. in Lexvo.org data); see [issue #76](https://github.com/NatLibFi/Skosmos/issues/76) and [JENA-785](https://issues.apache.org/jira/browse/JENA-785) for details.
 * it's recommended that you assign short names to your vocabularies using the skosmos:shortName property in vocabularies.ttl; otherwise, your vocabulary id's will be used as short names in the user interface. See wiki page on [vocabularies.ttl](https://github.com/NatLibFi/Skosmos/wiki/Vocabularies#vocabulary-configuration-vocabulariesttl) for details.
 * Skosmos now loads external Linked Data resources if you have mapping relationships in your vocabularies. Some external resources can be large (e.g. DBpedia concepts) and you may need to increase the PHP memory_limit setting to 256M (see [issue #98](https://github.com/NatLibFi/Skosmos/issues/98)).
+* be sure to configure your PHP date.timezone setting, otherwise you may get errors when displaying date values
 
 ## From ONKI Light 0.3 to Skosmos 0.4
 
