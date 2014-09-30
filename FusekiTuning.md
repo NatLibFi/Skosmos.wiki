@@ -2,7 +2,7 @@ If you use Fuseki (with Skosmos or otherwise) in a production system, it can be 
 
 ## Setting JVM memory usage limits
 
-By default, the Fuseki startup script sets the JVM option -Xmx1200M, i.e. allocates up to 1.2GB memory for the Fuseki process. This can be a bit low and may cause Fuseki to run out of memory. The amount of memory required also depends on the number of requests performed in parallel, so if you are low on memory, it makes sense to aggressively limit the number of Jetty threads (see below).
+By default, the Fuseki startup script sets the JVM option -Xmx1200M, i.e. allocates up to 1.2GB heap memory for the Fuseki process. This can be a bit low and may cause Fuseki to run out of memory, or at least starting to use inordinate amounts of CPU for garbage collection. The amount of memory required also depends on the number of requests performed in parallel, so if you are low on memory, it makes sense to aggressively limit the number of Jetty threads (see below).
 
 You can adjust the -Xmx setting either by editing the startup script or by setting the JVM_ARGS environment variable.
 
@@ -12,9 +12,9 @@ Finto.fi uses -Xmx8G on a machine with 16GB of memory, with the Jetty thread poo
 
 If there are lots of parallel requests, Fuseki easily gets overwhelmed, eats too much memory and the JVM GC starts thrashing. By default, there is no limit on the number of parallel requests in Jetty (the servlet container for Fuseki). Also the queue for incoming requests has no upper limit, so even when the situation starts clearing up there may be a long backlog of requests to process. See the [Jetty thread pool tuning documentation](http://wiki.eclipse.org/Jetty/Howto/High_Load#Thread_Pool) for more information.
 
-Fuseki can use a custom Jetty configuration (using the --jetty-config=jetty.xml parameter) where limits can be set on the thread count and the queue size for waiting requests. A Jetty thread count close to the number of CPU cores in the system makes the most sense - queries are generally CPU bound as the TDB database usually fits in disk cache. Anything above that will generally just increase Fuseki memory consumption with no improvement in performance.
+Fuseki can use a custom Jetty configuration (using the --jetty-config=jetty.xml parameter) where limits can be set on the thread count and the queue size for waiting requests. A Jetty thread count close to the number of CPU cores in the system makes the most sense - queries are generally CPU bound as the TDB database usually fits in disk cache. A thread count significantly above the number of CPU cores will generally just increase Fuseki memory consumption with no improvement in performance.
 
-This custom jetty.xml configuration sets the thread count to between 4  and 6 and the size of the request queue to 100:
+This custom jetty.xml configuration sets the thread count to between 4 and 6 and the size of the request queue to 100:
 
 ```xml
 <?xml version="1.0"?>
