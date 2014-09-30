@@ -1,6 +1,6 @@
 If you use Fuseki (with Skosmos or otherwise) in a production system, it can be useful to tune it for better performance and resilience. This page contains tips and advice for Fuseki tuning.
 
-## Setting JVM memory usage limits
+# Setting JVM memory usage limits
 
 By default, the Fuseki startup script sets the JVM option -Xmx1200M, i.e. allocates up to 1.2GB heap memory for the Fuseki process. This can be a bit low and may cause Fuseki to run out of memory, or at least starting to use inordinate amounts of CPU for garbage collection. The amount of memory required also depends on the number of requests performed in parallel, so if you are low on memory, it makes sense to aggressively limit the number of Jetty threads (see below).
 
@@ -8,7 +8,7 @@ You can adjust the -Xmx setting either by editing the startup script or by setti
 
 Finto.fi uses -Xmx8G on a machine with 16GB of memory, with the Jetty thread pool set to 4-6 threads.
 
-## Tuning Jetty 
+# Tuning Jetty 
 
 If there are lots of parallel requests, Fuseki easily gets overwhelmed, eats too much memory and the JVM GC starts thrashing. By default, there is no limit on the number of parallel requests in Jetty (the servlet container for Fuseki). Also the queue for incoming requests has no upper limit, so even when the situation starts clearing up there may be a long backlog of requests to process. See the [Jetty thread pool tuning documentation](http://wiki.eclipse.org/Jetty/Howto/High_Load#Thread_Pool) for more information.
 
@@ -63,6 +63,6 @@ This custom jetty.xml configuration sets the thread count to between 4 and 6 and
 </Configure>
 ```
 
-## HTTP caching
+# HTTP caching
 
 Using a caching reverse proxy (e.g. Varnish or nginx) is recommended, either in front of Skosmos, in front of the SPARQL endpoint, or both. Most SPARQL queries performed by Skosmos are HTTP GET requests, which are easily cached.
