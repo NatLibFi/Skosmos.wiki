@@ -14,7 +14,6 @@ You will need:
 
 * Unpack the Fuseki distribution: `tar xzf jena-fuseki-*-distribution.tar.gz`
 * `cd jena-fuseki-*-SNAPSHOT`
-* (optional, in order to use s-put and other scripts:) `chmod 755 s-*`
 
 If all went well, you should be able to test Fuseki by running `./fuseki-server --mem /ds`
 
