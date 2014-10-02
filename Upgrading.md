@@ -17,6 +17,10 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 0.5.x to 0.6
+
+* Skosmos 0.6 requires Jena Fuseki 1.1.1 if you use the JenaText index. In this version of Fuseki we can make use of the LowerCaseKeywordAnalyzer to provide even faster text search. You will also need to change the Fuseki configuration and rebuild the text index. See the [[InstallFusekiJenaText]] page for details about the new text index configuration.
+
 ## From Skosmos 0.4.x to 0.5
 
 * Skosmos 0.5 requires Jena Fuseki 1.1.0 if you use the JenaText index. In this version of Fuseki, text searches support leading wildcards (e.g. '*ism') and Skosmos make use of this to optimize suffix queries. You should upgrade to Fuseki 1.1.0 before attempting to use Skosmos 0.5. There is no need to rebuild TDB or the jena-text index.
