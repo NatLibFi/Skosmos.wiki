@@ -133,6 +133,9 @@ NOTE: Starting with Skosmos 0.6, the required text index configuration has chang
 
 Save this as jena-text-config.ttl and now you can run Fuseki with `./fuseki-server --config jena-text-config.ttl`
 
+In order to get fuseki to use this config file by default, add the following line to /etc/environment:
+FUSEKI_CONF="/actual/full/path/goes/here/jena-text-config.ttl"
+
 # Tuning
 
 See [[FusekiTuning]] for tips on tuning Fuseki for production use.
