@@ -9,6 +9,7 @@ The normal upgrade procedure is:
   * download a new version and replace the files, or
   * switch to the new version tag/branch using e.g. `git checkout tags/v0.4` or `git checkout v0.4-maintenance`
 * migrate (copy) config.inc and vocabularies.ttl to your new installation if necessary, or create new ones (see [Configuration])
+* update Composer just in case: `php composer.phar self-update`
 * update dependencies: `php composer.phar update --no-dev`
   * If you want to do your own development, run unit tests, generate documentation etc., you should omit the `--no-dev` option and Composer will install required packages for development as well.
   * if Composer asks for your Github username and password, you may have hit the Github API rate limit - see the [Composer documentation](https://getcomposer.org/doc/articles/troubleshooting.md#api-rate-limit-and-oauth-tokens) for details (either give your username/password or use an OAuth token)
@@ -20,6 +21,7 @@ The normal upgrade procedure is:
 ## From Skosmos 0.5.x to 0.6
 
 * Skosmos 0.6 requires Jena Fuseki 1.1.1 if you use the JenaText index. In this version of Fuseki we can make use of the LowerCaseKeywordAnalyzer to provide even faster text search. You will also need to change the Fuseki configuration and rebuild the text index. See the [[InstallFusekiJenaText]] page for details about the new text index configuration.
+* Composer is no longer included as part of Skosmos code (see [pull request #57](https://github.com/NatLibFi/Skosmos/pull/57)). You will need to install it separately, e.g. using the command `wget https://getcomposer.org/composer.phar`
 
 ## From Skosmos 0.4.x to 0.5
 
