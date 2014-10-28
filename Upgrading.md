@@ -20,7 +20,7 @@ The normal upgrade procedure is:
 
 ## From Skosmos 0.5.x to 0.6
 
-* Skosmos 0.6 requires Jena Fuseki 1.1.1 if you use the JenaText index. In this version of Fuseki we can make use of the LowerCaseKeywordAnalyzer to provide even faster text search. You will also need to change the Fuseki configuration and rebuild the text index. See the [[InstallFusekiJenaText]] page for details about the new text index configuration.
+* Skosmos 0.6 requires Jena Fuseki 1.1.1 if you use the JenaText index. With this version of Fuseki we make use of the new LowerCaseKeywordAnalyzer to provide even faster text search. You will also need to change the Fuseki configuration and rebuild the text index. See the [[InstallFusekiJenaText]] page for details about the new text index configuration.
 * Composer is no longer included as part of Skosmos code (see [pull request #57](https://github.com/NatLibFi/Skosmos/pull/57)). You will need to install it separately, e.g. using the command `wget https://getcomposer.org/composer.phar`
 
 ## From Skosmos 0.4.x to 0.5
