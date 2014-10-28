@@ -21,7 +21,9 @@ You will need to either download the code as a tar.gz archive, or get the most r
 
 You can download archives of released versions from here: https://github.com/NatLibFi/Skosmos/releases
 
-## 1.2 Clone from github
+**Note**: This may make future updates more difficult, especially if you make changes to the code. It is better to clone from Github as you can then easily upgrade to newer versions using `git pull`.
+
+## 1.2 Clone from Github
 
 Clone the code from Github:
 
@@ -33,7 +35,12 @@ Clone the code from Github:
 
 # 2. Install dependencies
 
-Skosmos requires a number of PHP libraries, which are installed using [http://getcomposer.org Composer]. Install them like this:
+Skosmos requires a number of PHP libraries, which are installed using [http://getcomposer.org Composer]. 
+
+First you need to download Composer, unless you have it on your system already:
+  * wget https://getcomposer.org/composer.phar
+
+Install the dependencies like this (assuming you downloaded composer.phar as above):
 
   * `php composer.phar install --no-dev`
 
