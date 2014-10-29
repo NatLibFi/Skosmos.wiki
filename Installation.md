@@ -31,7 +31,7 @@ Clone the code from Github:
   * `git clone https://github.com/NatLibFi/Skosmos.git skosmos`
 
 **Current stable versio (maintenance branch):**
-  * `git clone -b v0.5-maintenance https://github.com/NatLibFi/Skosmos.git skosmos`
+  * `git clone -b v0.6-maintenance https://github.com/NatLibFi/Skosmos.git skosmos`
 
 # 2. Install dependencies
 
