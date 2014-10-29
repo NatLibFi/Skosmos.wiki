@@ -94,23 +94,7 @@ text:TextIndexLucene  rdfs:subClassOf   text:TextIndex .
     text:entityMap <#entMap> ;
     .
 
-<#entMap> a text:EntityMap ;
-    text:entityField      "uri" ;
-    text:graphField       "graph" ; ## enable graph-specific indexing
-    text:defaultField     "text" ; ## Must be defined in the text:map
-    text:map (
-         # skos:prefLabel
-         [ text:field "text" ; text:predicate skos:prefLabel ]
-         # skos:altLabel
-         [ text:field "text" ; text:predicate skos:altLabel ]
-         # skos:hiddenLabel
-         [ text:field "text" ; text:predicate skos:hiddenLabel ]
-         ) .
-```
-
-NOTE: Starting with Skosmos 0.6, the required text index configuration has changed to the following:
-
-```
+# Text index configuration for Skosmos 0.6 and above (requires Fuseki 1.1.1+)
 <#entMap> a text:EntityMap ;
     text:entityField      "uri" ;
     text:graphField       "graph" ; ## enable graph-specific indexing
@@ -128,6 +112,23 @@ NOTE: Starting with Skosmos 0.6, the required text index configuration has chang
          [ text:field "hidden" ;
            text:predicate skos:hiddenLabel ;
            text:analyzer [ a text:LowerCaseKeywordAnalyzer ] ]
+         ) .
+```
+
+NOTE: Before Skosmos 0.6, the required text index configuration was the following:
+
+```
+<#entMap> a text:EntityMap ;
+    text:entityField      "uri" ;
+    text:graphField       "graph" ; ## enable graph-specific indexing
+    text:defaultField     "text" ; ## Must be defined in the text:map
+    text:map (
+         # skos:prefLabel
+         [ text:field "text" ; text:predicate skos:prefLabel ]
+         # skos:altLabel
+         [ text:field "text" ; text:predicate skos:altLabel ]
+         # skos:hiddenLabel
+         [ text:field "text" ; text:predicate skos:hiddenLabel ]
          ) .
 ```
 
