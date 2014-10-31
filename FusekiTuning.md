@@ -66,3 +66,21 @@ This custom jetty.xml configuration sets the thread count to between 4 and 6 and
 # HTTP caching
 
 Using a caching reverse proxy (e.g. Varnish or nginx) is recommended, either in front of Skosmos, in front of the SPARQL endpoint, or both. Most SPARQL queries performed by Skosmos are HTTP GET requests, which are easily cached.
+
+The simplest possible setup is using Varnish in front of Fuseki. You can use a VCL configuration such as this one:
+
+```
+backend default {
+    .host = "127.0.0.1";
+    .port = "3030";
+}
+
+sub vcl_fetch {
+    # store for a long time (1 week)
+    set beresp.ttl = 1w;
+    # always gzip before storing, to save space in the cache
+    set beresp.do_gzip = true;
+}
+```
+
+Note that you need to set the TTL explicitly, as Fuseki will not send any HTTP headers that would allow Varnish to infer how long the responses can be stored. If you do this, you need to flush the Varnish cache each time the data stored in Fuseki changes, otherwise Varnish will serve stale content.
