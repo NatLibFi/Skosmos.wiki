@@ -32,12 +32,14 @@ void:uriSpace | required | The URI namespace for vocabulary objects. These may n
 skosmos:language | required | Language(s) that the vocabulary supports.
 skosmos:defaultLanguage | optional | Default language of the vocabulary. If the vocabulary supports multiple languages, this property is required.
 void:sparqlEndpoint | required | URI of the SPARQL endpoint containing this vocabulary
-skosmos:shortName | optional | Short name for the vocabulary, to display in the UI when there's not enough room for the full name. If not set, the vocabulary id (derived from the localname of the URI) will be used. (New in 0.5)
+skosmos:shortName | optional | Short name for the vocabulary, to display in the UI when there's not enough room for the full name. If not set, the vocabulary id (derived from the localname of the URI) will be used. (New in 0.5, language codes added in 0.6)
 skosmos:sparqlGraph | optional | Named graph within SPARQL endpoint containing the data for this vocabulary. If not specified, the default graph is used.
 skosmos:mainConceptScheme | optional | URI of the main skos:ConceptScheme instance of this vocabulary. Should be specified if the vocabulary contains multiple skos:ConceptScheme instances.
 skosmos:fullAlphabeticalIndex | optional | If the vocabulary is relatively small (eg. 100 concepts) you can show the alphabetical index with all the concepts instead of showing only the concepts of one letter at a time.
 skosmos:showTopConcepts | optional | Set to true if you want to enable the Hierarchy tab showing top-level concepts on the vocabulary home page.
 skosmos:groupClass | optional | Class of resources to display as concept groups. Typical values are skos:Collection or isothes:ConceptGroup.
 skosmos:arrayClass | optional | Class of resources to display as arrays (subdivisions) of sibling concepts. Typical values are skos:Collection or isothes:ThesaurusArray.
+skosmos:loadExternalResources | optional | Set to false if you do not want Skosmos to query the mapping concept URIs for labels if they haven't been found at the configured SPARQL endpoint. (New in 0.7)
+
 
 In addition to vocabularies, the `vocabularies.ttl` file also contains a classification for the vocabularies expressed as SKOS. The categorization is used to group the vocabularies shown in the front page. Currently, only a flat list of categories is supported. Each category should be a skos:Concept and should have a `skos:prefLabel` property in all the languages supported by Skosmos.
