@@ -222,6 +222,18 @@ Returns the best matching concept(s) for the given label in JSON-LD format. In c
 
 Example: <http://api.finto.fi/rest/v1/ysa/lookup?label=kissat&lang=fi>
 
+## /`<vocid>`/conceptStatistics
+
+Returns the amount of skos:Concepts in the vocabulary.
+
+Introduced in Skosmos 0.7.
+
+## /`<vocid>`/labelStatistics
+
+Returns a list of label (skos:prefLabel, skos:altLabel and skos:hiddenLabel) counts in all the different languages.
+
+Introduced in Skosmos 0.7.
+
 # Concept-specific methods
 
 These methods exist for single concepts. Each takes a `uri` parameter specifying the concept that the method call applies to.
