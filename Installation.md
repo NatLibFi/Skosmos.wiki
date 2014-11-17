@@ -56,18 +56,19 @@ If Composer asks for your Github username and password, you may have hit the Git
 
 # 3. Setup Apache
 
-The simplest way to make Apache display the code is to add a symbolic link into the !DocumentRoot.
+The simplest way to make Apache display the code is to add a symbolic link into the `DocumentRoot`.
 
-First find out what your !DocumentRoot setting is (check the apache config). In RHEL6, it's `/var/www/html` and in Debian/Ubuntu it's `/var/www` .
+First find out what your `DocumentRoot` setting is (check the apache config). In RHEL6, it's `/var/www/html` and in Debian/Ubuntu it's `/var/www` .
 
 Now add a symbolic link:
+
 * `cd /var/www/html`
 * `ln -s /opt/skosmos skosmos`
 
 Now you should be able to access the front page of Skosmos using the URL http://myhost/skosmos . If not, check the following:
 
-  # Check that mod_rewrite is enabled in the Apache configuration
-  # Check that !AllowOverride All is set for the !DocumentRoot
+* Check that mod_rewrite is enabled in the Apache configuration
+* Check that `AllowOverride All` is set for the `DocumentRoot`
 
 # 4. Configure PHP
 
