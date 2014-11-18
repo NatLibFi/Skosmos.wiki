@@ -8,6 +8,15 @@ You can adjust the -Xmx setting either by editing the startup script or by setti
 
 Finto.fi uses -Xmx8G on a machine with 16GB of memory, with the Jetty thread pool set to 4-6 threads.
 
+# Setting query timeouts
+
+By default Fuseki has no timeouts. Thus a complex SPARQL query may cause it to consume lots of CPU for a long time, which then badly affects other queries. It is often better to abort such futile queries. You can specify ARQ query timeouts in the Fuseki configuration file like this:
+
+```
+<#dataset> rdf:type      tdb:DatasetTDB ;
+    ja:context [ ja:cxtName "arq:queryTimeout" ;  ja:cxtValue "30000" ] ;
+```
+
 # Tuning Jetty 
 
 If there are lots of parallel requests, Fuseki easily gets overwhelmed, eats too much memory and the JVM GC starts thrashing. By default, there is no limit on the number of parallel requests in Jetty (the servlet container for Fuseki). Also the queue for incoming requests has no upper limit, so even when the situation starts clearing up there may be a long backlog of requests to process. See the [Jetty thread pool tuning documentation](http://wiki.eclipse.org/Jetty/Howto/High_Load#Thread_Pool) for more information.
