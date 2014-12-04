@@ -222,7 +222,7 @@ Returns the best matching concept(s) for the given label in JSON-LD format. In c
 
 Example: <http://api.finto.fi/rest/v1/ysa/lookup?label=kissat&lang=fi>
 
-## /`<vocid>`/conceptStatistics
+## /`<vocid>`/vocabularyStatistics
 
 Returns the amount of skos:Concepts in the vocabulary.
 
