@@ -226,6 +226,14 @@ Example: <http://api.finto.fi/rest/v1/ysa/lookup?label=kissat&lang=fi>
 
 Returns the amount of skos:Concepts in the vocabulary.
 
+The returned object contains the following fields:
+
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| id | required | identifier of vocabulary | 
+| title | required | title of the vocabulary |
+| concepts | required | count of concepts in the vocabulary |
+
 Introduced in Skosmos 0.7.
 
 ## /`<vocid>`/labelStatistics
