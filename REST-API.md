@@ -2,7 +2,7 @@
 
 This document specifies the REST API (v1) in Skosmos v0.4+ and earlier versions of ONKI Light.
 
-**Note**: Not all of this API has yet been implemented! THe missing parts have been labeled as *NOT IMPLEMENTED* in the documentation below.
+**Note**: Not all of this API has yet been implemented! The missing parts have been labeled as *NOT IMPLEMENTED* in the documentation below.
 
 # Basics
 
