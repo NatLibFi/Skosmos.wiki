@@ -59,7 +59,7 @@ Parameters:
 * lang (optional): search language, e.g. "en" or "fi"
 * labellang (optional): language of returned labels, e.g. "en" or "fi" (new in Skosmos 0.4)
 * vocab (optional): vocabulary to limit search to, e.g. "yso"
-* type (optional): limit search to concepts of the given type, e.g. 'skos:Concept' or 'http://www.yso.fi/onto/ysa-meta/GeographicalConcept'
+* type (optional): limit search to concepts of the given type, e.g. 'skos:Concept' or 'http://www.yso.fi/onto/ysa-meta/GeographicalConcept'. Starting with Skosmos 0.7, you can specify multiple types (OR semantics) as a space-separated list.
 * parent (optional): limit search to concepts which have the given concept (specified by URI) as parent in their transitive broader hierarchy
 * group (optional): limit search to concepts in the given group (specified by URI)
 
@@ -173,7 +173,7 @@ Parameters:
 
 * query (mandatory): the term to search for
 * lang (optional): search language, e.g. "en" or "fi"
-* type (optional): limit search to concepts of the given type, e.g. 'skos:Concept' or `http://www.yso.fi/onto/ysa-meta/GeographicalConcept`
+* type (optional): limit search to concepts of the given type, e.g. 'skos:Concept' or `http://www.yso.fi/onto/ysa-meta/GeographicalConcept`. Starting with Skosmos 0.7, you can specify multiple types (OR semantics) as a space-separated list.
 * parent (optional): limit search to concepts which have the given concept (specified by URI) as parent in their transitive broader hierarchy
 * group (optional): limit search to concepts in the given group (specified by URI)
 * maxhits (optional): Maximum number of results to return. If not given, maxhits will default to 100. (default settable in config.inc)
