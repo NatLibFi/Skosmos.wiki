@@ -224,7 +224,9 @@ Example: <http://api.finto.fi/rest/v1/ysa/lookup?label=kissat&lang=fi>
 
 ## /`<vocid>`/vocabularyStatistics
 
-Returns the amount of skos:Concepts in the vocabulary.
+Returns the number of skos:Concepts in the vocabulary.
+
+Parameters: none.
 
 The returned object contains the following fields:
 
@@ -232,13 +234,47 @@ The returned object contains the following fields:
 | ----- | --------- | ----------- |
 | id | required | identifier of vocabulary | 
 | title | required | title of the vocabulary |
-| concepts | required | count of concepts in the vocabulary |
+| concepts | required | count object (see below) |
+
+The count object contains the following fields:
+
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| class | required | class/type of concepts (currently always "skos:Concept") |
+| count | required | number of concepts as an integer value |
 
 Introduced in Skosmos 0.7.
 
 ## /`<vocid>`/labelStatistics
 
 Returns a list of label (skos:prefLabel, skos:altLabel and skos:hiddenLabel) counts in all the different languages.
+
+Parameters:
+
+* lang (optional): language to use for language names, e.g. "en" or "fi". If not given, only language tags will be returned
+
+The returned object contains the following fields:
+
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| id | required | identifier of vocabulary | 
+| title | required | title of the vocabulary |
+| languages | required | list of language objects (see below) |
+
+Each language object contains the following fields:
+
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| language | required | language code e.g. "fi" or "en" | 
+| literal | optional | language name e.g. "Finnish" or "English" (if lang parameter was used) | 
+| properties | required | list of property objects (see below) |
+
+Each property object contains the following fields:
+
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| property | required | property identifier, either "skos:prefLabel" or "skos:altLabel" or "skos:hiddenLabel" | 
+| labels | required | number of labels with the specified property in the given language |
 
 Introduced in Skosmos 0.7.
 
