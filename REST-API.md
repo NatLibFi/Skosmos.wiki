@@ -63,7 +63,7 @@ Parameters:
 * parent (optional): limit search to concepts which have the given concept (specified by URI) as parent in their transitive broader hierarchy
 * group (optional): limit search to concepts in the given group (specified by URI)
 
-Returns a list of search results in JSON-LD format. If decoded into RDF, the result is a vocabulary fragment expressed as SKOS. See the [RESTv1#/_<vocid>_/search vocabulary-specific search method] below for more details on the query language and the result format.
+Returns a list of search results in JSON-LD format. If decoded into RDF, the result is a vocabulary fragment expressed as SKOS. See the [vocabulary-specific search method](#vocidsearch) below for more details on the query language and the result format.
 
 Example: <http://api.finto.fi/rest/v1/search?query=cat*&lang=en>
 
