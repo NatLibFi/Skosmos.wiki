@@ -29,7 +29,7 @@ The API supports [Cross-Origin Resource Sharing](http://en.wikipedia.org/wiki/Cr
 
 # JSONP callbacks
 
-The API supports the JSONP convention of appending a `callback` parameter to any URL. The returned data will then be wrapped in a !JavaScript function call using the function name provided as the callback parameter value. JSONP wrapped data will be served using the `application/javascript` MIME type.
+The API supports the JSONP convention of appending a `callback` parameter to any URL. The returned data will then be wrapped in a JavaScript function call using the function name provided as the callback parameter value. JSONP wrapped data will be served using the `application/javascript` MIME type.
 
 # Global methods
 
