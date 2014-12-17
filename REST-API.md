@@ -214,7 +214,7 @@ The search is performed as a label match with the following precedence:
 
 If no match is found, a 404 Not Found HTTP error code will be returned instead.
 
-See the [RESTv1#/_<vocid>_/search vocabulary-specific search method] for information about the format of returned data.
+See the [vocabulary-specific search method](#vocidsearch) for information about the format of returned data.
 
 Returns the best matching concept(s) for the given label in JSON-LD format. In case the label matches several concepts with the same precedence, all of them are returned. If decoded into RDF, the result is a vocabulary fragment expressed as SKOS.
 
