@@ -161,11 +161,9 @@ Example: <http://api.finto.fi/rest/v1/yso/topConcepts?lang=fi>
 
 Parameters:
 
-* format (optional): the MIME type of the serialization format, e.g. "text/turtle" or "application/rdf+xml" **NOT IMPLEMENTED**
+* format (optional): the MIME type of the serialization format, e.g. "text/turtle" or "application/rdf+xml" . Introduced in Skosmos 0.7.
 
-Returns the RDF data of the vocabulary. If the format is not specified, HTTP content negotiation (based on the Accept header) is used to determine a suitable serialization format.
-
-**Note**: The current implementation redirects to an external URL which serves the actual RDF data. The format is whatever the download URL serves (in practice, usually Turtle).
+Returns the RDF data of the vocabulary. If the format is not specified, HTTP content negotiation (based on the Accept header) is used to determine a suitable serialization format from among the available ones.
 
 Example: <http://api.finto.fi/rest/v1/yso/data>
 
@@ -194,7 +192,7 @@ The returned object contains a `results` field containing an array of objects wi
 | altLabel | optional | Alternate label of concept, if found via that label | 
 | exvocab | optional | If the concept was external to the vocabulary, the identifier of the real vocabulary where it belongs |
 
-Example: <http://api.finto.fi/rest/v1/ysa/search?query=cat>*&lang=fi
+Example: <http://api.finto.fi/rest/v1/ysa/search?query=cat*&lang=fi>
 
 ## /`<vocid>`/lookup
 
