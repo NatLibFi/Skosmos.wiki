@@ -11,7 +11,7 @@ The Skosmos REST API is a read-only interface to the data stored in the vocabula
 The URL namespace is the URL of the Skosmos instance, e.g.
 
 * [http://api.finto.fi](http://api.finto.fi) (at the National Library of Finland, running the latest Skosmos release)
-* [http://light.onki.fi](http://light.onki.fi) (at the !SeCo research group, as of 2014-07-08 running Skosmos 0.4)
+* [http://light.onki.fi](http://light.onki.fi) (at the SeCo research group)
 
 REST URLs begin with `/rest/v1`.
 
