@@ -40,6 +40,6 @@ skosmos:showTopConcepts | optional | Set to true if you want to enable the Hiera
 skosmos:groupClass | optional | Class of resources to display as concept groups. Typical values are skos:Collection or isothes:ConceptGroup.
 skosmos:arrayClass | optional | Class of resources to display as arrays (subdivisions) of sibling concepts. Typical values are skos:Collection or isothes:ThesaurusArray.
 skosmos:loadExternalResources | optional | Set to false if you do not want Skosmos to query the mapping concept URIs for labels if they haven't been found at the configured SPARQL endpoint. (New in 0.7)
-
+skosmos:explicitLanguageTags | optional | set to true if you want Skosmos to always show language tags next to concept labels, even if they are in the current UI language. (New in 0.7)
 
 In addition to vocabularies, the `vocabularies.ttl` file also contains a classification for the vocabularies expressed as SKOS. The categorization is used to group the vocabularies shown in the front page. Currently, only a flat list of categories is supported. Each category should be a skos:Concept and should have a `skos:prefLabel` property in all the languages supported by Skosmos.
