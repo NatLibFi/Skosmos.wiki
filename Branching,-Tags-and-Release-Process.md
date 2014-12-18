@@ -27,3 +27,6 @@ Steps to perform around a release:
 4. Create a new maintenance branch and switch to it: `git checkout -b v0.7-maintenance`
 5. Commit the Composer state file into the maintenance branch: `git add -f composer.lock && git commit && git push origin v0.7-maintenance`
 6. Test that the maintenance branch works in staging: `git pull && git checkout v0.7-maintenance && php composer.phar self-update && php composer.phar update --no-dev && apachectl restart`
+7. ...
+8. Switch back to the master branch: `git checkout master`
+9. Add a tag to mark the beginning of a new development cycle: `git tag -a v1.0-dev -m "mark the start of 1.0 development"`
