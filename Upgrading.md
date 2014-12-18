@@ -20,8 +20,8 @@ The normal upgrade procedure is:
 
 ## From Skosmos 0.6.x to 0.7
 
-* the headline on the Skosmos front page, above the vocabulary list, is now taken from the label of the skos:ConceptScheme instance in vocabularies.ttl (see issue #151). You may want to check that the label makes sense (the default is "Skosmos Vocabulary Categories") and add labels in all the languages that you use.
-* if you have problems such as excessively long page load times for concept pages or such pages don't load at all, and your vocabulary contains links to external vocabularies (skos:exactMatch, owl:sameAs or other mapping relationships), you may want to set the new option `skosmos:loadExternalResources` to false, which will disable the fetching of linked data for external resources. See issue #118 and the [[Vocabularies]] page for details.
+* the headline on the Skosmos front page, above the vocabulary list, is now taken from the label of the skos:ConceptScheme instance in vocabularies.ttl (see [issue #151](../issues/151)). You may want to check that the label makes sense (the default is "Skosmos Vocabulary Categories") and add labels in all the languages that you use.
+* if you have problems such as excessively long page load times for concept pages or such pages don't load at all, and your vocabulary contains links to external vocabularies (skos:exactMatch, owl:sameAs or other mapping relationships), you may want to set the new option `skosmos:loadExternalResources` to false, which will disable the fetching of linked data for external resources. See [issue #118](../issues/118) and the [[Vocabularies]] page for details.
 * The Skosmos CSS layout has changed slightly (for the better we hope!), if you have local CSS customizations in your installation you may want to check that they still give the expected result. For example, the color and layout of the bars at the top has been adjusted.
 
 ## From Skosmos 0.5.x to 0.6
