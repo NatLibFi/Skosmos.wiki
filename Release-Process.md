@@ -12,3 +12,4 @@ Steps to perform around a release:
 10. Upgrade the production installs to the new release
 11. Switch your working directory back to the master branch: `git checkout master`
 12. Add a tag to mark the beginning of a new development cycle: `git tag -a v1.0-dev -m "mark the start of 1.0 development"`
+13. Adjust milestones: mark the completed milestone as closed and create a new one for the next cycle
