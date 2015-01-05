@@ -24,11 +24,13 @@ Make sure that you have proper language tags for all labels.
 
 ## Mapping relationships
 
+Skosmos recognizes all SKOS mapping relationships
+
 * `skos:exactMatch`
 * `skos:closeMatch`
 * `skos:broadMatch`
 * `skos:narrowMatch`
-* `skos:closeMatch`
+* `skos:relatedMatch` see [issue 165](https://github.com/NatLibFi/Skosmos/issues/165)
 * `owl:sameAs`
 
 ## Documentary notes
