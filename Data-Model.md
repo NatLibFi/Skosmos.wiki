@@ -70,6 +70,10 @@ Both the old DC 1.1 (namespace prefix `dc11`) and the newer DC Terms (prefix `dc
 * `dc:replaces`
 * `dc:isReplacedBy`
 
+## Notations
+
+Not yet supported, see [issue 166](https://github.com/NatLibFi/Skosmos/issues/166).
+
 ## Other properties
 
 * `rdfs:label`
