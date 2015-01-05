@@ -1,0 +1,69 @@
+This page documents the RDF constructs, including but not limited to SKOS, that Skosmos supports.
+
+# Concepts
+
+All instances of `skos:Concept` are displayed as concepts in Skosmos.
+
+## Labels
+
+Skosmos supports the following label properties:
+
+* `skos:prefLabel` is used as preferred label, usually set in **bold**
+* `skos:altLabel`: can be found in search, usually set in _italic_
+* `skos:hiddenLabel`: can be found in search, but not displayed
+
+## Semantic relationships
+
+* `skos:broader` and `skos:narrower` are used for e.g. the hierarchy display
+* `skos:related` is displayed as links between concepts
+
+
+## Mapping relationships
+
+* `owl:sameAs`
+
+## Documentary notes
+
+* `skos:note`
+* `skos:scopeNote`
+* `skos:definition`
+* `skos:example`: not implemented, see [issue #164](https://github.com/NatLibFi/Skosmos/issues/164)
+* `skos:historyNote`: not implemented, see [issue #164](https://github.com/NatLibFi/Skosmos/issues/164)
+* `skos:editorialNote`: not implemented, see [issue #164](https://github.com/NatLibFi/Skosmos/issues/164)
+* `skos:changeNote`: not implemented, see [issue #164](https://github.com/NatLibFi/Skosmos/issues/164)
+
+## Dublin Core properties
+
+Both the old DC 1.1 (namespace prefix `dc11`) and the newer DC Terms (prefix `dc`) namespaces are supported.
+
+* `dc:title` and `dc11:title`
+* `dc:subject`
+* `dc:description` and `dc11:description`
+* `dc:creator` and `dc11:creator`
+* `dc:contributor` and `dc11:contributor`
+* `dc:rigts` and `dc11:rights`
+* `dc:license` and `dc11:license`
+* `dc:publisher` and `dc11:publisher`
+* `dc:source` and `dc11:source`
+* `dc:date`
+* `dc:created`
+* `dc:issued`
+* `dc:modified`
+* `dc:relation` and `dc11:relation`
+* `dc:replaces`
+* `dc:isReplacedBy`
+
+## Other properties
+
+* `rdfs:label`
+* `rdfs:comment`
+* `owl:versionInfo`
+* `foaf:homepage`
+* `skosext:partOf`
+
+## Types of concepts
+
+# Concept schemes
+
+# Collections, Arrays and Groups
+
