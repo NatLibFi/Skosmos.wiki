@@ -104,5 +104,12 @@ ex:paris a ex:Place, skos:Concept ;
 
 # Concept schemes
 
+Basic metadata (Dublin Core and other properties) for concept schemes are shown in a similar way as for concepts. 
+
+In addition, `skos:hasTopConcept` and `skos:topConceptOf` relationships are used to list the top level concepts in the hierarchy, if the configuration setting `skosmos:showTopConcepts` is enabled. See [[Vocabularies]] for details. Make sure to define both `skos:hasTopConcept` and `skos:topConceptOf` (Skosify will do this automatically).
+
+If your vocabulary contains multiple `skos:ConceptScheme` instances, you should set the `skosmos:mainConceptScheme` option to choose the most important one to show on the vocabulary home page.
+
 # Collections, Arrays and Groups
 
+TBD
