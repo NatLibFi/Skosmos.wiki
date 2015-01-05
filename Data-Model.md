@@ -24,7 +24,7 @@ Make sure that you have proper language tags for all labels.
 
 ## Mapping relationships
 
-Skosmos recognizes all SKOS mapping relationships
+Skosmos recognizes all SKOS mapping relationships and will show them in a separate section on the concept page.
 
 * `skos:exactMatch`
 * `skos:closeMatch`
@@ -32,6 +32,12 @@ Skosmos recognizes all SKOS mapping relationships
 * `skos:narrowMatch`
 * `skos:relatedMatch` see [issue 165](https://github.com/NatLibFi/Skosmos/issues/165)
 * `owl:sameAs`
+
+The target of the mapping relationship is typically an external URI, i.e. it is a concept from outside the current vocabulary. For display purposes, Skosmos will attempt to find a label for the concept from the following sources:
+
+1. If the target URI matches the URI namespace of a configured vocabulary, look up the label in that vocabulary. This works well when you have several interlinked vocabularies in the same instance of Skosmos.
+2. Perform a HTTP request on the external URI, asking for RDF data (Linked Data). The response is cached using APC user cache, if the APC PHP module is enabled. This can sometimes be slow; external HTTP requests can be disabled using the `skosmos:loadExternalResources` setting (see [[Vocabularies]]).
+3. If the above methods fail to produce label, just display the URI itself without a label.
 
 ## Documentary notes
 
