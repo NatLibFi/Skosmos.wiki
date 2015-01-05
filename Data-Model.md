@@ -63,6 +63,24 @@ Both the old DC 1.1 (namespace prefix `dc11`) and the newer DC Terms (prefix `dc
 
 ## Types of concepts
 
+You can define custom types of concepts, i.e. subclasses of `skos:Concept`, in your RDF data. The type will be displayed by Skosmos and you can also restrict searches by type. 
+
+Make sure to also set a label for each type. Also make sure that instances of those subclasses are also typed as skos:Concept, as Skosmos by itself will not perform any inference (Skosify with the `--infer` option can be used for this). 
+
+Example:
+
+```
+ex:Place a owl:Class ;
+  rdfs:subClassOf skos:Concept ;
+  rdfs:label "Place"@en .
+
+ex:new_york a ex:Place, skos:Concept ;
+  skos:prefLabel "New York"@en .
+
+ex:paris a ex:Place, skos:Concept ;
+  skos:prefLabel "Paris"@en .
+```
+
 # Concept schemes
 
 # Collections, Arrays and Groups
