@@ -1,4 +1,6 @@
-This page documents the RDF constructs, including but not limited to SKOS, that Skosmos supports.
+This page documents the RDF constructs, including but not limited to SKOS, that Skosmos supports. In general, Skosmos should work with any well-formed SKOS Core vocabularies. 
+
+It is recommended use [Skosify](https://code.google.com/p/skosify/) to pre-process your SKOS vocabulary and fix potential problems before publishing it in Skosmos.
 
 # Concepts
 
@@ -11,6 +13,8 @@ Skosmos supports the following label properties:
 * `skos:prefLabel` is used as preferred label, usually set in **bold**
 * `skos:altLabel`: can be found in search, usually set in _italic_
 * `skos:hiddenLabel`: can be found in search, but not displayed
+
+Make sure that you have proper language tags for all labels.
 
 ## Semantic relationships
 
