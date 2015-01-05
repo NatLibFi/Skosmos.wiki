@@ -4,7 +4,7 @@ It is recommended use [Skosify](https://code.google.com/p/skosify/) to pre-proce
 
 # Concepts
 
-All instances of `skos:Concept` are displayed as concepts in Skosmos.
+All instances of `skos:Concept` are displayed as concepts in Skosmos. Each concept will have its own page and concepts can be searched for (via their labels).
 
 ## Labels
 
@@ -24,6 +24,11 @@ Make sure that you have proper language tags for all labels.
 
 ## Mapping relationships
 
+* `skos:exactMatch`
+* `skos:closeMatch`
+* `skos:broadMatch`
+* `skos:narrowMatch`
+* `skos:closeMatch`
 * `owl:sameAs`
 
 ## Documentary notes
