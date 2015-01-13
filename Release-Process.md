@@ -13,3 +13,8 @@ Steps to perform around a release:
 11. Switch your working directory back to the master branch: `git checkout master`
 12. Add a tag to mark the beginning of a new development cycle: `git tag -a v1.0-dev -m "mark the start of 1.0 development"`
 13. Adjust milestones: mark the completed milestone as closed and create a new one for the next cycle
+
+# Backporting fixes to the maintenance branch
+
+1. Make sure you're up to date and switch to the maintenance branch: `git pull && git checkout v0.7-maintenance`
+2. Go through the list of commits on the master branch and cherry-pick the ones you want to have: `git cherry-pick -x 7bd1a30a629992fd5c400b0d05e785cdb24f43aa`
