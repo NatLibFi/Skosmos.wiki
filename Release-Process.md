@@ -18,3 +18,6 @@ Steps to perform around a release:
 
 1. Make sure you're up to date and switch to the maintenance branch: `git pull && git checkout v0.7-maintenance`
 2. Go through the list of commits on the master branch and cherry-pick the ones you want to have: `git cherry-pick -x 7bd1a30a629992fd5c400b0d05e785cdb24f43aa`
+3. Test that the maintenance branch works in staging: `git pull && git checkout v0.7-maintenance && php composer.phar self-update && php composer.phar update --no-dev && apachectl restart`
+4. Commit additional patches to the maintenance branch if necessary
+5. Upgrade the production installs to the new release
