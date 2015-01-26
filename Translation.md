@@ -37,8 +37,7 @@ After you have made the desired changes to the .po file you will need to run the
 
 To translate to a new language, you need to:
 
-* create a .po file for that language under `resource/translation/` using e.g. Poedit
-* create a directory `resource/translation/lang/LC_MESSAGES/` (where `lang` is the language code for your new language)
-* update `trans_script` with code that compiles the .po file to a .mo file and puts it to the above directory 
-* compile the language files with `trans_script`
-* add the new language to `config.inc` so it gets used
+* Create a `.po` file for that language under `resource/translation/` using e.g. Poedit.
+* Create a directory `resource/translation/<lang>/LC_MESSAGES/` (where `<lang>` is the language code for your new language).
+* Run `trans_script` to compile `.mo` files from the `.po` files.
+* Add the new language to `config.inc` so it gets used.
