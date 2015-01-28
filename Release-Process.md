@@ -21,3 +21,4 @@ Steps to perform around a release:
 3. Test that the maintenance branch works in staging: `git pull && git checkout v0.7-maintenance && php composer.phar self-update && php composer.phar update --no-dev && apachectl restart`
 4. Commit additional patches to the maintenance branch if necessary
 5. Upgrade the production installs to the new release
+6. When you have a suitable set of fixes, make a maintenance release using the GitHub UI
