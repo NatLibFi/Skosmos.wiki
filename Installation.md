@@ -68,7 +68,7 @@ Now add a symbolic link:
 Now you should be able to access the front page of Skosmos using the URL http://myhost/skosmos . If not, check the following:
 
 * Check that mod_rewrite is enabled in the Apache configuration
-* Check that `AllowOverride All` is set for the `DocumentRoot`
+* Check that `AllowOverride All` is set for the `DocumentRoot` (or the directory where you installed Skosmos)
 
 # 4. Configure PHP
 
