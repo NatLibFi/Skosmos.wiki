@@ -5,7 +5,7 @@ Steps to perform around a release:
 3. Make sure package dependencies are up to date: `php composer.phar self-update && php composer.phar update`
 4. Create a new maintenance branch and switch to it: `git checkout -b v0.7-maintenance`
 5. Commit the Composer state file into the maintenance branch: `git add -f composer.lock && git commit && git push origin v0.7-maintenance`
-6. Test that the maintenance branch works in staging: `git pull && git checkout v0.7-maintenance && php composer.phar self-update && php composer.phar update --no-dev && apachectl restart`
+6. Test that the maintenance branch works in staging: `git pull && git checkout v0.7-maintenance && php composer.phar self-update && php composer.phar install --no-dev && apachectl restart`
 7. Commit additional patches to the maintenance branch if necessary
 8. Update the [[Upgrading]] page and check other wiki documentation possibly affected by the release
 9. When everything is fine, make a release from the maintenance branch using the GitHub Releases UI
