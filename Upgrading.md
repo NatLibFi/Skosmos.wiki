@@ -7,7 +7,7 @@ The normal upgrade procedure is:
 * make a backup of your current installation, especially config.inc and vocabularies.ttl
 * upgrade your code to the new version, either:
   * download a new version and replace the files, or
-  * switch to the new version tag/branch using e.g. `git checkout tags/v0.7` or `git checkout v0.7-maintenance`
+  * switch to the new version tag/branch using e.g. `git checkout tags/v1.0` or `git checkout v1.0-maintenance`
 * migrate (copy) config.inc and vocabularies.ttl to your new installation if necessary, or create new ones (see [[Configuration]])
 * update Composer just in case: `php composer.phar self-update`
 * update dependencies: `php composer.phar update --no-dev`
@@ -17,6 +17,10 @@ The normal upgrade procedure is:
 * see version-specific notes below for more
 
 # Version specific notes
+
+## From Skosmos 0.7.x to 1.0
+
+* nothing special?
 
 ## From Skosmos 0.6.x to 0.7
 
