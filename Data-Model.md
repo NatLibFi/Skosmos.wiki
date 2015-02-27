@@ -30,8 +30,9 @@ Skosmos recognizes all SKOS mapping relationships and will show them in a separa
 * `skos:closeMatch`
 * `skos:broadMatch`
 * `skos:narrowMatch`
-* `skos:relatedMatch` see [issue 165](https://github.com/NatLibFi/Skosmos/issues/165)
+* `skos:relatedMatch`
 * `owl:sameAs`
+* `rdfs:seeAlso`
 
 The target of the mapping relationship is typically an external URI, i.e. it is a concept from outside the current vocabulary. For display purposes, Skosmos will attempt to find a label for the concept from the following sources:
 
@@ -44,10 +45,10 @@ The target of the mapping relationship is typically an external URI, i.e. it is 
 * `skos:note`
 * `skos:scopeNote`
 * `skos:definition`
-* `skos:example`: not implemented, see [issue #164](https://github.com/NatLibFi/Skosmos/issues/164)
-* `skos:historyNote`: not implemented, see [issue #164](https://github.com/NatLibFi/Skosmos/issues/164)
-* `skos:editorialNote`: not implemented, see [issue #164](https://github.com/NatLibFi/Skosmos/issues/164)
-* `skos:changeNote`: not implemented, see [issue #164](https://github.com/NatLibFi/Skosmos/issues/164)
+* `skos:example`
+* `skos:historyNote`
+* `skos:editorialNote`
+* `skos:changeNote`
 
 ## Dublin Core properties
 
