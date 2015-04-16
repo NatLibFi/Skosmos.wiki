@@ -398,7 +398,7 @@ Example: <http://api.finto.fi/rest/v1/yso/narrowerTransitive?uri=http://www.yso.
 Parameters:
 
 * uri (mandatory): URI of the concept whose hierarchy to return
-* lang (optional): Language of labels. If not given, labels in all languages are returned.
+* lang (optional): Language of labels. If not given, labels are returned with the default language of the vocabulary.
 
 Returns the hierarchical context of the requested concept. The hierarchy is intended to be used in a hierarchical display and contains the following information:
 
