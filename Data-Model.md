@@ -73,7 +73,7 @@ Both the old DC 1.1 (namespace prefix `dc11`) and the newer DC Terms (prefix `dc
 
 ## Notations
 
-Not yet supported, see [issue 166](https://github.com/NatLibFi/Skosmos/issues/166).
+Notations (`skos:notation`) are displayed as part of the headline on concept pages and in search result lists.
 
 ## Other properties
 
