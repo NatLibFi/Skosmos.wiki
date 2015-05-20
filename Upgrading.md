@@ -18,9 +18,13 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 1.0 to 1.1
+
+* nothing special
+
 ## From Skosmos 0.7.x to 1.0
 
-* nothing special?
+* nothing special
 
 ## From Skosmos 0.6.x to 0.7
 
