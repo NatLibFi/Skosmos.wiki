@@ -35,10 +35,10 @@ Clone the code from Github:
 
 # 2. Install dependencies
 
-Skosmos requires a number of PHP libraries, which are installed using [http://getcomposer.org Composer]. 
+Skosmos requires a number of PHP libraries, which are installed using [Composer](http://getcomposer.org). 
 
 First you need to download Composer, unless you have it on your system already:
-  * wget https://getcomposer.org/composer.phar
+  * `wget https://getcomposer.org/composer.phar`
 
 Install the dependencies like this (assuming you downloaded composer.phar as above):
 
