@@ -1,5 +1,3 @@
-How to configure Skosmos
-
 # Introduction
 
 Skosmos is configured using two files:
@@ -23,7 +21,7 @@ This file, found under the `view` directory, can be used to set the text shown o
 
 # footer.inc
 
-This file, found under the `view` directory, is intended for adding !JavaScript tracking code (e.g. Google Analytics or Piwik) for all HTML pages. It is interpreted as a Twig template.
+This file, found under the `view` directory, is intended for adding JavaScript tracking code (e.g. Google Analytics or Piwik) for all HTML pages. It is interpreted as a Twig template.
 
 # left.inc and right.inc
 
