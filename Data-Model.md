@@ -59,7 +59,7 @@ Both the old DC 1.1 (namespace prefix `dc11`) and the newer DC Terms (prefix `dc
 * `dc:description` and `dc11:description`
 * `dc:creator` and `dc11:creator`
 * `dc:contributor` and `dc11:contributor`
-* `dc:rigts` and `dc11:rights`
+* `dc:rights` and `dc11:rights`
 * `dc:license` and `dc11:license`
 * `dc:publisher` and `dc11:publisher`
 * `dc:source` and `dc11:source`
