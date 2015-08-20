@@ -27,11 +27,11 @@ You can download archives of released versions from here: https://github.com/Nat
 
 Clone the code from Github:
 
-**Development version:**
+**Development version (master branch):**
   * `git clone https://github.com/NatLibFi/Skosmos.git skosmos`
 
 **Current stable version (maintenance branch):**
-  * `git clone -b v1.0-maintenance https://github.com/NatLibFi/Skosmos.git skosmos`
+  * `git clone -b v1.1-maintenance https://github.com/NatLibFi/Skosmos.git skosmos`
 
 # 2. Install dependencies
 
