@@ -193,7 +193,7 @@ The returned object contains a `results` field containing an array of objects wi
 | prefLabel | required | Preferred label of concept | 
 | altLabel | optional | Alternate label of concept, if found via that label | 
 | exvocab | optional | If the concept was external to the vocabulary, the identifier of the real vocabulary where it belongs |
-| broader | optional | Broader concepts of the concepts, as a list of objects with the fields `uri` and `prefLabel`. Only returned when `fields=broader` parameter is used. Labels for broader concepts are returned if the `labellang` parameter has been set. |
+| broader | optional | Broader concepts of the concept, as a list of objects with the fields `uri` and `prefLabel`. Only returned when `fields=broader` parameter is used. Labels for broader concepts are returned if the `labellang` parameter has been set. |
 
 Example: <http://api.finto.fi/rest/v1/ysa/search?query=cat*&lang=fi>
 
