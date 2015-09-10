@@ -493,6 +493,7 @@ The returned object contains a `groups` field containing an array of objects wit
 | ----- | --------- | ----------- |
 | uri | required | URI of concept group | 
 | prefLabel | required | Preferred label of concept group |
+| super | optional | Super group URI(s) |
 | hasMembers | required | Boolean value indicating whether the group has member concepts or if the group is a super group for a another group |
 
 Introduced in Skosmos 1.2.
