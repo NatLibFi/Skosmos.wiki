@@ -476,3 +476,46 @@ The returned object contains a `related` field containing an array of objects wi
 | prefLabel | required | Preferred label of concept |
 
 Example: <http://api.finto.fi/rest/v1/yso/related?uri=http://www.yso.fi/onto/yso/p19378&lang=en>
+
+## /`<vocid>`/groups
+
+*NOT IMPLEMENTED*
+
+Parameters:
+
+* lang (optional): Language of labels. If not given, labels are returned in the default language of the vocabulary.
+
+Returns the related concepts of the requested concept in JSON-LD format. If decoded into RDF, the result is a vocabulary fragment expressed as SKOS.
+
+The returned object contains a `groups` field containing an array of objects with the following fields:
+
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| uri | required | URI of concept group | 
+| prefLabel | required | Preferred label of concept group |
+| hasMembers | required | Boolean value indicating whether the group has member concepts or if the group is a super group for a another group |
+
+Introduced in Skosmos 1.2.
+
+## /`<vocid>`/groupMembers
+
+*NOT IMPLEMENTED*
+
+Parameters:
+
+* uri (mandatory): URI of the concept group whose contents to return
+* lang (optional): Language of labels. If not given, labels are returned in the default language of the vocabulary.
+
+Returns the related concepts of the requested concept in JSON-LD format. If decoded into RDF, the result is a vocabulary fragment expressed as SKOS.
+
+The returned object contains a `members` field containing an array of objects with the following fields:
+
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| uri | required | URI of concept group | 
+| prefLabel | required | Preferred label of concept group |
+| isSuper | required | Boolean value indicating whether the group is a supergroup for a another concept group |
+| hasMembers | required | Boolean value indicating whether the group has member concepts or if the group is a super group for a another group |
+| type | required | Type(s) of the resource |
+
+Introduced in Skosmos 1.2.
