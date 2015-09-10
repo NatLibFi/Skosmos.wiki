@@ -485,7 +485,7 @@ Parameters:
 
 * lang (optional): Language of labels. If not given, labels are returned in the default language of the vocabulary.
 
-Returns the related concepts of the requested concept in JSON-LD format. If decoded into RDF, the result is a vocabulary fragment expressed as SKOS.
+Returns concept groups of the vocabulary in JSON-LD format. If decoded into RDF, the result is a vocabulary fragment expressed as SKOS.
 
 The returned object contains a `groups` field containing an array of objects with the following fields:
 
@@ -506,7 +506,7 @@ Parameters:
 * uri (mandatory): URI of the concept group whose contents to return
 * lang (optional): Language of labels. If not given, labels are returned in the default language of the vocabulary.
 
-Returns the related concepts of the requested concept in JSON-LD format. If decoded into RDF, the result is a vocabulary fragment expressed as SKOS.
+Returns the concepts and concept groups that belong to the concept group in JSON-LD format. If decoded into RDF, the result is a vocabulary fragment expressed as SKOS.
 
 The returned object contains a `members` field containing an array of objects with the following fields:
 
