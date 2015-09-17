@@ -8,7 +8,7 @@ Steps to perform around a release:
 7. Commit additional patches to the maintenance branch if necessary
 8. Update the [[Upgrading]] page and check other wiki documentation possibly affected by the release, e.g. [[Installation]]
 9. When everything is fine, make a release from the maintenance branch using the GitHub Releases UI
-10. Upgrade the production installs to the new release (make sure to also migrate custom CSS changes)
+10. Upgrade the production installs to the new release (make sure to also migrate new configuration directives, custom CSS changes, headers and footers etc.)
 11. Switch your working directory back to the master branch: `git checkout master`
 12. Add a tag to mark the beginning of a new development cycle: `git tag -a v1.0-dev -m "mark the start of 1.0 development"`
 13. Push the new tag to GitHub: `git push --tags`
