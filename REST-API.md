@@ -227,7 +227,9 @@ Example: <http://api.finto.fi/rest/v1/ysa/lookup?label=kissat&lang=fi>
 
 Returns the number of skos:Concepts in the vocabulary.
 
-Parameters: none.
+Parameters:
+
+* lang (optional): language to use for the vocabulary title, e.g. "en" or "fi". If not given, the default language of the vocabulary will be used.
 
 The returned object contains the following fields:
 
@@ -438,7 +440,7 @@ Example: <http://api.finto.fi/rest/v1/yso/hierarchy?uri=http://www.yso.fi/onto/y
 Parameters:
 
 * uri (mandatory): URI of the concept whose children to return
-* lang (optional): Language of labels. If not given, labels in all languages are returned.
+* lang (optional): Language of labels. If not given, labels are returned with the default language of the vocabulary.
 
 Returns the children of the requested concept. The data is intended to be used in a hierarchical display and contains the following information:
 
@@ -464,7 +466,7 @@ Example: <http://api.finto.fi/rest/v1/yso/children?uri=http://www.yso.fi/onto/ys
 Parameters:
 
 * uri (mandatory): URI of the concept whose related concepts to return
-* lang (optional): Language of labels. If not given, labels in all languages are returned.
+* lang (optional): Language of labels. If not given, labels are returned with the default language of the vocabulary.
 
 Returns the related concepts of the requested concept in JSON-LD format. If decoded into RDF, the result is a vocabulary fragment expressed as SKOS.
 
@@ -478,8 +480,6 @@ The returned object contains a `related` field containing an array of objects wi
 Example: <http://api.finto.fi/rest/v1/yso/related?uri=http://www.yso.fi/onto/yso/p19378&lang=en>
 
 ## /`<vocid>`/groups
-
-*NOT IMPLEMENTED*
 
 Parameters:
 
@@ -499,8 +499,6 @@ The returned object contains a `groups` field containing an array of objects wit
 Introduced in Skosmos 1.2.
 
 ## /`<vocid>`/groupMembers
-
-*NOT IMPLEMENTED*
 
 Parameters:
 
