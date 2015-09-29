@@ -16,9 +16,10 @@ Steps to perform around a release:
 
 # Backporting fixes to the maintenance branch
 
-1. Make sure you're up to date and switch to the maintenance branch: `git pull && git checkout v0.7-maintenance`
+1. Make sure you're up to date and switch to the maintenance branch: `git pull && git checkout v1.2-maintenance`
 2. Go through the list of commits on the master branch and cherry-pick the ones you want to have: `git cherry-pick -x 7bd1a30a629992fd5c400b0d05e785cdb24f43aa`
-3. Test that the maintenance branch works in staging: `git pull && git checkout v1.0-maintenance && php composer.phar self-update && php composer.phar update --no-dev && apachectl restart`
+3. Push your changes to GitHub: `git push`
+3. Test that the maintenance branch works in staging: `git pull && git checkout v1.2-maintenance && php composer.phar self-update && php composer.phar update --no-dev && apachectl restart`
 4. Commit additional patches to the maintenance branch if necessary
 5. Upgrade the production installs to the new release
 6. When you have a suitable set of fixes, make a maintenance release using the GitHub UI
