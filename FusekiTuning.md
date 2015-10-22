@@ -12,7 +12,7 @@ Finto.fi uses -Xmx8G on a machine with 16GB of memory, with the Jetty thread poo
 
 By default Fuseki has no timeouts. Thus a complex SPARQL query may cause it to consume lots of CPU for a long time, which then badly affects other queries. It is often better to abort such futile queries. You can specify ARQ query timeouts in the Fuseki configuration file like this:
 
-```
+```turtle
 <#dataset> rdf:type      tdb:DatasetTDB ;
     ja:context [ ja:cxtName "arq:queryTimeout" ;  ja:cxtValue "30000" ] ;
 ```
@@ -78,7 +78,7 @@ Using a caching reverse proxy (e.g. Varnish or nginx) is recommended, either in 
 
 The simplest possible setup is using Varnish in front of Fuseki. You can use a VCL configuration such as this one:
 
-```
+```vcl
 backend default {
     .host = "127.0.0.1";
     .port = "3030";
