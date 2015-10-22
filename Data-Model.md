@@ -91,7 +91,7 @@ Make sure to also set a label for each type. Also make sure that instances of th
 
 Example:
 
-```
+```turtle
 ex:Place a owl:Class ;
   rdfs:subClassOf skos:Concept ;
   rdfs:label "Place"@en .
