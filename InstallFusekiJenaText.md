@@ -28,7 +28,7 @@ To use the index, you will need to run Fuseki with a configuration file, such as
 
 
 
-```
+```turtle
 ## Example of a TDB dataset and text index published using Fuseki
 
 @prefix :        <#> .
@@ -117,7 +117,7 @@ text:TextIndexLucene  rdfs:subClassOf   text:TextIndex .
 
 NOTE: Before Skosmos 0.6, the required text index configuration was the following:
 
-```
+```turtle
 <#entMap> a text:EntityMap ;
     text:entityField      "uri" ;
     text:graphField       "graph" ; ## enable graph-specific indexing
