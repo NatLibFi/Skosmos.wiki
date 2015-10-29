@@ -2,11 +2,16 @@ How to translate Skosmos to a new language, or to edit existing translations
 
 # Translation basics
 
-Translations are implemented using gettext and managed by editing `po` files. In addition, the translations and locales to use in a particular installation are defined by the LANGUAGES setting in `config.inc`; see [[Configuration]] for details.
+Translations for user interface elements are implemented using gettext. The translations and locales to use in a particular installation are defined by the LANGUAGES setting in `config.inc`; see [[Configuration]] for details.
+
+Translations are managed in two different ways, for different languages:
+
+* "Core" languages maintained by the National Library of Finland (Finnish, Swedish, English), the translations are maintained using Poedit and using it to edit `po` files directly. 
+* Contributed languages (all others), the translations are maintained on the [Transifex](https://www.transifex.com/national-library-of-finland/skosmos/dashboard/) platform.
 
 ## Using Poedit
 
-Translations are best edited using [Poedit](http://www.poedit.net/).
+Translations can edited using [Poedit](http://www.poedit.net/).
 
 * Install Poedit in Debian/Ubuntu: `apt-get install poedit`
 * Install [Twig Gettext Extractor](https://github.com/umpirsky/Twig-Gettext-Extractor) to let Poedit parse translatable strings from Twig templates.
@@ -37,7 +42,15 @@ After you have made the desired changes to the .po file you will need to run the
 
 To translate to a new language, you need to:
 
-* Create a `.po` file for that language under `resource/translation/` using e.g. Poedit.
-* Create a directory `resource/translation/<lang>/LC_MESSAGES/` (where `<lang>` is the language code for your new language).
-* Run `trans_script` to compile `.mo` files from the `.po` files.
-* Add the new language to `config.inc` so it gets used.
+1. Register as a user on Transifex
+2. Check the [Skosmos project page](https://www.transifex.com/national-library-of-finland/skosmos/dashboard/) on Transifex to see if your language is already there
+  * if it is, you can request to join the translation team
+  * if not, you can request a new language to be added
+3. Once you have been approved as translator, you can start translating messages into your language. You can ask for help on the skosmos-users mailing list if necessary.
+4. Once your language is ready, ask for it to be integrated into Skosmos (open an issue here on GitHub). Or you can try it out for yourself like this:
+  * download the messages from Transifex using the "download for use" link
+  * save the file as resource/translations/skosmos_XX.po where XX is your ISO 639-1 language code
+  * run the trans_script shell script to compile the messages into a `mo` file
+  * add the new language to `config.inc` so it gets used
+  * make sure that you have the locale for your language installed (check `locale -a` output); if not, you should install it (e.g. "sudo locale-gen xx-XX.utf8")
+  * restart Apache (so the gettext cache gets cleared)
