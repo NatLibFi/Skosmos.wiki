@@ -47,7 +47,8 @@ To translate to a new language, you need to:
   * if it is, you can request to join the translation team
   * if not, you can request a new language to be added
 3. Once you have been approved as translator, you can start translating messages into your language. You can ask for help on the skosmos-users mailing list if necessary.
-4. Once your language is ready, ask for it to be integrated into Skosmos (open an issue here on GitHub). Or you can try it out for yourself like this:
+  * check the translation instructions for each message, these have been provided for some messages that have previously been difficult to translate
+4. Once your translation is ready, ask for it to be integrated into Skosmos (open an issue here on GitHub). Or you can try it out for yourself like this:
   * download the messages from Transifex using the "download for use" link
   * save the file as resource/translations/skosmos_XX.po where XX is your ISO 639-1 language code
   * run the trans_script shell script to compile the messages into a `mo` file
