@@ -155,6 +155,7 @@ The returned object contains a `topconcepts` field containing an array of object
 | ----- | --------- | ----------- |
 | uri | required | URI of concept | 
 | label | optional | Label of concept |
+| notation | optional | Notation of concept |
 
 Example: <http://api.finto.fi/rest/v1/yso/topConcepts?lang=fi>
 
@@ -424,6 +425,7 @@ The returned object contains a `broaderTransitive` field containing an object ha
 | top | optional | This field is present if the current concept is a toplevel concept in the vocabulary and contains the concept scheme URI | 
 | broader | optional | Broader concepts expressed as an array of concept URIs | 
 | narrower | optional | Narrower concepts expressed as an array of objects (see below). |
+| notation | optional | Notation of concept |
 
 The narrower concepts are expressed as objects with the following fields:
 
@@ -432,6 +434,7 @@ The narrower concepts are expressed as objects with the following fields:
 | uri | required | URI of concept | 
 | prefLabel | required | Preferred label of concept | 
 | hasChildren | required | Boolean value indicating whether the current concept has children (grandchildren of the requested concept) |
+| notation | optional | Notation of concept |
 
 Example: <http://api.finto.fi/rest/v1/yso/hierarchy?uri=http://www.yso.fi/onto/yso/p19378&lang=en>
 
@@ -458,6 +461,7 @@ The returned object contains a `narrower` field containing an array of objects w
 | uri | required | URI of concept | 
 | prefLabel | required | Preferred label of concept | 
 | hasChildren | required | Boolean value indicating whether the current concept has children (grandchildren of the requested concept) |
+| notation | optional | Notation of concept |
 
 Example: <http://api.finto.fi/rest/v1/yso/children?uri=http://www.yso.fi/onto/yso/p19378&lang=en>
 
