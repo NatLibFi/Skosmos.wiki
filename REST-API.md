@@ -156,6 +156,7 @@ The returned object contains a `topconcepts` field containing an array of object
 | uri | required | URI of concept | 
 | label | optional | Label of concept |
 | notation | optional | Notation of concept |
+| hasChildren | required | Boolean value indicating whether the concept has narrower concepts |
 
 Example: <http://api.finto.fi/rest/v1/yso/topConcepts?lang=fi>
 
