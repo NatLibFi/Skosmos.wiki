@@ -18,6 +18,9 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 1.2 to 1.3
+* nothing special
+
 ## From Skosmos 1.1 to 1.2
 
 * There is a new setting HTTP_TIMEOUT that you need to set in your `config.inc` file. See `config.inc.dist` for an example.
