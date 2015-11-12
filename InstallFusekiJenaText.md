@@ -115,23 +115,6 @@ text:TextIndexLucene  rdfs:subClassOf   text:TextIndex .
          ) .
 ```
 
-NOTE: Before Skosmos 0.6, the required text index configuration was the following:
-
-```turtle
-<#entMap> a text:EntityMap ;
-    text:entityField      "uri" ;
-    text:graphField       "graph" ; ## enable graph-specific indexing
-    text:defaultField     "text" ; ## Must be defined in the text:map
-    text:map (
-         # skos:prefLabel
-         [ text:field "text" ; text:predicate skos:prefLabel ]
-         # skos:altLabel
-         [ text:field "text" ; text:predicate skos:altLabel ]
-         # skos:hiddenLabel
-         [ text:field "text" ; text:predicate skos:hiddenLabel ]
-         ) .
-```
-
 Save this as jena-text-config.ttl and now you can run Fuseki with `./fuseki-server --config jena-text-config.ttl`
 
 In order to get fuseki to use this config file by default, add the following line to /etc/environment:
