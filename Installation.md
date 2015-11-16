@@ -70,6 +70,10 @@ Now you should be able to access the front page of Skosmos using the URL http://
 * Check that mod_rewrite is enabled in the Apache configuration
 * Check that `AllowOverride All` is set for the `DocumentRoot` (or the directory where you installed Skosmos)
 
+If you are using SELinux (e.g. RHEL/CentOS) you will also need to give Apache permission to perform network connections so that Skosmos can access SPARQL endpoints. The simplest way to do this is:
+
+* `setsebool -P httpd_can_network_connect on`
+
 # 4. Configure PHP
 
 The default PHP configuration provided by your distribution is probably fine for Skosmos, but you may want to check `php.ini` anyway. Here are some things to check:
