@@ -92,6 +92,7 @@ text:TextIndexLucene  rdfs:subClassOf   text:TextIndex .
     text:directory <file:/tmp/lucene> ;
     ##text:directory "mem" ;
     text:entityMap <#entMap> ;
+    text:storeValues true ; ## required for Skosmos 1.4
     .
 
 # Text index configuration for Skosmos 0.6 and above (requires Fuseki 1.1.1+)
@@ -99,6 +100,8 @@ text:TextIndexLucene  rdfs:subClassOf   text:TextIndex .
     text:entityField      "uri" ;
     text:graphField       "graph" ; ## enable graph-specific indexing
     text:defaultField     "pref" ; ## Must be defined in the text:map
+    text:uidField         "uid" ; ## recommended for Skosmos 1.4+
+    text:langField        "lang" ; ## required for Skosmos 1.4
     text:map (
          # skos:prefLabel
          [ text:field "pref" ;
@@ -112,43 +115,10 @@ text:TextIndexLucene  rdfs:subClassOf   text:TextIndex .
          [ text:field "hidden" ;
            text:predicate skos:hiddenLabel ;
            text:analyzer [ a text:LowerCaseKeywordAnalyzer ] ]
-         ) .
+         ) . 
 ```
 
 Save this as jena-text-config.ttl and now you can run Fuseki with `./fuseki-server --config jena-text-config.ttl`
-
-Starting from Skosmos 1.4, the last two blocks should be replaced with these:
-```
-<#indexLucene> a text:TextIndexLucene ;
-    text:directory <file:/tmp/lucene> ;
-    ##text:directory "mem" ;
-    text:entityMap <#entMap> ;
-    text:storeValues true ;
-    .
-
-# Text index configuration for Skosmos 0.6 and above (requires Fuseki 1.1.1+)
-<#entMap> a text:EntityMap ;
-    text:entityField      "uri" ;
-    text:graphField       "graph" ; ## enable graph-specific indexing
-    text:defaultField     "pref" ; ## Must be defined in the text:map
-    text:uidField         "uid" ;
-    text:langField        "lang" ;
-    text:map (
-         # skos:prefLabel
-         [ text:field "pref" ;
-           text:predicate skos:prefLabel ;
-           text:analyzer [ a text:LowerCaseKeywordAnalyzer ] ]
-         # skos:altLabel
-         [ text:field "alt" ;
-           text:predicate skos:altLabel ;
-           text:analyzer [ a text:LowerCaseKeywordAnalyzer ] ]
-         # skos:hiddenLabel
-         [ text:field "hidden" ;
-           text:predicate skos:hiddenLabel ;
-           text:analyzer [ a text:LowerCaseKeywordAnalyzer ] ]
-         ) .
-```
-
 
 In order to get fuseki to use this config file by default, add the following line to /etc/environment:
 FUSEKI_CONF="/actual/full/path/goes/here/jena-text-config.ttl"
