@@ -20,7 +20,7 @@ The normal upgrade procedure is:
 
 ## From Skosmos 1.3 to 1.4 (not yet released)
 
-* Skosmos 1.4 requires Jena Fuseki 1.3.0 or 2.3.0 if you use the JenaText index. With this version of Fuseki we make use of the new features in jena-text to provide even faster text search and alphabetical index. You will also need to change the Fuseki configuration and rebuild the text index. See the [[InstallFusekiJenaText]] page for details about the new text index configuration.
+* Skosmos 1.4 requires Jena Fuseki 1.3.0 or 2.3.0 if you use the JenaText index. With this version of Fuseki we make use of the new features in Jena 3 to provide even faster text search and alphabetical index. You will also need to change the Fuseki configuration and rebuild the text index. See the [[InstallFusekiJenaText]] page for details about the new text index configuration. Note that these versions of Jena Fuseki require a Java 8 environment, so you may need to upgrade that first.
 
 ## From Skosmos 1.2 to 1.3
 * nothing special
