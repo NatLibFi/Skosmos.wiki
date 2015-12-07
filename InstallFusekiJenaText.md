@@ -2,7 +2,7 @@ Installing Fuseki with the jena-text extension
 
 # Introduction
 
-Jena Fuseki is a SPARQL server and triple store which is the recommended backend for Skosmos. The [jena-text](http://jena.staging.apache.org/documentation/query/text-query.html) extension can be used for faster text search. It is included in Fuseki 1.0.0 and above. Fuseki 1.0.1 or later is recommended, because it includes graph-specific indexing.
+Jena Fuseki is a SPARQL server and triple store which is the recommended backend for Skosmos. The [jena-text](http://jena.staging.apache.org/documentation/query/text-query.html) extension can be used for faster text search. Fuseki 1.0.1 or later is recommended, because it includes graph-specific indexing. Fuseki 1.3.0+ or 2.3.0+ is required for Skosmos 1.4 and above.
 
 # Download #
 
@@ -116,6 +116,39 @@ text:TextIndexLucene  rdfs:subClassOf   text:TextIndex .
 ```
 
 Save this as jena-text-config.ttl and now you can run Fuseki with `./fuseki-server --config jena-text-config.ttl`
+
+Starting from Skosmos 1.4, the last two blocks should be replaced with these:
+```
+<#indexLucene> a text:TextIndexLucene ;
+    text:directory <file:/tmp/lucene> ;
+    ##text:directory "mem" ;
+    text:entityMap <#entMap> ;
+    text:storeValues true ;
+    .
+
+# Text index configuration for Skosmos 0.6 and above (requires Fuseki 1.1.1+)
+<#entMap> a text:EntityMap ;
+    text:entityField      "uri" ;
+    text:graphField       "graph" ; ## enable graph-specific indexing
+    text:defaultField     "pref" ; ## Must be defined in the text:map
+    text:uidField         "uid" ;
+    text:langField        "lang" ;
+    text:map (
+         # skos:prefLabel
+         [ text:field "pref" ;
+           text:predicate skos:prefLabel ;
+           text:analyzer [ a text:LowerCaseKeywordAnalyzer ] ]
+         # skos:altLabel
+         [ text:field "alt" ;
+           text:predicate skos:altLabel ;
+           text:analyzer [ a text:LowerCaseKeywordAnalyzer ] ]
+         # skos:hiddenLabel
+         [ text:field "hidden" ;
+           text:predicate skos:hiddenLabel ;
+           text:analyzer [ a text:LowerCaseKeywordAnalyzer ] ]
+         ) .
+```
+
 
 In order to get fuseki to use this config file by default, add the following line to /etc/environment:
 FUSEKI_CONF="/actual/full/path/goes/here/jena-text-config.ttl"
