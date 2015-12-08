@@ -11,9 +11,9 @@ To translate to a new language, you need to:
 
 1. Register as a user on Transifex
 2. Check the [Skosmos project page](https://www.transifex.com/national-library-of-finland/skosmos/dashboard/) on Transifex to see if your language is already there
-  * if it is, you can request to join the translation team
-  * if not, you can request a new language to be added
-3. Once you have been approved as translator, you can start translating messages into your language (click on "Translate" and select the target language and the resource "skosmos_en.po"). 
+  * if it is, you can request to join the translation team. The request should be immediately accepted.
+  * if not, you can request a new language to be added. This might take a few days.
+3. Once the target language exists and you have been approved as translator, you can start translating messages into your language (click on "Translate" and select the target language and the resource "skosmos_en.po"). 
   * You can ask for help on the [skosmos-users](https://groups.google.com/forum/#!forum/skosmos-users) mailing list / web forum if necessary.
   * Be sure the check the translation instructions for each message, these have been provided for some messages that have previously been difficult to translate. In the translation view, the instructions are just above the box where you enter the translation.
 4. Once your translation is ready, ask for it to be integrated into Skosmos (open an issue here on GitHub). If you are a developer, you can try it out for yourself like this:
