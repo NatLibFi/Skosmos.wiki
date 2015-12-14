@@ -95,7 +95,7 @@ text:TextIndexLucene  rdfs:subClassOf   text:TextIndex .
     text:storeValues true ; ## required for Skosmos 1.4
     .
 
-# Text index configuration for Skosmos 0.6 and above (requires Fuseki 1.1.1+)
+# Text index configuration for Skosmos 1.4 and above (requires Fuseki 1.3.0+ or 2.3.0+)
 <#entMap> a text:EntityMap ;
     text:entityField      "uri" ;
     text:graphField       "graph" ; ## enable graph-specific indexing
