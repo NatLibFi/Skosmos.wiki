@@ -29,4 +29,4 @@ These files, under the `view` directory, can be used to add additional boxes on 
 
 # custom-favicon.ico
 
-If you put a favicon with this filename in the root folder of the Skosmos install, it will be used instead of the default Skosmos favicon.
+If you put a favicon with this filename in the root folder of the Skosmos install, it will be used instead of the default Skosmos favicon. (Skosmos 1.4+)
