@@ -26,3 +26,7 @@ This file, found under the `view` directory, is intended for adding JavaScript t
 # left.inc and right.inc
 
 These files, under the `view` directory, can be used to add additional boxes on the front page. They are interpreted as Twig templates. See `left.inc.dist` for an example.
+
+# custom-favicon.ico
+
+If you put a favicon with this filename in the root folder of the Skosmos install, it will be used instead of the default Skosmos favicon.
