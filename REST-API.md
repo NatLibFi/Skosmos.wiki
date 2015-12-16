@@ -63,6 +63,7 @@ Parameters:
 * parent (optional): limit search to concepts which have the given concept (specified by URI) as parent in their transitive broader hierarchy
 * group (optional): limit search to concepts in the given group (specified by URI)
 * fields (optional): space-separated list of extra fields to include in the results. Supported values: "broader"
+* unique (optional): boolean flag to indicate that each concept should be returned only once, instead of returning all the different ways it could match (for example both via prefLabel and altLabel)
 
 Returns a list of search results in JSON-LD format. If decoded into RDF, the result is a vocabulary fragment expressed as SKOS. See the [vocabulary-specific search method](#vocidsearch) below for more details on the query language and the result format.
 
@@ -182,6 +183,7 @@ Parameters:
 * maxhits (optional): Maximum number of results to return. If not given, maxhits will default to 100. (default settable in config.inc)
 * offset (optional): offset where to start in the result set, useful for paging the result. If not given, defaults to 0.
 * fields (optional): space-separated list of extra fields to include in the results. Supported values: "broader"
+* unique (optional): boolean flag to indicate that each concept should be returned only once, instead of returning all the different ways it could match (for example both via prefLabel and altLabel)
 
 Returns a list of search results in JSON-LD format. The search is performed as a case-insensitive pattern, where an asterisk (`*`) may be used as wildcard. E.g. `"cat*"` may return results such as "CATCH-22" and "categorization". If decoded into RDF, the result is a vocabulary fragment expressed as SKOS.
 
