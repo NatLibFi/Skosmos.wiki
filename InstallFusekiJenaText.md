@@ -2,7 +2,7 @@ Installing Fuseki with the jena-text extension
 
 # Introduction
 
-Jena Fuseki is a SPARQL server and triple store which is the recommended backend for Skosmos. The [jena-text](http://jena.staging.apache.org/documentation/query/text-query.html) extension can be used for faster text search. Fuseki 1.0.1 or later is recommended, because it includes graph-specific indexing. Fuseki 1.3.0+ or 2.3.0+ is required for Skosmos 1.4 and above.
+Jena Fuseki is a SPARQL server and triple store which is the recommended backend for Skosmos. The [jena-text](http://jena.staging.apache.org/documentation/query/text-query.html) extension can be used for faster text search. Fuseki 1.0.1 or later is recommended, because it includes graph-specific indexing. Fuseki 1.3.0+ or 2.3.0+ is required for Skosmos 1.4 and above. NOTE: Fuseki 1.3.1 and 2.3.1 have a [bug](https://issues.apache.org/jira/browse/JENA-1093) which affects Skosmos so they are not recommended.
 
 # Download #
 
