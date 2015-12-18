@@ -106,16 +106,19 @@ text:TextIndexLucene  rdfs:subClassOf   text:TextIndex .
          # skos:prefLabel
          [ text:field "pref" ;
            text:predicate skos:prefLabel ;
-           text:analyzer [ a text:LowerCaseKeywordAnalyzer ] ]
+           text:analyzer [ a text:LowerCaseKeywordAnalyzer ]
+         ]
          # skos:altLabel
          [ text:field "alt" ;
            text:predicate skos:altLabel ;
-           text:analyzer [ a text:LowerCaseKeywordAnalyzer ] ]
+           text:analyzer [ a text:LowerCaseKeywordAnalyzer ]
+         ]
          # skos:hiddenLabel
          [ text:field "hidden" ;
            text:predicate skos:hiddenLabel ;
-           text:analyzer [ a text:LowerCaseKeywordAnalyzer ] ]
-         ) . 
+           text:analyzer [ a text:LowerCaseKeywordAnalyzer ]
+         ]
+     ) . 
 ```
 
 Save this as jena-text-config.ttl and now you can run Fuseki with `./fuseki-server --config jena-text-config.ttl`
