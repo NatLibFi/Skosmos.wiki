@@ -1,4 +1,4 @@
-Starting from version 1.4 Skosmos relies exclusively on the jena-text index for text searches (as long as JenaText is set as the SPARQL dialect). This means that the jena-text [analyzer configuration](https://jena.apache.org/documentation/query/text-query.html#configuring-an-analyzer) can be adjusted to make different kinds of matching strategies possible.
+Starting from version 1.4 Skosmos relies exclusively on the jena-text index for text searches (as long as JenaText is set as the SPARQL dialect in config.inc). This means that the jena-text [analyzer configuration](https://jena.apache.org/documentation/query/text-query.html#configuring-an-analyzer) can be adjusted to make different kinds of matching strategies possible.
 
 **NOTE** Using alternative analyzers is an experimental feature and hasn't been tested much at the time of the 1.4 release. Please try it and report your experiences in the [skosmos-users](https://groups.google.com/forum/#!forum/skosmos-users) group or as issues here on GitHub!
 
