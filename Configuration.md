@@ -11,6 +11,8 @@ You can start by copying config.inc.dist to config.inc: `cp config.inc.dist conf
 
 Check the settings in config.inc. The comments should describe what each setting does.
 
+If you are running behind a reverse proxy you will probably need to [set the base URL](https://github.com/NatLibFi/Skosmos/wiki/ReverseProxy).
+
 # vocabularies.ttl
 
 This is a Turtle file listing all the vocabularies and containing a small SKOS classification that defines the categories shown on the front page of ONKI Light. See [[Vocabularies]] for details.
