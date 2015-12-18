@@ -26,6 +26,10 @@ Another alternative is [StandardAnalyzer](http://lucene.apache.org/core/5_4_0/an
            text:analyzer [ a text:StandardAnalyzer ]
 ```
 
+# Language-specific analyzers
+
+Jena-text can intelligently choose an analyzer based on the language of labels using a [MultilingualAnalyzer](https://jena.apache.org/documentation/query/text-query.html#multilingual-support). Some of these analyzers perform stemming and/or use language-specific stop word lists. See the jena-text documentation for details on how to configure this.
+
 # Accent folding i.e. matching regardless of diacritics
 
 Searches can be made diacritic-insensitive (e.g. a search for `deja vu` will match `déjà vu`) by using a ConfigurableAnalyzer which is configured to use an [ASCIIFoldingFilter](http://lucene.apache.org/core/5_4_0/analyzers-common/org/apache/lucene/analysis/miscellaneous/ASCIIFoldingFilter.html). This filter drops all non-ASCII characters into their nearest ASCII equivalents, for example `éïèåäö` will become `eieaao`. The downside of this simple algorithm is that in many languages, some diacritics are more significant than others - for example in Finnish "paatos" and "päätös" are completely different words but with this algorithm searches for any one of them will also match the other. A more sophisticated, language-aware analyzer would be needed to avoid this kind of wrong results.
@@ -53,3 +57,4 @@ This is the same as above, but using [LetterTokenizer](http://lucene.apache.org/
              text:filters (text:ASCIIFoldingFilter text:LowerCaseFilter)
            ] 
 ```
+
