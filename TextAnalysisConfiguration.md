@@ -10,6 +10,8 @@ The default analyzer is LowerCaseKeywordAnalyzer and it is configured like this:
            text:analyzer [ a text:LowerCaseKeywordAnalyzer ]
 ```
 
+Note that you will need to rebuild the text index if you change the analyzer configuration.
+
 # Matching individual words
 
 The default configuration of Skosmos considers each label as a separate token and doesn't distinguish words within labels. This means that e.g. `fra*` doesn't match `academic fraud` (you need to use `*fra*` instead).
