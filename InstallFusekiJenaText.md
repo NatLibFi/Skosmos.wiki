@@ -126,7 +126,7 @@ Save this as jena-text-config.ttl and now you can run Fuseki with `./fuseki-serv
 In order to get fuseki to use this config file by default, add the following line to /etc/environment:
 FUSEKI_CONF="/actual/full/path/goes/here/jena-text-config.ttl"
 
-# Alternatives to the above jena-text configuration
+# Alternative configurations
 
 The above configuration is the suggested starting point but other configurations can be used as well, for example when other applications are also using the jena-text index. Skosmos (version 1.4+) has the following requirements for the jena-text configuration:
 
