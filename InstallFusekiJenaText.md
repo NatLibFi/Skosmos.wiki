@@ -134,7 +134,7 @@ The above configuration is the suggested starting point but other configurations
 2. [Alternative analyzer configurations](TextAnalysisConfiguration) can be used instead of LowerCaseKeywordAnalyzer, but the analyzer MUST be case-insensitive.
 3. The analyzer configuration SHOULD be the same for all SKOS properties (`prefLabel`, `altLabel` and `hiddenLabel`).
 4. `text:storeValues` MUST be true.
-5: `text:langField` MUST be set to a unique field name.
+5. `text:langField` MUST be set to a unique field name.
 6. `text:graphField` SHOULD be set to a unique field name.
 7. `text:uidField` SHOULD be set to a unique field name.
 8. The `text:defaultField` setting is not used by Skosmos but jena-text itself requires that it MUST be set to one of the configured field names.
