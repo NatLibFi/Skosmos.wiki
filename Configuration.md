@@ -30,10 +30,14 @@ You can start by copying config.inc.dist to config.inc: `cp config.inc.dist conf
 | Default SPARQL-query extension, or "Generic" for plain SPARQL 1.1. Set to "JenaText" instead if you use Fuseki with the Jena text index. |
 | **FEEDBACK_ADDRESS** | null |
 | Default email address where the feedback form sends the messages. |
-| **FEEDBACK_ENVELOPE_SENDER** | Email address to set as the envelope sender for the feedback messages. |
-| **LOG_CAUGHT_EXCEPTIONS** | Whether or not to log caught exceptions. Defaults to false. |
-| **SERVICE_LOGO** | Customize the service logo by adding a path here. eg. 'resource/pics/custom_logo.png' |
-| **SERVICE_NAME** | Customize the service name. Defaults to "Skosmos". |
+| **FEEDBACK_ENVELOPE_SENDER** | null |
+| Email address to set as the envelope sender for the feedback messages. |
+| **LOG_CAUGHT_EXCEPTIONS** | false |
+| Whether or not to log caught exceptions. |
+| **SERVICE_LOGO** | null |
+| Customize the service logo by adding a path here. eg. 'resource/pics/custom_logo.png' | 
+| **SERVICE_NAME** | 'Skosmos' |
+| Customize the service name. |
 | **CUSTOM_CSS** | Customize the Skosmos CSS by adding a path to your own stylesheet here. eg. 'resource/css/custom.css' |
 | **UI_LANGUAGE_DROPDOWN** | Whether to display the UI language selection as a dropdown. This can be useful if you have more than 3 user interface languages. |
 
