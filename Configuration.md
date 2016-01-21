@@ -12,25 +12,25 @@ You can start by copying config.inc.dist to config.inc: `cp config.inc.dist conf
 
 | Setting / Description | Default value if not set |
 | ----- | --------- |
-| VOCABULARIES_FILE | 'vocabularies.ttl' |
+| **VOCABULARIES_FILE** | 'vocabularies.ttl' |
 | Filename of the vocabulary configuration file eg. 'vocabularies.ttl' |
-| HTTP_TIMEOUT | 5 |
+| **HTTP_TIMEOUT** | 5 |
 | External HTTP request timeout in seconds. Defaults to 5 seconds. |
-| $LANGUAGES | array('en' => 'en_GB.utf8' ) |
+| **$LANGUAGES** | array('en' => 'en_GB.utf8' ) |
 | A PHP array that defines the interface languages available and the corresponding locales |
-| TEMPLATE_CACHE | '/tmp/skosmos-template-cache/' |
+| **TEMPLATE_CACHE** | '/tmp/skosmos-template-cache/' |
 | Defines a location where twig caches it's rendered templates. 
-| DEFAULT_ENDPOINT | Default SPARQL endpoint address. A local Fuseki server is usually on "http://localhost:3030/ds/sparql/". | "http://localhost:3030/ds/sparql/" |
-| DEFAULT_SEARCH_LIMIT | How many items (maximum) to retrieve in search methods by default. This is used for the lazy loading of the search results page. The default value is 100. | 100 |
-| DEFAULT_TRANSITIVE_LIMIT | How many items (maximum) to retrieve in transitive property queries. Defaults to 1000. | 1000 |
-| DEFAULT_SPARQL_DIALECT | Default SPARQL-query extension, or "Generic" for plain SPARQL 1.1. Set to "JenaText" instead if you use Fuseki with the Jena text index. |
-| FEEDBACK_ADDRESS | Default email address where the feedback form sends the messages. |
-| FEEDBACK_ENVELOPE_SENDER | Email address to set as the envelope sender for the feedback messages. |
-| LOG_CAUGHT_EXCEPTIONS | Whether or not to log caught exceptions. Defaults to false. |
-| SERVICE_LOGO | Customize the service logo by adding a path here. eg. 'resource/pics/custom_logo.png' |
-| SERVICE_NAME | Customize the service name. Defaults to "Skosmos". |
-| CUSTOM_CSS | Customize the Skosmos CSS by adding a path to your own stylesheet here. eg. 'resource/css/custom.css' |
-| UI_LANGUAGE_DROPDOWN | Whether to display the UI language selection as a dropdown. This can be useful if you have more than 3 user interface languages. |
+| **DEFAULT_ENDPOINT** | Default SPARQL endpoint address. A local Fuseki server is usually on "http://localhost:3030/ds/sparql/". | "http://localhost:3030/ds/sparql/" |
+| **DEFAULT_SEARCH_LIMIT** | How many items (maximum) to retrieve in search methods by default. This is used for the lazy loading of the search results page. The default value is 100. | 100 |
+| **DEFAULT_TRANSITIVE_LIMIT** | How many items (maximum) to retrieve in transitive property queries. Defaults to 1000. | 1000 |
+| **DEFAULT_SPARQL_DIALECT** | Default SPARQL-query extension, or "Generic" for plain SPARQL 1.1. Set to "JenaText" instead if you use Fuseki with the Jena text index. |
+| **FEEDBACK_ADDRESS** | Default email address where the feedback form sends the messages. |
+| **FEEDBACK_ENVELOPE_SENDER** | Email address to set as the envelope sender for the feedback messages. |
+| **LOG_CAUGHT_EXCEPTIONS** | Whether or not to log caught exceptions. Defaults to false. |
+| **SERVICE_LOGO** | Customize the service logo by adding a path here. eg. 'resource/pics/custom_logo.png' |
+| **SERVICE_NAME** | Customize the service name. Defaults to "Skosmos". |
+| **CUSTOM_CSS** | Customize the Skosmos CSS by adding a path to your own stylesheet here. eg. 'resource/css/custom.css' |
+| **UI_LANGUAGE_DROPDOWN** | Whether to display the UI language selection as a dropdown. This can be useful if you have more than 3 user interface languages. |
 
 If you are running behind a reverse proxy you will probably need to [set the base URL](https://github.com/NatLibFi/Skosmos/wiki/ReverseProxy).
 
