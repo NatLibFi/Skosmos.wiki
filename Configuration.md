@@ -37,7 +37,7 @@ You can start by copying config.inc.dist to config.inc: `cp config.inc.dist conf
 | **SERVICE_LOGO** | null |
 | Customize the service logo by adding a path here. eg. 'resource/pics/custom_logo.png' | 
 | **SERVICE_NAME** | 'Skosmos' |
-| Customize the service name. |
+| Customize the service name displayed in the page titles. |
 | **CUSTOM_CSS** | null |
 | Customize the Skosmos CSS by adding a path to your own stylesheet here. eg. 'resource/css/custom.css' |
 | **UI_LANGUAGE_DROPDOWN** | false |
