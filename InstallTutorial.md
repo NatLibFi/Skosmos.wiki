@@ -1,0 +1,3 @@
+In this tutorial we will install Skosmos on a fresh Ubuntu 14.04 Server machine. The goal is to get Skosmos running and serving two example vocabularies: STW Thesaurus and UNESCO Thesaurus.
+
+A fresh Ubuntu 14.04.03 amd64 virtual machine was created for this purpose, with up to date system packages. None of the package sets (LAMP server etc) were installed during the OS install. Instead we will install the necessary packages in the steps below.
