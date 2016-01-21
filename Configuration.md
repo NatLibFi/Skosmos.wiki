@@ -11,7 +11,6 @@ You can start by copying config.inc.dist to config.inc: `cp config.inc.dist conf
 
 
 | Setting | Default value if not set |
-| Description |
 | ----- | --------- | ----------- | ----------- |
 | VOCABULARIES_FILE | 'vocabularies.ttl' |
 | Filename of the vocabulary configuration file eg. 'vocabularies.ttl' |
