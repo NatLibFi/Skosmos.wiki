@@ -10,15 +10,15 @@ Skosmos is configured using two files:
 You can start by copying config.inc.dist to config.inc: `cp config.inc.dist config.inc`
 
 
-| Setting | Description |
-| ----- | --------- | ----------- |
-| VOCABULARIES_FILE | Filename of the vocabulary configuration file eg. 'vocabularies.ttl' | 
-| HTTP_TIMEOUT | External HTTP request timeout in seconds. Defaults to 5 seconds. | 
-| $LANGUAGES | A PHP array that defines the interface languages available and the corresponding locales |
-| TEMPLATE_CACHE | Defines a location where twig caches it's rendered templates. Defaults to: /tmp/skosmos-template-cache/ |
-| DEFAULT_ENDPOINT | Default SPARQL endpoint address. A local Fuseki server is usually on "http://localhost:3030/ds/sparql/" which is also the default value. |
-| DEFAULT_SEARCH_LIMIT | How many items (maximum) to retrieve in search methods by default. This is used for the lazy loading of the search results page. The default value is 100. |
-| DEFAULT_TRANSITIVE_LIMIT | How many items (maximum) to retrieve in transitive property queries. Defaults to 1000. |
+| Setting | Description | Default value if not set |
+| ----- | --------- | ----------- | ----------- |
+| VOCABULARIES_FILE | Filename of the vocabulary configuration file eg. 'vocabularies.ttl' | 'vocabularies.ttl' |
+| HTTP_TIMEOUT | External HTTP request timeout in seconds. Defaults to 5 seconds. | 5 |
+| $LANGUAGES | A PHP array that defines the interface languages available and the corresponding locales | array('en' => 'en_GB.utf8' ) |
+| TEMPLATE_CACHE | Defines a location where twig caches it's rendered templates. | '/tmp/skosmos-template-cache/' |
+| DEFAULT_ENDPOINT | Default SPARQL endpoint address. A local Fuseki server is usually on "http://localhost:3030/ds/sparql/". | "http://localhost:3030/ds/sparql/" |
+| DEFAULT_SEARCH_LIMIT | How many items (maximum) to retrieve in search methods by default. This is used for the lazy loading of the search results page. The default value is 100. | 100 |
+| DEFAULT_TRANSITIVE_LIMIT | How many items (maximum) to retrieve in transitive property queries. Defaults to 1000. | 1000 |
 | DEFAULT_SPARQL_DIALECT | Default SPARQL-query extension, or "Generic" for plain SPARQL 1.1. Set to "JenaText" instead if you use Fuseki with the Jena text index. |
 | FEEDBACK_ADDRESS | Default email address where the feedback form sends the messages. |
 | FEEDBACK_ENVELOPE_SENDER | Email address to set as the envelope sender for the feedback messages. |
