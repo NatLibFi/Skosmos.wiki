@@ -15,6 +15,18 @@ You can start by copying config.inc.dist to config.inc: `cp config.inc.dist conf
 | VOCABULARIES_FILE | Filename of the vocabulary configuration file eg. 'vocabularies.ttl' | 
 | HTTP_TIMEOUT | External HTTP request timeout in seconds. Defaults to 5 seconds. | 
 | $LANGUAGES | A PHP array that defines the interface languages available and the corresponding locales |
+| TEMPLATE_CACHE | Defines a location where twig caches it's rendered templates. Defaults to: /tmp/skosmos-template-cache/ |
+| DEFAULT_ENDPOINT | Default SPARQL endpoint address. A local Fuseki server is usually on "http://localhost:3030/ds/sparql/" which is also the default value. |
+| DEFAULT_SEARCH_LIMIT | How many items (maximum) to retrieve in search methods by default. This is used for the lazy loading of the search results page. The default value is 100. |
+| DEFAULT_TRANSITIVE_LIMIT | How many items (maximum) to retrieve in transitive property queries. Defaults to 1000. |
+| DEFAULT_SPARQL_DIALECT | Default SPARQL-query extension, or "Generic" for plain SPARQL 1.1. Set to "JenaText" instead if you use Fuseki with the Jena text index |
+| FEEDBACK_ADDRESS | Default email address where the feedback form sends the messages. |
+| FEEDBACK_ENVELOPE_SENDER | Email address to set as the envelope sender for the feedback messages. |
+| LOG_CAUGHT_EXCEPTIONS | Whether or not to log caught exceptions. Defaults to false. |
+| SERVICE_LOGO |  |
+| SERVICE_NAME | |
+| CUSTOM_CSS | |
+| UI_LANGUAGE_DROPDOWN | |
 
 If you are running behind a reverse proxy you will probably need to [set the base URL](https://github.com/NatLibFi/Skosmos/wiki/ReverseProxy).
 
