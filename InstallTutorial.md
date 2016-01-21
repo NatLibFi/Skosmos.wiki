@@ -6,7 +6,7 @@ A fresh Ubuntu 14.04.03 Server (amd64) virtual machine was created for this purp
 
 ## Install Java 8
 
-First we will need a Java 8 environment (JRE is enough for Fuseki but you can also use a JDK). This is a bit tricky since neither OpenJDK 8 nor Oracle Java 8 are available (as of 2016-01-21) in the main 14.04 repositories. There are PPAs for both though. We will use OpenJDK 8 from the [openjdk-r](https://launchpad.net/~openjdk-r/+archive/ubuntu/ppa) repository.
+First we will need a Java 8 environment (JRE is enough for Fuseki but you can also use a JDK). This is a bit tricky since neither OpenJDK 8 nor Oracle Java 8 are available (as of 2016-01-21) in the main Ubuntu 14.04 repositories. There are PPAs for both though. We will install OpenJDK 8 from the [openjdk-r](https://launchpad.net/~openjdk-r/+archive/ubuntu/ppa) repository.
 
 ```sh
 $ sudo apt-add-repository ppa:openjdk-r/ppa
