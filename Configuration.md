@@ -40,7 +40,7 @@ You can start by copying config.inc.dist to config.inc: `cp config.inc.dist conf
 | Customize the service name. |
 | **CUSTOM_CSS** | null |
 | Customize the Skosmos CSS by adding a path to your own stylesheet here. eg. 'resource/css/custom.css' |
-| **UI_LANGUAGE_DROPDOWN** | null |
+| **UI_LANGUAGE_DROPDOWN** | false |
 | Whether to display the UI language selection as a dropdown. This can be useful if you have more than 3 user interface languages. |
 
 If you are running behind a reverse proxy you will probably need to [set the base URL](https://github.com/NatLibFi/Skosmos/wiki/ReverseProxy).
