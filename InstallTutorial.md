@@ -2,6 +2,18 @@ In this tutorial we will install Skosmos on a fresh Ubuntu 14.04 Server machine.
 
 A fresh Ubuntu 14.04.03 Server (amd64) virtual machine was created for this purpose, with up to date system packages. None of the package sets (LAMP server etc) were installed during the OS install. Instead we will install the necessary packages in the steps below.
 
+# SSH access to virtual host
+
+You can skip this if you're not using a VirtualBox (or similar) VM environment. For convenience (e.g. copy/paste working in a terminal window) the SSH server package was installed on the virtual machine:
+
+```sh
+$ sudo apt-get install openssh-server
+```
+
+Since the VM uses NAT networking by default, a port forwarding rule needs to be added to the VirtualBox settings (Network -> Port Forwarding...). The rule is: Name="ssh", Protocol="TCP", Host Port="2222", Guest Port="22", other fields can be left blank. Confirm with OK. This can be done also while the VM is running.
+
+After these operations I can ssh in to the virtual machine from my host using `ssh -p 2222 localhost`.
+
 # Install Jena Fuseki and vocabularies
 
 ## Install Java 8
@@ -22,13 +34,21 @@ Fuseki is distributed in a tar.gz archive containing everything. We will downloa
 
 **NOTE**: Fuseki 2.3.1 is not recommended for use with Skosmos due to regressions in the jena-text module, therefore we will use 2.3.0. Also 2.4.0 snapshots could be used.
 
-```
+```sh
 $ cd
 $ wget https://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-2.3.0.tar.gz
 $ cd /opt
 $ sudo tar xzf ~/apache-jena-fuseki-2.3.0.tar.gz
 $ sudo ln -s apache-jena-fuseki-2.3.0.tar.gz apache-jena-fuseki
 ```
+Now check that Fuseki starts up:
+
+```sh
+$ cd /opt/apache-jena-fuseki/
+$ ./fuseki-server --help
+$ ./fuseki-server --version
+```
+If everything works right, these commands should give information about supported command line options and version information.
 
 ## Load data
 
