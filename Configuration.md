@@ -10,9 +10,10 @@ Skosmos is configured using two files:
 You can start by copying config.inc.dist to config.inc: `cp config.inc.dist config.inc`
 
 
-| Setting | Description | Default value if not set |
+| Setting | Default value if not set |
 | ----- | --------- | ----------- | ----------- |
-| VOCABULARIES_FILE | Filename of the vocabulary configuration file eg. 'vocabularies.ttl' | 'vocabularies.ttl' |
+| VOCABULARIES_FILE | 'vocabularies.ttl' |
+| DESCRIPTION | Filename of the vocabulary configuration file eg. 'vocabularies.ttl' |
 | HTTP_TIMEOUT | External HTTP request timeout in seconds. Defaults to 5 seconds. | 5 |
 | $LANGUAGES | A PHP array that defines the interface languages available and the corresponding locales | array('en' => 'en_GB.utf8' ) |
 | TEMPLATE_CACHE | Defines a location where twig caches it's rendered templates. | '/tmp/skosmos-template-cache/' |
