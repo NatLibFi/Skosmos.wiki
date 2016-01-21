@@ -27,7 +27,7 @@ You can start by copying config.inc.dist to config.inc: `cp config.inc.dist conf
 | **DEFAULT_TRANSITIVE_LIMIT** | 1000 |
 | How many items (maximum) to retrieve in transitive property queries. Defaults to 1000. | 
 | **DEFAULT_SPARQL_DIALECT** | "Generic" | 
-| Default SPARQL-query extension, or "Generic" for plain SPARQL 1.1. Set to "JenaText" instead if you use Fuseki with the Jena text index. |
+| Default SPARQL-query extension, or "Generic" for plain SPARQL 1.1. Set to "JenaText" instead if you use Fuseki with the Apache Jena text index. |
 | **FEEDBACK_ADDRESS** | null |
 | Default email address where the feedback form sends the messages. |
 | **FEEDBACK_ENVELOPE_SENDER** | null |
@@ -38,8 +38,10 @@ You can start by copying config.inc.dist to config.inc: `cp config.inc.dist conf
 | Customize the service logo by adding a path here. eg. 'resource/pics/custom_logo.png' | 
 | **SERVICE_NAME** | 'Skosmos' |
 | Customize the service name. |
-| **CUSTOM_CSS** | Customize the Skosmos CSS by adding a path to your own stylesheet here. eg. 'resource/css/custom.css' |
-| **UI_LANGUAGE_DROPDOWN** | Whether to display the UI language selection as a dropdown. This can be useful if you have more than 3 user interface languages. |
+| **CUSTOM_CSS** | null |
+| Customize the Skosmos CSS by adding a path to your own stylesheet here. eg. 'resource/css/custom.css' |
+| **UI_LANGUAGE_DROPDOWN** | null |
+| Whether to display the UI language selection as a dropdown. This can be useful if you have more than 3 user interface languages. |
 
 If you are running behind a reverse proxy you will probably need to [set the base URL](https://github.com/NatLibFi/Skosmos/wiki/ReverseProxy).
 
