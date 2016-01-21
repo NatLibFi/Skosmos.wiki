@@ -35,7 +35,7 @@ You can start by copying config.inc.dist to config.inc: `cp config.inc.dist conf
 | **LOG_CAUGHT_EXCEPTIONS** | false |
 | Whether or not to log caught exceptions. |
 | **SERVICE_LOGO** | null |
-| Customize the service logo by adding a path here. eg. 'resource/pics/custom_logo.png' | 
+| Customize the vocabulary listing page by adding a service logo by adding a path here. eg. 'resource/pics/custom_logo.png' | 
 | **SERVICE_NAME** | 'Skosmos' |
 | Customize the service name displayed in the page titles. |
 | **CUSTOM_CSS** | null |
