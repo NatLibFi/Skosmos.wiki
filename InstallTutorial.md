@@ -18,6 +18,18 @@ This will install a bunch of packages and take a while. Verify that Java is inst
 
 ## Install Fuseki
 
+Fuseki is distributed in a tar.gz archive containing everything. We will download it to the user home directory and unpack it under `/opt`. We will also create a symbolic link to the current version, which will make it easier to upgrade Fuseki in the future by simply changing the symlink.
+
+**NOTE**: Fuseki 2.3.1 is not recommended for use with Skosmos due to regressions in the jena-text module, therefore we will use 2.3.0. Also 2.4.0 snapshots could be used.
+
+```
+$ cd
+$ wget https://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-2.3.0.tar.gz
+$ cd /opt
+$ sudo tar xzf ~/apache-jena-fuseki-2.3.0.tar.gz
+$ sudo ln -s apache-jena-fuseki-2.3.0.tar.gz apache-jena-fuseki
+```
+
 ## Load data
 
 ## Make Fuseki start automatically at boot
