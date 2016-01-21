@@ -48,11 +48,15 @@ $ cd /opt/apache-jena-fuseki/
 $ ./fuseki-server --help
 $ ./fuseki-server --version
 ```
+
 If everything works right, these commands should give information about supported command line options and version information.
+
+## Make Fuseki start automatically at boot
+
+We want to have Fuseki always running, as a non-root user for better security. To do so, we will need to create a user, a configuration file and set up an init script.
 
 ## Load data
 
-## Make Fuseki start automatically at boot
 
 # Install Skosmos and its requirements
 
