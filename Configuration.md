@@ -9,7 +9,12 @@ Skosmos is configured using two files:
 
 You can start by copying config.inc.dist to config.inc: `cp config.inc.dist config.inc`
 
-Check the settings in config.inc. The comments should describe what each setting does.
+
+| Setting | Description |
+| ----- | --------- | ----------- |
+| VOCABULARIES_FILE | Filename of the vocabulary configuration file eg. 'vocabularies.ttl' | 
+| HTTP_TIMEOUT | External HTTP request timeout in seconds. Defaults to 5 seconds. | 
+| $LANGUAGES | A PHP array that defines the interface languages available and the corresponding locales |
 
 If you are running behind a reverse proxy you will probably need to [set the base URL](https://github.com/NatLibFi/Skosmos/wiki/ReverseProxy).
 
