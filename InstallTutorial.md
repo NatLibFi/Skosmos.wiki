@@ -14,6 +14,8 @@ $ sudo apt-get update
 $ sudo apt-get install openjdk-8-jre
 ```
 
+This will install a bunch of packages and take a while. Verify that Java is installed by running `java -version`. It should return information about the Java environment. Check that it's Java 8 i.e. version 1.8.0. 
+
 ## Install Fuseki
 
 ## Load data
