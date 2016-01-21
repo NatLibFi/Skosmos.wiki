@@ -10,11 +10,12 @@ Skosmos is configured using two files:
 You can start by copying config.inc.dist to config.inc: `cp config.inc.dist config.inc`
 
 
-| Setting | Default value if not set |
+| Setting / Description | Default value if not set |
 | ----- | --------- |
 | VOCABULARIES_FILE | 'vocabularies.ttl' |
 | Filename of the vocabulary configuration file eg. 'vocabularies.ttl' |
-| HTTP_TIMEOUT | External HTTP request timeout in seconds. Defaults to 5 seconds. | 5 |
+| HTTP_TIMEOUT | 5 |
+| External HTTP request timeout in seconds. Defaults to 5 seconds. |
 | $LANGUAGES | A PHP array that defines the interface languages available and the corresponding locales | array('en' => 'en_GB.utf8' ) |
 | TEMPLATE_CACHE | Defines a location where twig caches it's rendered templates. | '/tmp/skosmos-template-cache/' |
 | DEFAULT_ENDPOINT | Default SPARQL endpoint address. A local Fuseki server is usually on "http://localhost:3030/ds/sparql/". | "http://localhost:3030/ds/sparql/" |
