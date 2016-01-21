@@ -15,9 +15,11 @@ You can start by copying config.inc.dist to config.inc: `cp config.inc.dist conf
 | VOCABULARIES_FILE | 'vocabularies.ttl' |
 | Filename of the vocabulary configuration file eg. 'vocabularies.ttl' |
 | HTTP_TIMEOUT | 5 |
-| External HTTP request timeout in seconds. Defaults to 5 seconds. |
-| $LANGUAGES | A PHP array that defines the interface languages available and the corresponding locales | array('en' => 'en_GB.utf8' ) |
-| TEMPLATE_CACHE | Defines a location where twig caches it's rendered templates. | '/tmp/skosmos-template-cache/' |
+| External HTTP request timeout in seconds. Defaults to 5 seconds. |
+| $LANGUAGES | array('en' => 'en_GB.utf8' ) |
+| A PHP array that defines the interface languages available and the corresponding locales |
+| TEMPLATE_CACHE | '/tmp/skosmos-template-cache/' |
+| Defines a location where twig caches it's rendered templates. 
 | DEFAULT_ENDPOINT | Default SPARQL endpoint address. A local Fuseki server is usually on "http://localhost:3030/ds/sparql/". | "http://localhost:3030/ds/sparql/" |
 | DEFAULT_SEARCH_LIMIT | How many items (maximum) to retrieve in search methods by default. This is used for the lazy loading of the search results page. The default value is 100. | 100 |
 | DEFAULT_TRANSITIVE_LIMIT | How many items (maximum) to retrieve in transitive property queries. Defaults to 1000. | 1000 |
