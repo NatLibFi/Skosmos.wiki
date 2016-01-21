@@ -26,8 +26,10 @@ You can start by copying config.inc.dist to config.inc: `cp config.inc.dist conf
 | How many items (maximum) to retrieve in search methods by default. This is used for the lazy loading of the search results page. The default value is 100. |
 | **DEFAULT_TRANSITIVE_LIMIT** | 1000 |
 | How many items (maximum) to retrieve in transitive property queries. Defaults to 1000. | 
-| **DEFAULT_SPARQL_DIALECT** | Default SPARQL-query extension, or "Generic" for plain SPARQL 1.1. Set to "JenaText" instead if you use Fuseki with the Jena text index. |
-| **FEEDBACK_ADDRESS** | Default email address where the feedback form sends the messages. |
+| **DEFAULT_SPARQL_DIALECT** | "Generic" | 
+| Default SPARQL-query extension, or "Generic" for plain SPARQL 1.1. Set to "JenaText" instead if you use Fuseki with the Jena text index. |
+| **FEEDBACK_ADDRESS** | null |
+| Default email address where the feedback form sends the messages. |
 | **FEEDBACK_ENVELOPE_SENDER** | Email address to set as the envelope sender for the feedback messages. |
 | **LOG_CAUGHT_EXCEPTIONS** | Whether or not to log caught exceptions. Defaults to false. |
 | **SERVICE_LOGO** | Customize the service logo by adding a path here. eg. 'resource/pics/custom_logo.png' |
