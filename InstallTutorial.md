@@ -77,7 +77,10 @@ After you have downloaded Composer you can simply install the dependencies requi
 ```sh
 $ php composer.phar install --no-dev
 ```
-
+After installing the dependencies you need to configure the Skosmos installation. You can start by copying the default configuration file and using that as a basis for building your own configuration file.
+```sh
+$ cp config.inc.dist config.inc
+```
 ## Configure Skosmos
 
 # Optimizing performance
