@@ -63,7 +63,7 @@ We want to have Fuseki always running, as a non-root user for better security. T
 ## Install Apache and PHP
 
 ## Install Skosmos
-Start by cloning the Skosmos repository to your Apache web root.
+Start by cloning the Skosmos repository to your Apache DocumentRoot.
 ```sh
 $ cd /var/www/html/
 $ git clone https://github.com/NatLibFi/Skosmos.git
