@@ -82,6 +82,24 @@ Example: <http://api.finto.fi/rest/v1/data?uri=http://www.yso.fi/onto/yso/p21639
 
 **NOTE:** Introduced in Skosmos v0.5.
 
+## /types
+
+Parameters:
+
+* lang (required): language of labels, e.g. "en" or "fi".
+
+Return information about the types (classes) of objects contained in all the vocabularies, including possible subclasses of SKOS Concept, Collection and other standard classes, in JSON-LD format.
+
+The returned object contains a `types` field containing an array of objects with the following fields:
+
+| Field | Required? | Description |
+| ----- | --------- | ----------- |
+| uri | required | Concept scheme URI | 
+| label | optional | Label of type | 
+| superclass | optional | URI of the superclass type, which this type is an extension/specialization of |
+
+Example: <http://api.finto.fi/rest/v1/koko/types>
+
 # Vocabulary-specific methods
 
 These methods exist on a single vocabulary. The URL starts with `/rest/<vocid>/` where `<vocid>` is the vocabulary identifier.
