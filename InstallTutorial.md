@@ -59,7 +59,7 @@ $ sudo adduser --system --home /opt/fuseki --no-create-home fuseki
 
 ## Create directories for Fuseki configuration and databases
 
-The default Fuseki file system layout is mainly aimed at standalone installs. However, for a server install, following the Filesystem Hierarchy Standard (FHS) layout makes sense as it makes e.g. system backups easier. So we will split the Fuseki files into separate sections so that we get a layout that at least mostly resembles FHS:
+The default Fuseki file system layout is mainly aimed at standalone installs. However, for a server install, following the Filesystem Hierarchy Standard (FHS) layout makes sense as it makes e.g. system backups easier. So we will split the Fuseki files into separate system directories so that we get a layout that at least mostly resembles FHS:
 
 * Fuseki code (the server distribution) goes into `/opt/fuseki`, as above (actually a symlink)
 * databases go under `/var/lib/fuseki`
@@ -82,6 +82,7 @@ $ sudo chown fuseki fuseki
 # create the configuration directories
 $ cd /etc
 $ sudo mkdir fuseki
+$ sudo chown fuseki fuseki
 
 # finally create symlinks for databases and logs within the configuration directory
 $ cd /etc/fuseki
@@ -91,7 +92,17 @@ $ sudo ln -s /var/log/fuseki logs
 
 ## Make Fuseki start automatically at boot
 
-We want to have Fuseki always running, as a non-root user for better security. To do so, we will need to create a user, a configuration file and set up an init script.
+We want to have Fuseki always running, as a non-root user for better security. To do so, we will need to create a configuration file and set up an init script.
+
+### Create a configuration file for the init script
+
+To make Fuseki use the above directories, we will create a file `/etc/default/fuseki` with this content:
+
+```sh
+FUSEKI_HOME=/opt/fuseki
+FUSEKI_BASE=/etc/fuseki
+FUSEKI_USER=fuseki
+```
 
 ## Load data
 
