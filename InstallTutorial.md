@@ -99,10 +99,29 @@ We want to have Fuseki always running, as a non-root user for better security. T
 To make Fuseki use the above directories, we will create a file `/etc/default/fuseki` with this content:
 
 ```sh
-FUSEKI_HOME=/opt/fuseki
-FUSEKI_BASE=/etc/fuseki
+export FUSEKI_HOME=/opt/fuseki
+export FUSEKI_BASE=/etc/fuseki
+
 FUSEKI_USER=fuseki
 ```
+(note that we have to use explicit `export` statements here due to Fuseki bug [JENA-1099](https://issues.apache.org/jira/browse/JENA-1099). This has been fixed in the 2.4.0 snapshots so `export` is only necessary for Fuseki 2.3.x)
+
+Then we will install the init script that controls the Fuseki service. We can use the init script `fuseki` from the Fuseki distribution, it just needs to be symlinked into `/etc/init.d`:
+
+```sh
+$ cd /etc/init.d
+$ sudo ln -s /opt/fuseki/fuseki .
+```
+
+### Check that Fuseki starts up using the init script
+
+Now we test that we can start Fuseki using the above init script and configuration.
+
+```sh
+$ sudo /etc/init.d/fuseki start
+```
+
+If everything worked fine, we will see a message that Fuseki was started. If there are problems, you should check the log file `/var/log/fuseki/stderrout.log` for details.
 
 ## Load data
 
