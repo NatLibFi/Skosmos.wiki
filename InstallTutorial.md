@@ -30,7 +30,7 @@ This will install a bunch of packages and take a while. Verify that Java is inst
 
 ## Install Fuseki
 
-Fuseki is distributed in a tar.gz archive containing everything. We will download it to the user home directory and unpack it under `/opt`. We will also create a symbolic link to the current version, which will make it easier to upgrade Fuseki in the future by simply changing the symlink.
+Fuseki is distributed in a tar.gz archive containing everything. We will download it to the user home directory and unpack it under `/opt`. We will also create a symbolic link (simply called `/opt/fuseki`) to the current version, which will make it easier to upgrade Fuseki in the future by simply changing the symlink to point to the new version.
 
 **NOTE**: Fuseki 2.3.1 is not recommended for use with Skosmos due to regressions in the jena-text module, therefore we will use 2.3.0. Also 2.4.0 snapshots could be used.
 
@@ -39,17 +39,55 @@ $ cd
 $ wget https://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-2.3.0.tar.gz
 $ cd /opt
 $ sudo tar xzf ~/apache-jena-fuseki-2.3.0.tar.gz
-$ sudo ln -s apache-jena-fuseki-2.3.0.tar.gz apache-jena-fuseki
+$ sudo ln -s apache-jena-fuseki-2.3.0.tar.gz fuseki
 ```
 Now check that Fuseki starts up:
 
 ```sh
-$ cd /opt/apache-jena-fuseki/
+$ cd /opt/fuseki/
 $ ./fuseki-server --help
 $ ./fuseki-server --version
 ```
 
 If everything works right, these commands should give information about supported command line options and version information.
+
+## Create a Fuseki system user
+
+```sh
+$ sudo adduser --system --home /opt/fuseki --no-create-home fuseki
+```
+
+## Create directories for Fuseki configuration and databases
+
+The default Fuseki file system layout is mainly aimed at standalone installs. However, for a server install, following the Filesystem Hierarchy Standard (FHS) layout makes sense as it makes e.g. system backups easier. So we will split the Fuseki files into separate sections so that we get a layout that at least mostly resembles FHS:
+
+* Fuseki code (the server distribution) goes into `/opt/fuseki`, as above (actually a symlink)
+* databases go under `/var/lib/fuseki`
+* log files go under `/var/log/fuseki`
+* configuration files go under `/etc/fuseki`
+
+This need a bit of manual setting up (unfortunately there's no Debian/Ubuntu package that would do this for us) but it's worth the effort in the long run.
+
+```sh
+# create the database directories
+$ cd /var/lib
+$ sudo mkdir -p fuseki/{backups,databases,system,system_files}
+$ sudo chown -R fuseki fuseki
+
+# create the log directories
+$ cd /var/log
+$ sudo mkdir fuseki
+$ sudo chown fuseki fuseki
+
+# create the configuration directories
+$ cd /etc
+$ sudo mkdir fuseki
+
+# finally create symlinks for databases and logs within the configuration directory
+$ cd /etc/fuseki
+$ sudo ln -s /var/lib/fuseki/* .
+$ sudo ln -s /var/log/fuseki logs
+```
 
 ## Make Fuseki start automatically at boot
 
