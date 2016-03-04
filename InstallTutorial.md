@@ -53,6 +53,8 @@ If everything works right, these commands should give information about supporte
 
 ## Create a Fuseki system user
 
+We want to run Fuseki as a non-root user for better security, so we create a system user called `fuseki`.
+
 ```sh
 $ sudo adduser --system --home /opt/fuseki --no-create-home fuseki
 ```
@@ -92,7 +94,7 @@ $ sudo ln -s /var/log/fuseki logs
 
 ## Make Fuseki start automatically at boot
 
-We want to have Fuseki always running, as a non-root user for better security. To do so, we will need to create a configuration file and set up an init script.
+We want to have Fuseki always running. To do so, we will need to create a configuration file and set up an init script.
 
 ### Create a configuration file for the init script
 
