@@ -183,6 +183,7 @@ Then we edit the database configuration file `/etc/fuseki/configuration/skosmos.
 
 :tdb_dataset_readwrite
         a tdb:DatasetTDB ;
+        tdb:unionDefaultGraph true ;
         tdb:location  "/etc/fuseki/databases/skosmos" .
 
 :index_lucene a text:TextIndexLucene ;
@@ -216,9 +217,26 @@ Then we edit the database configuration file `/etc/fuseki/configuration/skosmos.
      ) . 
 ```
 
+Now start Fuseki again:
+
+```sh
+$ sudo /etc/init.d/fuseki start
+```
+
+If everything went well this will create a jena-text Lucene index under `/var/lib/fuseki/databases/skosmos/text` i.e. as a subdirectory of the TDB database to which it is linked.
 
 ## Load data
 
+With the database and text index now ready, we can use the Fuseki web interface to load data. First we need to download the example datasets, i.e. [STW Thesaurus](http://zbw.eu/stw/version/latest/download/stw.ttl.zip) and [UNESCO Thesaurus](http://skos.um.es/unescothes/unescothes.ttl) (these links are to Turtle downloads though Fuseki accepts also other RDF syntaxes). The STW Thesaurus additionally needs to be uncompressed: `unzip stw.ttl.zip`
+
+Now go to the Fuseki web interface again, open the "Dataset" tab and click on "upload files".
+
+* For STW Thesaurus, enter the graph name `http://zbw.eu/stw/`, select the file `stw.ttl` and click on "upload now".
+* For UNESCO Thesaurus, enter the graph name `http://skos.um.es/unescothes/`, select the file `unescothes.ttl` and click on "upload now".
+
+The graph names are arbitrary (here we use the URI namespaces as graph names) but they must match the Skosmos configuration later on.
+
+To be sure that the uploads went well, you can open the "info" tab and click on "count triples in all graphs". It should show that the default graph is empty (0 triples) and the two other graphs should have around 109,000 and 75,000 triples, respectively.
 
 # Install Skosmos and its requirements
 
