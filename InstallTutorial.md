@@ -125,7 +125,7 @@ $ sudo /etc/init.d/fuseki start
 
 If everything worked fine, we will see a message that Fuseki was started. If there are problems, you should check the log file `/var/log/fuseki/stderrout.log` for details.
 
-### Make Fuseki start up during system boot
+### Add Fuseki as a system service
 
 With the init script working, we can enable running Fuseki as a system service using the following command:
 
@@ -135,7 +135,7 @@ $ sudo update-rc.d fuseki defaults
 
 This hooks up the necessary symlinks. To make sure, you can verify that it works by rebooting the machine and checking that the Fuseki process exists after booting, for example using the command `ps ax|grep fuseki` which should list the Java process of Fuseki.
 
-## Create and configure a database
+## Create and configure a database and text index
 
 Now that Fuseki is running we can fire up a browser on http://localhost:3030/ to access the Fuseki web user interface.
 
@@ -146,7 +146,76 @@ Use the user interface to create a database with these options:
 
 This creates a basic Jena TDB database under the directory `/var/lib/fuseki/databases/skosmos` and its configuration file `/etc/fuseki/configuration/skosmos.ttl`.
 
-However, this database doesn't have a text index. Before we load any data, we should create a text index
+However, this database doesn't have a text index. Before we load any data, we should create a text index.
+
+First we need to shut down Fuseki temporarily:
+
+```sh
+$ sudo /etc/init.d/fuseki stop
+```
+
+Then we edit the database configuration file `/etc/fuseki/configuration/skosmos.ttl` to look like this:
+
+```
+@prefix :      <http://base/#> .
+@prefix tdb:   <http://jena.hpl.hp.com/2008/tdb#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix ja:    <http://jena.hpl.hp.com/2005/11/Assembler#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix fuseki: <http://jena.apache.org/fuseki#> .
+@prefix text:  <http://jena.apache.org/text#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+
+:service_tdb_all  a                   fuseki:Service ;
+        rdfs:label                    "TDB+text skosmos" ;
+        fuseki:dataset                :text_dataset ;
+        fuseki:name                   "skosmos" ;
+        fuseki:serviceQuery           "query" , "sparql" ;
+        fuseki:serviceReadGraphStore  "get" ;
+        fuseki:serviceReadWriteGraphStore
+                "data" ;
+        fuseki:serviceUpdate          "update" ;
+        fuseki:serviceUpload          "upload" .
+
+:text_dataset a text:TextDataset ;
+	text:dataset :tdb_dataset_readwrite ;
+	text:index :index_lucene .
+
+:tdb_dataset_readwrite
+        a tdb:DatasetTDB ;
+        tdb:location  "/etc/fuseki/databases/skosmos" .
+
+:index_lucene a text:TextIndexLucene ;
+	text:directory <file:/etc/fuseki/databases/skosmos/text> ;
+	text:entityMap :entity_map ;
+	text:storeValues true .
+
+# Text index configuration for Skosmos 1.4 and above (requires Fuseki 1.3.0+ or 2.3.0+)
+:entity_map a text:EntityMap ;
+    text:entityField      "uri" ;
+    text:graphField       "graph" ;
+    text:defaultField     "pref" ;
+    text:uidField         "uid" ;
+    text:langField        "lang" ;
+    text:map (
+         # skos:prefLabel
+         [ text:field "pref" ;
+           text:predicate skos:prefLabel ;
+           text:analyzer [ a text:LowerCaseKeywordAnalyzer ]
+         ]
+         # skos:altLabel
+         [ text:field "alt" ;
+           text:predicate skos:altLabel ;
+           text:analyzer [ a text:LowerCaseKeywordAnalyzer ]
+         ]
+         # skos:hiddenLabel
+         [ text:field "hidden" ;
+           text:predicate skos:hiddenLabel ;
+           text:analyzer [ a text:LowerCaseKeywordAnalyzer ]
+         ]
+     ) . 
+```
+
 
 ## Load data
 
