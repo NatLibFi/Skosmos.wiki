@@ -1,4 +1,4 @@
-In this tutorial we will install Skosmos on a fresh Ubuntu 14.04 Server machine. The goal is to get Skosmos 1.5 running together with a Jena Fuseki 2.3.0 triple store on the same machine and serving two example vocabularies: STW Thesaurus and UNESCO Thesaurus.
+In this tutorial we will install Skosmos on a fresh Ubuntu 14.04 Server machine. The goal is to get Skosmos 1.5 running together with a Jena Fuseki 2.3.0 triple store on the same machine and serving two example vocabularies that are available as SKOS files: [STW Thesaurus](http://zbw.eu/stw/) and [UNESCO Thesaurus](http://skos.um.es/unescothes/).
 
 A fresh Ubuntu 14.04.03 Server (amd64) virtual machine with 2GB RAM was created for this purpose, with up to date system packages. None of the package sets (LAMP server etc) were installed during the OS install. Instead we will install the necessary packages in the steps below.
 
