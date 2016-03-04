@@ -125,6 +125,29 @@ $ sudo /etc/init.d/fuseki start
 
 If everything worked fine, we will see a message that Fuseki was started. If there are problems, you should check the log file `/var/log/fuseki/stderrout.log` for details.
 
+### Make Fuseki start up during system boot
+
+With the init script working, we can enable running Fuseki as a system service using the following command:
+
+```sh
+$ sudo update-rc.d fuseki defaults
+```
+
+This hooks up the necessary symlinks. To make sure, you can verify that it works by rebooting the machine and checking that the Fuseki process exists after booting, for example using the command `ps ax|grep fuseki` which should list the Java process of Fuseki.
+
+## Create and configure a database
+
+Now that Fuseki is running we can fire up a browser on http://localhost:3030/ to access the Fuseki web user interface.
+
+Use the user interface to create a database with these options:
+
+* name: `skosmos`
+* type: persistent
+
+This creates a basic Jena TDB database under the directory `/var/lib/fuseki/databases/skosmos` and its configuration file `/etc/fuseki/configuration/skosmos.ttl`.
+
+However, this database doesn't have a text index. Before we load any data, we should create a text index
+
 ## Load data
 
 
