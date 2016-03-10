@@ -46,5 +46,6 @@ skosmos:loadExternalResources | optional | Set to false if you do not want Skosm
 skosmos:explicitLanguageTags | optional | set to true if you want Skosmos to always show language tags next to concept labels, even if they are in the current UI language. (New in 0.7)
 skosmos:hasMultiLingualProperty | optional | Property to be displayed with all language labels available. Typical values are skos:scopeNote and skos:definition. (New in 1.2)
 skosmos:showChangeList | optional | If the vocabulary concepts include timestamps (dc:created) you can choose to display the newest concept listing as a tab in the sidebar. (New in 1.4)
+skosmos:feedbackRecipient | optional | If you want to direct the vocabulary specific feedback to an another e-mail adress enter it here. The default feedback recipient will also get a copy even if this has been set.
 
 In addition to vocabularies, the `vocabularies.ttl` file also contains a classification for the vocabularies expressed as SKOS. The categorization is used to group the vocabularies shown in the front page. Currently, only a flat list of categories is supported. Each category should be a skos:Concept and should have a `skos:prefLabel` property in all the languages supported by Skosmos.
