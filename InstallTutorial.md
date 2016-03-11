@@ -191,7 +191,6 @@ Then we edit the database configuration file `/etc/fuseki/configuration/skosmos.
 
 :tdb_dataset_readwrite
         a tdb:DatasetTDB ;
-        tdb:unionDefaultGraph true ;
         tdb:location  "/etc/fuseki/databases/skosmos" .
 
 :index_lucene a text:TextIndexLucene ;
