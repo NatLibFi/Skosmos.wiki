@@ -76,7 +76,7 @@ The default Fuseki file system layout is mainly aimed at standalone installs. Ho
 * log files go under `/var/log/fuseki`
 * configuration files go under `/etc/fuseki`
 
-This need a bit of manual setting up (unfortunately there's no Debian/Ubuntu package that would do this for us) but it's worth the effort in the long run.
+This needs a bit of manual setting up (unfortunately there's no Debian/Ubuntu package that would do this for us) but it's worth the effort in the long run.
 
 ```sh
 # create the database directories
