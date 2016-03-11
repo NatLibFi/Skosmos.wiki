@@ -1,6 +1,6 @@
 In this tutorial we will install Skosmos on a fresh Ubuntu 14.04 Server machine. The goal is to get Skosmos 1.5 running together with a Jena Fuseki 2.3.0 triple store on the same machine and serving two example vocabularies that are available as SKOS files: [STW Thesaurus](http://zbw.eu/stw/) and [UNESCO Thesaurus](http://skos.um.es/unescothes/).
 
-A fresh Ubuntu 14.04.03 Server (amd64) virtual machine with 2GB RAM was created for this purpose, with up to date system packages. None of the package sets (LAMP server etc) were installed during the OS install. Instead we will install the necessary packages in the steps below.
+A fresh Ubuntu 14.04.03 Server (amd64) virtual machine with 4GB RAM was created for this purpose, with up to date system packages. None of the package sets (LAMP server etc) were installed during the OS install. Instead we will install the necessary packages in the steps below.
 
 # SSH access to virtual host
 
@@ -113,8 +113,11 @@ export FUSEKI_HOME=/opt/fuseki
 export FUSEKI_BASE=/etc/fuseki
 
 FUSEKI_USER=fuseki
+JAVA_OPTIONS="-Xmx2048M"
 ```
 (note that we have to use explicit `export` statements here due to Fuseki bug [JENA-1099](https://issues.apache.org/jira/browse/JENA-1099). This has been fixed in the 2.4.0 snapshots so `export` is only necessary for Fuseki 2.3.x)
+
+The JAVA_OPTIONS line sets the amount of memory to give Fuseki. The default is 1.2GB, which is often too low. This depends on the amount of data you have, how you load it, and what else the server is doing, but generally, giving Fuseki around half the available RAM seems to be a good starting point. STW Thesaurus and UNESCO Thesaurus are quite small so we could get by with the default amount in this case.
 
 Then we will install the init script that controls the Fuseki service. We can use the init script `fuseki` from the Fuseki distribution, it just needs to be symlinked into `/etc/init.d`:
 
