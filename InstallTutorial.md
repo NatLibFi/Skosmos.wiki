@@ -47,7 +47,7 @@ $ cd
 $ wget https://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-2.3.0.tar.gz
 $ cd /opt
 $ sudo tar xzf ~/apache-jena-fuseki-2.3.0.tar.gz
-$ sudo ln -s apache-jena-fuseki-2.3.0.tar.gz fuseki
+$ sudo ln -s apache-jena-fuseki-2.3.0 fuseki
 ```
 Now check that Fuseki starts up:
 
