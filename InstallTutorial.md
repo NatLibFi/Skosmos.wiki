@@ -14,7 +14,7 @@ Since the VM uses NAT networking by default, a port forwarding rule needs to be 
 
 After these operations I can ssh in to the virtual machine from my host using `ssh -p 2222 localhost`.
 
-# Install Jena Fuseki and vocabularies
+# Install Jena Fuseki
 
 ## Install Java 8
 
@@ -145,6 +145,8 @@ $ sudo update-rc.d fuseki defaults
 ```
 
 This hooks up the necessary symlinks. To make sure, you can verify that it works by rebooting the machine and checking that the Fuseki process exists after booting, for example using the command `ps ax|grep fuseki` which should list the Java process of Fuseki.
+
+# Create and load vocabularies database
 
 ## Create and configure a database and text index
 
