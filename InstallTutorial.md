@@ -254,7 +254,11 @@ To be sure that the uploads went well, you can open the "info" tab and click on 
 # Install Skosmos and its requirements
 
 ## Install Apache and PHP
-
+Start by installing Apache.
+```sh
+sudo apt-get update
+sudo apt-get install apache2
+```
 ## Install Skosmos
 Start by cloning the Skosmos repository to your Apache DocumentRoot.
 ```sh
