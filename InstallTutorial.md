@@ -256,15 +256,16 @@ To be sure that the uploads went well, you can open the "info" tab and click on 
 ## Install Apache and PHP
 Start by installing Apache and PHP5.
 ```sh
-sudo apt-get update
-sudo apt-get install apache2
-sudo apt-get install php5 libapache2-mod-php5
+$ sudo apt-get update
+$ sudo apt-get install apache2
+$ sudo apt-get install php5 libapache2-mod-php5
 ```
 After this you should verify that Apache is running by pointing your web browser to http://localhost/ or http:// + your servers direct ip address.
 
 ## Install Skosmos
-Start by cloning the Skosmos repository to your Apache DocumentRoot.
+Start by cloning the Skosmos repository to your Apache DocumentRoot. To be able to do this we'll need to install the git client.
 ```sh
+$ sudo apt-get install git
 $ cd /var/www/html/
 $ git clone https://github.com/NatLibFi/Skosmos.git
 ```
