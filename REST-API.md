@@ -200,7 +200,7 @@ Parameters:
 * group (optional): limit search to concepts in the given group (specified by URI)
 * maxhits (optional): Maximum number of results to return. If not given, maxhits will default to 100. (default settable in config.inc)
 * offset (optional): offset where to start in the result set, useful for paging the result. If not given, defaults to 0.
-* fields (optional): space-separated list of extra fields to include in the results. Supported values: "broader"
+* fields (optional): space-separated list of extra fields to include in the results. Supported values: "broader", "prefLabel" (Gives you all the languages available), "related" or any other skos property.
 * unique (optional): boolean flag to indicate that each concept should be returned only once, instead of returning all the different ways it could match (for example both via prefLabel and altLabel). New in Skosmos 1.4
 
 Returns a list of search results in JSON-LD format. The search is performed as a case-insensitive pattern, where an asterisk (`*`) may be used as wildcard. E.g. `"cat*"` may return results such as "CATCH-22" and "categorization". If decoded into RDF, the result is a vocabulary fragment expressed as SKOS.
