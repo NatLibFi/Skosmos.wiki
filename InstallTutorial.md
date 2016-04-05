@@ -269,12 +269,9 @@ $ sudo apt-get install git
 $ cd /var/www/html/
 $ sudo git clone https://github.com/NatLibFi/Skosmos.git
 ```
-After git has finished cloning the repository enter it and download and install Composer for managing the library dependencies.
-```sh
-$ cd Skosmos
-$ curl -sS https://getcomposer.org/installer | php
-```
-After you have downloaded Composer you can simply install the dependencies required to run Skosmos. If you wish to to do some software development with your Skosmos installation you should omit the "--no-dev" part. Then you'll be able to run the unit tests and update the gettext translations.
+After git has finished cloning the repository enter it and download and install Composer for managing the library dependencies. Please see https://getcomposer.org/download/ for instructions on how to install Composer locally.
+
+After you have downloaded and installed Composer you can simply install the dependencies required to run Skosmos. If you wish to to do some software development with your Skosmos installation you should omit the "--no-dev" part. Then you'll be able to run the unit tests and update the gettext translations.
 ```sh
 $ php composer.phar install --no-dev
 ```
