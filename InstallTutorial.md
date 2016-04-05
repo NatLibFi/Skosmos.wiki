@@ -267,7 +267,7 @@ Start by cloning the Skosmos repository to your Apache DocumentRoot. To be able 
 ```sh
 $ sudo apt-get install git
 $ cd /var/www/html/
-$ git clone https://github.com/NatLibFi/Skosmos.git
+$ sudo git clone https://github.com/NatLibFi/Skosmos.git
 ```
 After git has finished cloning the repository enter it and download and install Composer for managing the library dependencies.
 ```sh
