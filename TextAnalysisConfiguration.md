@@ -36,11 +36,16 @@ Jena-text can intelligently choose an analyzer based on the language of labels u
 
 Searches can be made diacritic-insensitive (e.g. a search for `deja vu` will match `déjà vu`) by using a ConfigurableAnalyzer which is configured to use an [ASCIIFoldingFilter](http://lucene.apache.org/core/5_4_0/analyzers-common/org/apache/lucene/analysis/miscellaneous/ASCIIFoldingFilter.html). This filter drops all non-ASCII characters into their nearest ASCII equivalents, for example `éïèåäö` will become `eieaao`. The downside of this simple algorithm is that in many languages, some diacritics are more significant than others - for example in Finnish "paatos" and "päätös" are completely different words but with this algorithm searches for any one of them will also match the other. A more sophisticated, language-aware analyzer would be needed to avoid this kind of wrong results.
 
-This requires support for [ConfigurableAnalyzer](https://jena.apache.org/documentation/query/text-query.html#configurableanalyzer), which was added in Fuseki 1.3.1/2.3.1. Unfortunately those versions of Fuseki contain a [bug](https://issues.apache.org/jira/browse/JENA-1093) which affects searching, so you should use a recent (2015-12-17 or later) 1.4.0-SNAPSHOT or 2.4.0-SNAPSHOT version instead (download directory for Fuseki [1.4.0-SNAPSHOT](https://repository.apache.org/content/repositories/snapshots/org/apache/jena/jena-fuseki1/1.4.0-SNAPSHOT/) and [2.4.0-SNAPSHOT](https://repository.apache.org/content/repositories/snapshots/org/apache/jena/jena-fuseki/2.4.0-SNAPSHOT/)).
+This requires support for [ConfigurableAnalyzer](https://jena.apache.org/documentation/query/text-query.html#configurableanalyzer) as well as support for AnalyzingQueryParser, which was added to Fuseki 1.4.0/2.4.0-SNAPSHOT in [JENA-1134](https://issues.apache.org/jira/browse/JENA-1134). You should thus use a recent (2016-04-07 or later) 1.4.0-SNAPSHOT or 2.4.0-SNAPSHOT version. (download directory for Fuseki [1.4.0-SNAPSHOT](https://repository.apache.org/content/repositories/snapshots/org/apache/jena/jena-fuseki1/1.4.0-SNAPSHOT/) and [2.4.0-SNAPSHOT](https://repository.apache.org/content/repositories/snapshots/org/apache/jena/jena-fuseki/2.4.0-SNAPSHOT/)).
 
 Configuration:
 
 ```
+<#indexLucene> a text:TextIndexLucene ;
+    text:queryParser text:AnalyzingQueryParser ;
+    # other settings for the index: text:directory, text:entityMap, text:storeValues ...
+
+# analyzer configuration in text:map
            text:analyzer [
              a text:ConfigurableAnalyzer ;
              text:tokenizer text:KeywordTokenizer ;
