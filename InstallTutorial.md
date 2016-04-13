@@ -315,7 +315,23 @@ Let's start by enabling the fuseki text index we created earlier.
 ```sh
 $ sudo nano config.inc
 ```
-Edit the line containing "define("DEFAULT_SPARQL_DIALECT", "Generic")" to "define("DEFAULT_SPARQL_DIALECT", "JenaText")" instead.
+We'll make the following changes to the configuration:
+1. Edit the line containing the default sparql dialect.
+2. Add German to the UI languages.
+
+```
+#define("DEFAULT_SPARQL_DIALECT", "Generic")
+define("DEFAULT_SPARQL_DIALECT", "JenaText")
+```
+```
+// interface languages available, and the corresponding system locales
+$LANGUAGES = array(
+  'fi' => 'fi_FI.utf8',
+  'sv' => 'sv_SE.utf8',
+  'en' => 'en_GB.utf8',
+  'de' => 'de_DE.utf8'
+);
+```
 
 Next we'll edit the vocabulary configuration file to include STW and Unescothes which we uploaded to Fuseki a bit earlier.
 
