@@ -321,7 +321,7 @@ We'll make the following changes to the configuration:
 
 ```
 #define("DEFAULT_SPARQL_DIALECT", "Generic")
-define("DEFAULT_SPARQL_DIALECT", "JenaText")
+**define("DEFAULT_SPARQL_DIALECT", "JenaText")**
 ```
 ```
 // interface languages available, and the corresponding system locales
@@ -329,7 +329,7 @@ $LANGUAGES = array(
   'fi' => 'fi_FI.utf8',
   'sv' => 'sv_SE.utf8',
   'en' => 'en_GB.utf8',
-  'de' => 'de_DE.utf8'
+**  'de' => 'de_DE.utf8'**
 );
 ```
 
