@@ -260,7 +260,32 @@ $ sudo apt-get update
 $ sudo apt-get install apache2
 $ sudo apt-get install curl php5 libapache2-mod-php5 php5-curl
 ```
-After this you should verify that Apache is running by pointing your web browser to http://localhost/ or http:// + your servers direct ip address.
+After this you should verify that Apache is running by pointing your web browser to http://localhost/ or http:// + your servers direct ip address. You should also enable mod_rewrites since Skosmos requires these to work.
+
+```sh
+$ sudo a2enmod rewrite
+$ sudo service apache2 restart
+```
+Then you'll need to allow changes in the .htaccess file by editing the apache configuration file in '/etc/apache2/sites-enabled/000-default.conf'.
+
+```sh
+sudo nano /etc/apache2/sites-enabled/000-default.conf
+```
+Inside that file, you will find the <VirtualHost *:80> block on line 1. Inside of that block, add the following block:
+
+```
+<Directory /var/www/html>
+                Options Indexes FollowSymLinks MultiViews
+                AllowOverride All
+                Order allow,deny
+                allow from all
+</Directory>
+```
+After you've added the block you can restart apache again and the installation should be ready for running Skosmos.
+
+```sh
+$ sudo service apache2 restart
+```
 
 ## Install Skosmos
 Start by cloning the Skosmos repository to your Apache DocumentRoot. To be able to do this we'll need to install the git client.
