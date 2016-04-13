@@ -317,7 +317,7 @@ $ sudo nano config.inc
 ```
 Edit the line containing "define("DEFAULT_SPARQL_DIALECT", "Generic")" to "define("DEFAULT_SPARQL_DIALECT", "JenaText")" instead.
 
-Next we'll edit the vocabulary configuration file to include STW and EuroVoc which we uploaded to Fuseki a bit earlier.
+Next we'll edit the vocabulary configuration file to include STW and Unescothes which we uploaded to Fuseki a bit earlier.
 
 ```sh
 $ sudo nano vocabularies.ttl
@@ -326,15 +326,17 @@ $ sudo nano vocabularies.ttl
 We will add the following lines of configuration so Skosmos knows to look for the vocabularies from our Fuseki SPARQL endpoint. Add these somewhere after the prefix lines in the vocabularies.ttl file.
 
 ```
-:euro a skosmos:Vocabulary, void:Dataset ;
-    dc:title "Eurovoc, the EU's multilingual thesaurus"@en ;
-    skosmos:shortName "EuroVoc";
-    dc:subject :cat_general ;
-    void:uriSpace "http://eurovoc.europa.eu/";
-    skosmos:language "fi", "sv", "en", "bg", "cs", "da", "de", "el", "es", "et", "fr", "hr", "hu", "it", "lt", "lv", "mt", "nl", "pl", "pt", "ro", "sk", "sl", "sr";
-    skosmos:defaultLanguage "en";
-    void:sparqlEndpoint <http://localhost:3030/skosmos/sparql> ;
-    skosmos:sparqlGraph <http://eurovoc.europa.eu/> .
+:unesco a skosmos:Vocabulary, void:Dataset ;
+	dc:title "UNESCO Thesaurus"@en ;
+	skosmos:shortName "UNESCO";
+	dc:subject :cat_culture ;
+	void:uriSpace "http://skos.um.es/unescothes/";
+	skosmos:language "en", "es", "fr", "ru";
+	skosmos:defaultLanguage "en";
+	skosmos:showTopConcepts true ;
+	skosmos:groupClass isothes:ConceptGroup ;
+	void:sparqlEndpoint <http://localhost:3030/skosmos/sparql> ;
+	skosmos:sparqlGraph <http://skos.um.es/unescothes/> .
  
 :stw a skosmos:Vocabulary, void:Dataset ;
     dc:title "STW Thesaurus for Economics"@en ;
@@ -346,7 +348,7 @@ We will add the following lines of configuration so Skosmos knows to look for th
     void:sparqlEndpoint <http://localhost:3030/skosmos/sparql> ;
     skosmos:sparqlGraph <http://zbw.eu/stw/> .
 ```
-Now you should be able to see the STW and Eurovoc on the Skosmos front page. Point your browser to http://localhost/Skosmos/ and verify that you can see and open the vocabulary front pages. Replace lolcalhost with your server ip if you're not doing this locally. 
+Now you should be able to see the STW and Unescothes on the Skosmos front page. Point your browser to http://localhost/Skosmos/ and verify that you can see and open the vocabulary front pages. Replace lolcalhost with your server ip if you're not doing this locally. 
 
 # Optimizing performance
 
