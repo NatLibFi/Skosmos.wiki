@@ -304,11 +304,49 @@ After you have downloaded and installed Composer you can simply install the depe
 ```sh
 $ php composer.phar install --no-dev
 ```
-After installing the dependencies you need to configure the Skosmos installation. You can start by copying the default configuration file and using that as a basis for building your own configuration file.
+After installing the dependencies you need to configure the Skosmos installation. You can start by copying the default configuration files and using those as a basis for building your own configuration file.
 ```sh
-$ cp config.inc.dist config.inc
+$ sudo cp config.inc.dist config.inc
+$ sudo cp vocabularies.ttl.dist vocabularies.ttl
 ```
 ## Configure Skosmos
+
+Let's start by enabling the fuseki text index we created earlier.
+```sh
+$ sudo nano config.inc
+```
+Edit the line containing "define("DEFAULT_SPARQL_DIALECT", "Generic")" to "define("DEFAULT_SPARQL_DIALECT", "JenaText")" instead.
+
+Next we'll edit the vocabulary configuration file to include STW and EuroVoc which we uploaded to Fuseki a bit earlier.
+
+```sh
+$ sudo nano vocabularies.ttl
+```
+
+We will add the following lines of configuration so Skosmos knows to look for the vocabularies from our Fuseki SPARQL endpoint. Add these somewhere after the prefix lines in the vocabularies.ttl file.
+
+```
+:euro a skosmos:Vocabulary, void:Dataset ;
+    dc:title "Eurovoc, the EU's multilingual thesaurus"@en ;
+    skosmos:shortName "EuroVoc";
+    dc:subject :cat_general ;
+    void:uriSpace "http://eurovoc.europa.eu/";
+    skosmos:language "fi", "sv", "en", "bg", "cs", "da", "de", "el", "es", "et", "fr", "hr", "hu", "it", "lt", "lv", "mt", "nl", "pl", "pt", "ro", "sk", "sl", "sr";
+    skosmos:defaultLanguage "en";
+    void:sparqlEndpoint <http://localhost:3030/skosmos/sparql> ;
+    skosmos:sparqlGraph <http://eurovoc.europa.eu/> .
+ 
+:stw a skosmos:Vocabulary, void:Dataset ;
+    dc:title "STW Thesaurus for Economics"@en ;
+    skosmos:shortName "STW";
+    dc:subject :cat_general ;
+    void:uriSpace "http://zbw.eu/stw/";
+    skosmos:language "en", "de";
+    skosmos:defaultLanguage "de";
+    void:sparqlEndpoint <http://localhost:3030/skosmos/sparql> ;
+    skosmos:sparqlGraph <http://zbw.eu/stw/> .
+```
+
 
 # Optimizing performance
 
