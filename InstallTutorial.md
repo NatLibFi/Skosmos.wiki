@@ -327,16 +327,16 @@ We will add the following lines of configuration so Skosmos knows to look for th
 
 ```
 :unesco a skosmos:Vocabulary, void:Dataset ;
-	dc:title "UNESCO Thesaurus"@en ;
-	skosmos:shortName "UNESCO";
-	dc:subject :cat_culture ;
-	void:uriSpace "http://skos.um.es/unescothes/";
-	skosmos:language "en", "es", "fr", "ru";
-	skosmos:defaultLanguage "en";
-	skosmos:showTopConcepts true ;
-	skosmos:groupClass isothes:ConceptGroup ;
-	void:sparqlEndpoint <http://localhost:3030/skosmos/sparql> ;
-	skosmos:sparqlGraph <http://skos.um.es/unescothes/> .
+    dc:title "UNESCO Thesaurus"@en ;
+    skosmos:shortName "UNESCO";
+    dc:subject :cat_general ;
+    void:uriSpace "http://skos.um.es/unescothes/";
+    skosmos:language "en", "es", "fr", "ru";
+    skosmos:defaultLanguage "en";
+    skosmos:showTopConcepts true ;
+    skosmos:groupClass isothes:ConceptGroup ;
+    void:sparqlEndpoint <http://localhost:3030/skosmos/sparql> ;
+    skosmos:sparqlGraph <http://skos.um.es/unescothes/> .
  
 :stw a skosmos:Vocabulary, void:Dataset ;
     dc:title "STW Thesaurus for Economics"@en ;
