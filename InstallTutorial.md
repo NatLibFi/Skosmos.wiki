@@ -372,6 +372,13 @@ Now you should be able to see the STW and Unescothes on the Skosmos front page. 
 
 ## Install APC
 
+Skosmos uses the APC cache for caching the vocabulary configuration file since the turtle parsing can be quite slow when you have many vocabularies in your configuration file. APC is also used for caching queries made to resources other than the Fuseki instance. This can considerably speed up your Skosmos front page load times.
+
+```sh
+$ sudo apt-get install php-apc php5-apcu
+$ sudo service apache2 restart
+```
+
 ## Install Varnish
 
 # Conclusion
