@@ -346,7 +346,7 @@ We will add the following lines of configuration so Skosmos knows to look for th
     void:sparqlEndpoint <http://localhost:3030/skosmos/sparql> ;
     skosmos:sparqlGraph <http://zbw.eu/stw/> .
 ```
-
+Now you should be able to see the STW and Eurovoc on the Skosmos front page. Point your browser to http://localhost/Skosmos/ and verify that you can see and open the vocabulary front pages. Replace lolcalhost with your server ip if you're not doing this locally. 
 
 # Optimizing performance
 
