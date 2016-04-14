@@ -22,3 +22,7 @@ RewriteRule ^/myvocab/(.*) http://example.org/skosmos/entity?uri=http://id.examp
 ```
 
 For this rule to work, you will need to enable the Apache modules `rewrite`, `proxy` and `proxy_http`. The `[P]` flag causes Apache to perform a proxy request, so that the client will directly see the redirect (to HTML or RDF) served by the `/entity` URL. If you leave out this flag, the client will see two redirects: first the one to the `/entity` URL and the second one to the HTML or RDF served by the `/entity` URL.
+
+# Forcing the vocabulary to use
+
+Using the above configuration, Skosmos will infer from the URI which vocabulary contains the data for the concepts, based on the `void:uriSpace` settings in the vocabularies.ttl file. However, sometimes URI namespaces are not so clear-cut. You can pass the `/entity` URL a `vocab` parameter (e.g. `vocab=myvocab`) to force Skosmos to serve the concept data from a specific vocabulary instead of relying on the URL.
