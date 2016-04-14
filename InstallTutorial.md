@@ -297,9 +297,8 @@ Congratulations, now your database is ready!
 ## Install Apache and PHP
 Start by installing Apache and PHP5.
 ```sh
-$ sudo apt-get update
-$ sudo apt-get install apache2
-$ sudo apt-get install curl php5 libapache2-mod-php5 php5-curl
+$ sudo apt-get install apache2 libapache2-mod-php5
+$ sudo apt-get install php5 php5-curl
 ```
 After this you should verify that Apache is running by pointing your web browser to http://localhost/ or http:// + your servers direct ip address. You should also enable mod_rewrites since Skosmos requires these to work.
 
