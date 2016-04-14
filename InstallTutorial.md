@@ -152,14 +152,14 @@ This hooks up the necessary symlinks. To make sure, you can verify that it works
 
 Now that Fuseki is running we can fire up a browser on http://localhost:3030/ to access the Fuseki web user interface. If you are running Fuseki within a VirtualBox VM and want to use the browser from the host machine, a port forwarding rule needs to be added to the VirtualBox settings (Network -> Port Forwarding...). The rule is: Name="fuseki", Protocol="TCP", Host Port="3030", Guest Port="3030", other fields can be left blank. Confirm with OK. This can be done also while the VM is running.
 
-Use the user interface to create a database with these options:
+Use the user interface to create a dataset with these options:
 
 * name: `skosmos`
 * type: persistent
 
 This creates a basic Jena TDB database under the directory `/var/lib/fuseki/databases/skosmos` and its configuration file `/etc/fuseki/configuration/skosmos.ttl`.
 
-However, this database doesn't have a text index. Before we load any data, we should create a text index.
+However, this dataset doesn't have a text index. Before we load any data, we should create a text index.
 
 First we need to shut down Fuseki temporarily:
 
