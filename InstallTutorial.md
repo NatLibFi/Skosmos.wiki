@@ -150,7 +150,7 @@ This hooks up the necessary symlinks. To make sure, you can verify that it works
 
 ## Create and configure a database and text index
 
-Now that Fuseki is running we can fire up a browser on http://localhost:3030/ to access the Fuseki web user interface.
+Now that Fuseki is running we can fire up a browser on http://localhost:3030/ to access the Fuseki web user interface. If you are running Fuseki within a VirtualBox VM and want to use the browser from the host machine, a port forwarding rule needs to be added to the VirtualBox settings (Network -> Port Forwarding...). The rule is: Name="fuseki", Protocol="TCP", Host Port="3030", Guest Port="3030", other fields can be left blank. Confirm with OK. This can be done also while the VM is running.
 
 Use the user interface to create a database with these options:
 
