@@ -445,13 +445,14 @@ sudo apt-get install apache2-utils
 
 Best practice would be to run the benchmarking tool from another machine, but since we are only interested in relative performance, and `ab` is very lightweight, we can also just run it from the same machine.
 
-For simplicity's sake we will just measure how long it takes to generate a web page for a single concept. We'll pick the concept "Culture" from the UNESCO Thesaurus. This command will load that page 100 times:
+For simplicity's sake we will just measure two operations: 1) how long it takes to generate a web page for a single concept - we'll pick the concept "Culture" from the UNESCO Thesaurus - and 2) how long it takes to generate the front page of the STW Thesaurus with the alphabetical index. These commands will load those pages 100 times:
 
 ```sh
 ab -n 100 http://localhost/Skosmos/unesco/en/page/C00926
+ab -n 100 http://localhost/Skosmos/stw/en/index
 ```
 
-`ab` will report many figures, but let's just concentrate on the "Requests per second" value. On my example virtual machine, after running this several times, the reported number stabilizes around 11. Not bad, but could be improved!
+`ab` will report many figures, but let's just concentrate on the "Requests per second" value. On my example virtual machine, after running this several times, the reported numbers stabilize around 12 and 2.5, respectively. Not too bad, but could be improved!
 
 ## Install APC
 
@@ -462,7 +463,7 @@ $ sudo apt-get install php-apc
 $ sudo service apache2 restart
 ```
 
-Now we can measure the performance again using `ab`. On my machine, the requests per second increased to about 16, i.e. about 30% faster, not bad for just installing an additional package. With a larger number of vocabularies (and thus a larger `vocabularies.ttl` file), the improvement would have been even larger.
+Now we can measure the performance again using `ab`. On my machine, the requests per second increased to about 17 and 2.8, i.e. about 10-30% faster, not bad for just installing an additional package. With a larger number of vocabularies (and thus a larger `vocabularies.ttl` file), the improvement would have been even larger.
 
 ## Install Varnish
 
@@ -513,6 +514,8 @@ In `vocabularies.ttl`, for both `stw` and `unesco`:
     void:sparqlEndpoint <http://localhost:6081/skosmos/sparql> ;
 ```
 
-Now we can measure performance again using `ab`. This time the result is about 19 requests per second, again a speedup of about 20% over just using APC. For complex pages, the difference would be much bigger.
+Now we can measure performance again using `ab`. This time the result is about 19 requests per second for the concept page and 16 requests per second for the STW index page. For concepts the speedup is about 20% over just using APC. The performance of the alphabetical index improved more than fivefold!
 
 # Conclusion
+
+In this tutorial we walked through installing Fuseki and Skosmos on an Ubuntu 14.04 server and also optimized its performance. After having set up a basic Skosmos installation this way, we could [https://github.com/NatLibFi/Skosmos/wiki/Vocabularies](add more vocabularies), [configure the text index](https://github.com/NatLibFi/Skosmos/wiki/TextAnalysisConfiguration) to fine tune search behavior, or [configure Skosmos](https://github.com/NatLibFi/Skosmos/wiki/Configuration) to behave differently or look different.
