@@ -131,7 +131,7 @@ $ sudo ln -s /opt/fuseki/fuseki .
 Now we test that we can start Fuseki using the above init script and configuration.
 
 ```sh
-$ sudo /etc/init.d/fuseki start
+$ sudo service fuseki start
 ```
 
 If everything worked fine, we will see a message that Fuseki was started. If there are problems, you should check the log file `/var/log/fuseki/stderrout.log` for details.
@@ -173,13 +173,14 @@ Fuseki2 has an [administrative protocol](https://jena.apache.org/documentation/f
 curl --data "dbName=skosmos&dbType=tdb" http://localhost:3030/$/datasets/
 ```
 
+## Creating a text index
 
-However, this dataset doesn't have a text index. Before we load any data, we should create a text index.
+The newly created dataset doesn't have a text index. Before we load any data, we should create a text index.
 
 First we need to shut down Fuseki temporarily:
 
 ```sh
-$ sudo /etc/init.d/fuseki stop
+$ sudo service fuseki stop
 ```
 
 Then we edit the database configuration file `/etc/fuseki/configuration/skosmos.ttl` to look like this:
@@ -248,7 +249,7 @@ Then we edit the database configuration file `/etc/fuseki/configuration/skosmos.
 Now start Fuseki again:
 
 ```sh
-$ sudo /etc/init.d/fuseki start
+$ sudo service fuseki start
 ```
 
 If everything went well this will create a jena-text Lucene index under `/var/lib/fuseki/databases/skosmos/text` i.e. as a subdirectory of the TDB database to which it is linked.
