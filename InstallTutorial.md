@@ -173,6 +173,8 @@ Fuseki2 has an [administrative protocol](https://jena.apache.org/documentation/f
 curl --data "dbName=skosmos&dbType=tdb" http://localhost:3030/$/datasets/
 ```
 
+If you get no error, the operation was successful. To verify, you can check that the directory `/var/lib/fuseki/databases/skosmos/` exists.
+
 ## Creating a text index
 
 The newly created dataset doesn't have a text index. Before we load any data, we should create a text index.
@@ -256,16 +258,39 @@ If everything went well this will create a jena-text Lucene index under `/var/li
 
 ## Load data
 
-With the database and text index now ready, we can use the Fuseki web interface to load data. First we need to download the example datasets, i.e. [STW Thesaurus](http://zbw.eu/stw/version/latest/download/stw.ttl.zip) and [UNESCO Thesaurus](http://skos.um.es/unescothes/unescothes.ttl) (these links are to Turtle downloads though Fuseki accepts also other RDF syntaxes). The STW Thesaurus additionally needs to be uncompressed: `unzip stw.ttl.zip`
+With the database and text index now ready, we can load the vocabulary data. Again this can be done either using the Fuseki web interface, or via the command line.
 
-Now go to the Fuseki web interface again, open the "Dataset" tab and click on "upload files".
+First we need to download the example datasets, i.e. [STW Thesaurus](http://zbw.eu/stw/version/latest/download/stw.ttl.zip) and [UNESCO Thesaurus](http://skos.um.es/unescothes/unescothes.ttl) (these links are to Turtle downloads though Fuseki accepts also other RDF syntaxes). The STW Thesaurus additionally needs to be uncompressed: `unzip stw.ttl.zip` - you may need to install the `unzip` tool first using the command `sudo apt-get install unzip` .
+
+### A. Loading data using the Fuseki web interface
+
+Go to the Fuseki web interface again, open the "Dataset" tab and click on "upload files".
 
 * For STW Thesaurus, enter the graph name `http://zbw.eu/stw/`, select the file `stw.ttl` and click on "upload now".
 * For UNESCO Thesaurus, enter the graph name `http://skos.um.es/unescothes/`, select the file `unescothes.ttl` and click on "upload now".
 
-The graph names are arbitrary (here we use the URI namespaces as graph names) but they must match the Skosmos configuration later on.
+The graph names are arbitrary URIs (here we use the URI namespaces as graph names) but they must match the Skosmos configuration later on.
 
 To be sure that the uploads went well, you can open the "info" tab and click on "count triples in all graphs". It should show that the default graph is empty (0 triples) and the two other graphs should have around 109,000 and 75,000 triples, respectively.
+
+### B. Loading data using the command line 
+
+Instead of the web interface, we can use the command line tool `s-put` that comes with Fuseki to load data. However, this tool requires a Ruby interpreter, so you may  need to install it first:
+
+```
+sudo apt-get install ruby
+```
+
+Then you can use `s-put` to load data like this:
+
+```sh
+/opt/fuseki/bin/s-put http://localhost:3030/skosmos/data http://zbw.eu/stw/ stw.ttl
+/opt/fuseki/bin/s-put http://localhost:3030/skosmos/data http://skos.um.es/unescothes/ unescothes.ttl
+```
+
+If you get no error message, the operations were succesful. You can verify by checking the size of the database:  the command `du -sh /var/lib/fuseki/databases/skosmos/` should show that the database is about 80 MB.
+
+Congratulations, now your database is ready!
 
 # Install Skosmos and its requirements
 
