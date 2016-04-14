@@ -150,7 +150,13 @@ This hooks up the necessary symlinks. To make sure, you can verify that it works
 
 ## Create and configure a database and text index
 
-Now that Fuseki is running we can fire up a browser on http://localhost:3030/ to access the Fuseki web user interface. If you are running Fuseki within a VirtualBox VM and want to use the browser from the host machine, a port forwarding rule needs to be added to the VirtualBox settings (Network -> Port Forwarding...). The rule is: Name="fuseki", Protocol="TCP", Host Port="3030", Guest Port="3030", other fields can be left blank. Confirm with OK. This can be done also while the VM is running.
+There are two ways of creating the Fuseki database: using the web interface, or from the command line.
+
+### A. Creating the database using the Fuseki web interface
+
+We can open a browser on http://localhost:3030/ to access the Fuseki web user interface. 
+
+Note that if you are running Fuseki within a VirtualBox VM and want to use the browser from the host machine, a port forwarding rule needs to be added to the VirtualBox settings (Network -> Port Forwarding...). The rule is: Name="fuseki", Protocol="TCP", Host Port="3030", Guest Port="3030", other fields can be left blank. Confirm with OK. This can be done also while the VM is running. You will also need to tell Fuseki to allow management operations for non-localhost access by commenting out the line `/$/** = anon` in the security configuration `/etc/fuseki/shiro.ini` and restarting Fuseki. Note that this is potentially dangerous if you open up Fuseki URLs to the world, since anyone will then be able to manage your datasets.
 
 Use the user interface to create a dataset with these options:
 
@@ -158,6 +164,15 @@ Use the user interface to create a dataset with these options:
 * type: persistent
 
 This creates a basic Jena TDB database under the directory `/var/lib/fuseki/databases/skosmos` and its configuration file `/etc/fuseki/configuration/skosmos.ttl`.
+
+### B. Creating the database from the command line
+
+Fuseki2 has an [administrative protocol](https://jena.apache.org/documentation/fuseki2/fuseki-server-protocol.html) that we can use to create the dataset using e.g. the `curl` command line tool:
+
+```sh
+curl --data "dbName=skosmos&dbType=tdb" http://localhost:3030/$/datasets/
+```
+
 
 However, this dataset doesn't have a text index. Before we load any data, we should create a text index.
 
