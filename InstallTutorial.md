@@ -369,7 +369,7 @@ $ sudo nano config.inc
 We'll make the following changes to the configuration:
 1. Set the default SPARQL endpoint to the local Fuseki and the `skosmos` dataset
 2. Set the default SPARQL dialect to "JenaText" to use the jena-text index
-3. Add German to the UI languages.
+3. Set the UI languages to English and German (remove Finnish and Swedish)
 
 ```
 #define("DEFAULT_ENDPOINT", "http://localhost:3030/ds/sparql");
@@ -384,12 +384,17 @@ define("DEFAULT_SPARQL_DIALECT", "JenaText")
 ```
 // interface languages available, and the corresponding system locales
 $LANGUAGES = array(
-  'fi' => 'fi_FI.utf8',
-  'sv' => 'sv_SE.utf8',
   'en' => 'en_GB.utf8',
   'de' => 'de_DE.utf8'
 );
 ```
+
+Your machine may not have the English and German locales installed, which are necessary for the Skosmos UI translations to work. To generate the locales, run these commands:
+
+```sh
+sudo locale-gen en_GB.utf8
+sudo locale-gen de_DE.utf8
+``` 
 
 Next we'll edit the vocabulary configuration file to include STW and UNESCO Thesaurus which we uploaded to Fuseki earlier.
 
@@ -429,16 +434,35 @@ Now you should be able to see the STW and Unescothes on the Skosmos front page. 
 
 # Optimizing performance
 
+Now that basic Skosmos functionality is working, we can try to make it faster. But first we need to benchmark how well it performs so that we know that we are making progress.
+
 ## Measure response time
+
+To measure response time, we will use the simple Apache benchmark tool `ab`, which needs to be installed first:
+```
+sudo apt-get install apache2-utils
+```
+
+Best practice would be to run the benchmarking tool from another machine, but since we are only interested in relative performance, and `ab` is very lightweight, we can also just run it from the same machine.
+
+For simplicity's sake we will just measure how long it takes to generate a web page for a single concept. We'll pick the concept "Culture" from the UNESCO Thesaurus. This command will load that page 100 times:
+
+```sh
+ab -n 100 http://localhost/Skosmos/unesco/en/page/C00926
+```
+
+`ab` will report many figures, but let's just concentrate on the "Requests per second" value. On my example virtual machine, after running this several times, the reported number stabilizes around 11. Not bad, but could be improved!
 
 ## Install APC
 
-Skosmos uses the APC cache for caching the vocabulary configuration file since the turtle parsing can be quite slow when you have many vocabularies in your configuration file. APC is also used for caching queries made to resources other than the Fuseki instance. This alone can considerably speed up your Skosmos page load times.
+The first optimization step is to install the APC cache for PHP. Skosmos uses APC for caching the vocabulary configuration file since the Turtle parsing can be quite slow when you have many vocabularies in your configuration file. APC is also used for caching queries made to resources other than the Fuseki instance. This alone can considerably speed up your Skosmos page load times.
 
 ```sh
-$ sudo apt-get install php-apc php5-apcu
+$ sudo apt-get install php-apc
 $ sudo service apache2 restart
 ```
+
+Now we can measure the performance again using `ab`. On my machine, the requests per second increased to about 16, i.e. about 30% faster, not bad for just installing an additional package. With a larger number of vocabularies (and thus a larger `vocabularies.ttl` file), the improvement would have been even larger.
 
 ## Install Varnish
 
