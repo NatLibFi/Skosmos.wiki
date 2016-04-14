@@ -298,71 +298,89 @@ Congratulations, now your database is ready!
 Start by installing Apache and PHP5.
 ```sh
 $ sudo apt-get install apache2 libapache2-mod-php5
-$ sudo apt-get install php5 php5-curl
+$ sudo apt-get install php5-curl
 ```
-After this you should verify that Apache is running by pointing your web browser to http://localhost/ or http:// + your servers direct ip address. You should also enable mod_rewrites since Skosmos requires these to work.
+After this you should verify that Apache is running by pointing your web browser at http://localhost/ . It should show the Apache default page.
 
-```sh
-$ sudo a2enmod rewrite
-$ sudo service apache2 restart
-```
-Then you'll need to allow changes in the .htaccess file by editing the apache configuration file in '/etc/apache2/sites-enabled/000-default.conf'.
+Note that if you are running Fuseki within a VirtualBox VM and want to use the browser from the host machine, a port forwarding rule needs to be added to the VirtualBox settings (Network -> Port Forwarding...). The rule is: Name="apache", Protocol="TCP", Host Port="8000", Guest Port="80", other fields can be left blank. Confirm with OK. This can be done also while the VM is running. Then you can open http://localhost:8000/ from the browser on the host machine.
 
-```sh
-sudo nano /etc/apache2/sites-enabled/000-default.conf
-```
-Inside that file, you will find the <VirtualHost *:80> block on line 1. Inside of that block, add the following block:
+## Configure Apache for Skosmos
+
+Then you'll need to allow setting options in directory-specific `.htaccess` files by editing the apache configuration file in '/etc/apache2/sites-enabled/000-default.conf'. Inside that file, you will find the <VirtualHost *:80> block on line 1. Inside that block, add the following block:
 
 ```
-<Directory /var/www/html>
+        <Directory /var/www/html>
                 Options Indexes FollowSymLinks MultiViews
                 AllowOverride All
                 Order allow,deny
                 allow from all
-</Directory>
+        </Directory>
 ```
-After you've added the block you can restart apache again and the installation should be ready for running Skosmos.
+
+You should also enable the Apache module `mod_rewrite` since Skosmos requires that to work.
+
+```sh
+$ sudo a2enmod rewrite
+```
+
+After these changes you can restart Apache and the installation should be ready for running Skosmos.
 
 ```sh
 $ sudo service apache2 restart
 ```
 
 ## Install Skosmos
+
 Start by cloning the Skosmos repository to your Apache DocumentRoot. To be able to do this we'll need to install the git client.
+
 ```sh
 $ sudo apt-get install git
+```
+
+Then we can clone the Skosmos 1.5 code from GitHub:
+
+```sh
 $ cd /var/www/html/
-$ sudo git clone https://github.com/NatLibFi/Skosmos.git
+$ sudo git clone -b v1.5-maintenance https://github.com/NatLibFi/Skosmos.git
 ```
 After git has finished cloning the repository enter it and download and install Composer for managing the library dependencies.
 
 ```sh
 $ cd /var/www/html/Skosmos/
-$ sudo curl -sS https://getcomposer.org/installer | sudo php
+$ curl -sS https://getcomposer.org/installer | sudo php
 ```
 After you have downloaded and installed Composer you can simply install the dependencies required to run Skosmos. If you wish to to do some software development with your Skosmos installation you should omit the "--no-dev" part. Then you'll be able to run the unit tests and update the gettext translations.
 ```sh
-$ php composer.phar install --no-dev
+$ sudo php composer.phar install --no-dev
 ```
+
+## Configure Skosmos
+
 After installing the dependencies you need to configure the Skosmos installation. You can start by copying the default configuration files and using those as a basis for building your own configuration file.
 ```sh
-$ sudo cp config.inc.dist config.inc
+$ sudo cp config.inc.dist config.inc
 $ sudo cp vocabularies.ttl.dist vocabularies.ttl
 ```
-## Configure Skosmos
 
 Let's start by enabling the fuseki text index we created earlier.
 ```sh
 $ sudo nano config.inc
 ```
 We'll make the following changes to the configuration:
-1. Edit the line containing the default sparql dialect.
-2. Add German to the UI languages.
+1. Set the default SPARQL endpoint to the local Fuseki and the `skosmos` dataset
+2. Set the default SPARQL dialect to "JenaText" to use the jena-text index
+3. Add German to the UI languages.
+
+```
+#define("DEFAULT_ENDPOINT", "http://localhost:3030/ds/sparql");
+define("DEFAULT_ENDPOINT", "http://localhost:3030/skosmos/sparql");
+```
 
 ```
 #define("DEFAULT_SPARQL_DIALECT", "Generic")
 define("DEFAULT_SPARQL_DIALECT", "JenaText")
 ```
+
 ```
 // interface languages available, and the corresponding system locales
 $LANGUAGES = array(
@@ -373,7 +391,7 @@ $LANGUAGES = array(
 );
 ```
 
-Next we'll edit the vocabulary configuration file to include STW and Unescothes which we uploaded to Fuseki a bit earlier.
+Next we'll edit the vocabulary configuration file to include STW and UNESCO Thesaurus which we uploaded to Fuseki earlier.
 
 ```sh
 $ sudo nano vocabularies.ttl
@@ -404,7 +422,10 @@ We will add the following lines of configuration so Skosmos knows to look for th
     void:sparqlEndpoint <http://localhost:3030/skosmos/sparql> ;
     skosmos:sparqlGraph <http://zbw.eu/stw/> .
 ```
-Now you should be able to see the STW and Unescothes on the Skosmos front page. Point your browser to http://localhost/Skosmos/ and verify that you can see and open the vocabulary front pages. Replace lolcalhost with your server ip if you're not doing this locally. 
+
+You can remove the `ysa` and `yso` example vocabulary definitions.
+
+Now you should be able to see the STW and Unescothes on the Skosmos front page. Point your browser to http://localhost/Skosmos/ (or http://localhost:8000/Skosmos/ from the host machine) and verify that you can see and open the vocabulary front pages. Replace localhost with your server ip if you're not doing this locally. 
 
 # Optimizing performance
 
