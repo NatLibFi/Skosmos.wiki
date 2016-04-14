@@ -466,4 +466,53 @@ Now we can measure the performance again using `ab`. On my machine, the requests
 
 ## Install Varnish
 
+Another way to speed up Skosmos is to add a HTTP proxy cache in front of Fuseki. The cache will store answers to recurring SPARQL queries and answer them much faster than Fuseki could. Many of the SPARQL queries that Skosmos performs will be repeated many times, so this will speed up Skosmos. However, it doesn't improve worst case response times.
+
+We will first install the Varnish package:
+```sh
+sudo apt-get install varnish
+```
+
+By default in Ubuntu 14.04, Varnish will listen on TCP port 6081. It will use a non-persistent in-memory cache of 256MB to store HTTP responses. This is fine for the purposes of this example, but can be changed by editing the `/etc/default/varnish` file. In particular, the amount of memory allocated to the cache could be increased to improve the cache hit rate if you have lots of vocabulary data.
+
+The Varnish back-end configuration needs to be changed. It must be told to access Fuseki instead of some other web server. Additionally we will ask Varnish to store responses for up to one week (instead of the default 2 minutes) in a compressed form, which will allow many more responses to be stored in the cache, at the cost of some CPU time for compressing and uncompressing. Edit the `/etc/varnish/default.vcl` to look like this:
+
+```
+backend default {
+    .host = "127.0.0.1";
+    .port = "3030";
+}
+
+sub vcl_fetch {
+    # store for a long time (1 week)
+    set beresp.ttl = 1w;
+    # always gzip before storing, to save space in the cache
+    set beresp.do_gzip = true;
+}
+```
+
+Then restart Varnish:
+
+```sh
+sudo service varnish restart
+```
+
+Note that since the cache is non-persistent, you can always clear the cache simply by restarting Varnish, for example if you update your vocabulary data.
+
+Now we need to tell Skosmos to access the Fuseki SPARQL endpoint via Varnish instead of directly. To do this, we will change references to 3030 (the Fuseki port) to 6081 (the Varnish port).
+
+In `config.inc`:
+
+```
+define("DEFAULT_ENDPOINT", "http://localhost:6081/skosmos/sparql");
+```
+
+In `vocabularies.ttl`, for both `stw` and `unesco`:
+
+```
+    void:sparqlEndpoint <http://localhost:6081/skosmos/sparql> ;
+```
+
+Now we can measure performance again using `ab`. This time the result is about 19 requests per second, again a speedup of about 20% over just using APC. For complex pages, the difference would be much bigger.
+
 # Conclusion
