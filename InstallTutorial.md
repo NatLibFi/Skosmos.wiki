@@ -514,7 +514,7 @@ In `vocabularies.ttl`, for both `stw` and `unesco`:
     void:sparqlEndpoint <http://localhost:6081/skosmos/sparql> ;
 ```
 
-Now we can measure performance again using `ab`. This time the result is about 19 requests per second for the concept page and 16 requests per second for the STW index page. For concepts the speedup is about 20% over just using APC. The performance of the alphabetical index improved more than fivefold!
+Now we can measure performance again using `ab`. This time the result is about 19 requests per second for the concept page and 16 requests per second for the STW index page. For concepts the speedup is about 10% over just using APC (the reason it's not more is that the main SPARQL query for concept information is a POST request cannot be cached). The performance of the alphabetical index improved more than fivefold!
 
 # Conclusion
 
