@@ -1,4 +1,4 @@
-In this tutorial we will install Skosmos on a fresh Ubuntu 14.04 Server machine. The goal is to get Skosmos 1.5 running together with a Jena Fuseki 2.3.0 triple store on the same machine and serving two example vocabularies that are available as SKOS files: [STW Thesaurus](http://zbw.eu/stw/) and [UNESCO Thesaurus](http://skos.um.es/unescothes/).
+In this tutorial we will install Skosmos on a fresh Ubuntu 14.04 Server machine. The goal is to get Skosmos 1.5 running together with an Apache Jena Fuseki 2.3.0 triple store on the same machine and serving two example vocabularies that are available as SKOS files: [STW Thesaurus](http://zbw.eu/stw/) and [UNESCO Thesaurus](http://skos.um.es/unescothes/).
 
 A fresh Ubuntu 14.04.03 Server (amd64) virtual machine with 4GB RAM was created for this purpose, with up to date system packages. None of the package sets (LAMP server etc) were installed during the OS install. Instead we will install the necessary packages in the steps below.
 
@@ -14,7 +14,7 @@ Since the VM uses NAT networking by default, a port forwarding rule needs to be 
 
 After these operations I can ssh in to the virtual machine from my host using `ssh -p 2222 localhost`.
 
-# Install Jena Fuseki
+# Install Apache Jena Fuseki
 
 ## Install Java 8
 
@@ -519,3 +519,7 @@ Now we can measure performance again using `ab`. This time the result is about 1
 # Conclusion
 
 In this tutorial we walked through installing Fuseki and Skosmos on an Ubuntu 14.04 server and also optimized its performance. After having set up a basic Skosmos installation this way, we could [https://github.com/NatLibFi/Skosmos/wiki/Vocabularies](add more vocabularies), [configure the text index](https://github.com/NatLibFi/Skosmos/wiki/TextAnalysisConfiguration) to fine tune search behavior, or [configure Skosmos](https://github.com/NatLibFi/Skosmos/wiki/Configuration) to behave differently or look different.
+
+
+***
+[Apache Jena](http://jena.apache.org/) and associated module names are trademarks of the [Apache Software Foundation](http://apache.org/).
