@@ -15,15 +15,9 @@ Choose a directory for installing Skosmos. In this example, we'll use `/opt/skos
 Go to the parent directory:
 * `cd /opt`
 
-You will need to either download the code as a tar.gz archive, or get the most recent code from Github.
+You will need to either get the most recent code from Github, or download the code as a tar.gz archive. The GitHub method is strongly recommended.
 
-## 1.1 Download tarball/zip
-
-You can download archives of released versions from here: https://github.com/NatLibFi/Skosmos/releases
-
-**Note**: This may make future updates more difficult, especially if you make changes to the code. It is better to clone from Github as you can then easily upgrade to newer versions using `git pull`.
-
-## 1.2 Clone from Github
+## 1.1 Clone from Github
 
 Clone the code from Github:
 
@@ -31,7 +25,14 @@ Clone the code from Github:
   * `git clone https://github.com/NatLibFi/Skosmos.git skosmos`
 
 **Current stable version (maintenance branch):**
-  * `git clone -b v1.5-maintenance https://github.com/NatLibFi/Skosmos.git skosmos`
+  * `git clone -b v1.6-maintenance https://github.com/NatLibFi/Skosmos.git skosmos`
+
+## 1.2 Download tarball/zip
+
+You can download archives of released versions from here: https://github.com/NatLibFi/Skosmos/releases
+
+**Note**: This may make future updates more difficult, especially if you make changes to the code. It is better to clone from Github as you can then easily upgrade to newer versions using `git pull`.
+
 
 # 2. Install dependencies
 
