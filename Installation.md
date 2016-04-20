@@ -15,7 +15,7 @@ Choose a directory for installing Skosmos. In this example, we'll use `/opt/skos
 Go to the parent directory:
 * `cd /opt`
 
-You will need to either get the most recent code from Github, or download the code as a tar.gz archive. The GitHub method is strongly recommended.
+You will need to either get the most recent code from Github, or download the code as a tar.gz archive. The cloning for GitHub method is strongly recommended.
 
 ## 1.1 Clone from Github
 
