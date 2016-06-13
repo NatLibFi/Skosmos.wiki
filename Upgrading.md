@@ -18,7 +18,11 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
-## From Skosmos 1.5. to 1.6
+## From Skosmos 1.6 to 1.7
+
+* there is a new setting SPARQL_TIMEOUT in config.inc that you may wish to set in config.inc (see [config.inc.dist](https://github.com/NatLibFi/Skosmos/blob/master/config.inc.dist#L8) for an example). If not set, it defaults to 20 seconds. In previous versions, SPARQL requests always timed out at 10 seconds (see #509)
+
+## From Skosmos 1.5 to 1.6
 
 * nothing special
 
