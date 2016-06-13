@@ -16,6 +16,8 @@ You can start by copying config.inc.dist to config.inc: `cp config.inc.dist conf
 | Filename of the vocabulary configuration file eg. 'vocabularies.ttl' |
 | **HTTP_TIMEOUT** | 5 |
 | External HTTP request timeout in seconds. Defaults to 5 seconds. |
+| **SPARQL_TIMEOUT** | 5 |
+| SPARQL request timeout in seconds. Defaults to 20 seconds. |
 | **$LANGUAGES** | array('en' => 'en_GB.utf8' ) |
 | A PHP array that defines the interface languages available and the corresponding locales |
 | **TEMPLATE_CACHE** | '/tmp/skosmos-template-cache/' |
