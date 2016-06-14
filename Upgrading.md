@@ -20,7 +20,8 @@ The normal upgrade procedure is:
 
 ## From Skosmos 1.6 to 1.7
 
-* there is a new setting SPARQL_TIMEOUT in config.inc that you may wish to set in config.inc (see [config.inc.dist](https://github.com/NatLibFi/Skosmos/blob/master/config.inc.dist#L8) for an example). If not set, it defaults to 20 seconds. In previous versions, SPARQL requests always timed out at 10 seconds (see #509)
+* There is a new setting SPARQL_TIMEOUT in config.inc that you may wish to set in config.inc (see [config.inc.dist](https://github.com/NatLibFi/Skosmos/blob/master/config.inc.dist#L8) for an example). If not set, it defaults to 20 seconds. In previous versions, SPARQL requests always timed out at 10 seconds (see #509)
+* The DEFAULT_SEARCH_LIMIT setting in config.inc has been removed and replaced by a new setting SEARCH_RESULTS_SIZE, which sets the number of items to load at a time on the search results page. It defaults to 20 if not set. The old setting was badly named and had a default value of 100, which caused poor performance for long search results.
 
 ## From Skosmos 1.5 to 1.6
 
