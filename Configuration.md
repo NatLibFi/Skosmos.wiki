@@ -16,8 +16,8 @@ You can start by copying config.inc.dist to config.inc: `cp config.inc.dist conf
 | Filename of the vocabulary configuration file eg. 'vocabularies.ttl' |
 | **HTTP_TIMEOUT** | 5 |
 | External HTTP request timeout in seconds. Defaults to 5 seconds. |
-| **SPARQL_TIMEOUT** | 5 |
-| SPARQL request timeout in seconds. Defaults to 20 seconds. |
+| **SPARQL_TIMEOUT** | 20 |
+| SPARQL request timeout in seconds. Defaults to 20 seconds. New in Skosmos 1.7. |
 | **$LANGUAGES** | array('en' => 'en_GB.utf8' ) |
 | A PHP array that defines the interface languages available and the corresponding locales |
 | **TEMPLATE_CACHE** | '/tmp/skosmos-template-cache/' |
@@ -25,7 +25,9 @@ You can start by copying config.inc.dist to config.inc: `cp config.inc.dist conf
 | **DEFAULT_ENDPOINT** | "http://localhost:3030/ds/sparql/" |
 | Default SPARQL endpoint address. A local Fuseki server is usually on "http://localhost:3030/ds/sparql/". |
 | **DEFAULT_SEARCH_LIMIT** | 100 |
-| How many items (maximum) to retrieve in search methods by default. This is used for the lazy loading of the search results page. The default value is 100. |
+| How many items (maximum) to retrieve in search methods by default. This is used for the lazy loading of the search results page for Skosmos versions up to 1.6. Removed in Skosmos 1.7, see issue #524 |
+| **SEARCH_RESULTS_SIZE** | 20 |
+| How many results (maximum) to load at a time on the search results page. This is used for the lazy loading of the search results page. New in Skosmos 1.7. |
 | **DEFAULT_TRANSITIVE_LIMIT** | 1000 |
 | How many items (maximum) to retrieve in transitive property queries. Defaults to 1000. | 
 | **DEFAULT_SPARQL_DIALECT** | "Generic" | 
