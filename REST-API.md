@@ -1,6 +1,12 @@
+# This information has moved!
+
+**This API documentation has been replaced** by the [Swagger description](https://github.com/NatLibFi/Skosmos/blob/master/swagger.json) in Skosmos 1.6 and [interactive API documentation](http://api.finto.fi/doc/) generated from the Swagger description using the swagger-ui tool. The below specification is for historical purposes only.
+
+---
+
 # Introduction
 
-This document specifies the REST API (v1) in Skosmos v0.4+ and earlier versions of ONKI Light.
+This document specifies the REST API (v1) in Skosmos v0.4-v1.6 and earlier versions of ONKI Light.
 
 **Note**: Not all of this API has yet been implemented! The missing parts have been labeled as *NOT IMPLEMENTED* in the documentation below.
 
