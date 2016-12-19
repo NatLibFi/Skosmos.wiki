@@ -37,7 +37,11 @@ You can start by copying config.inc.dist to config.inc: `cp config.inc.dist conf
 | **FEEDBACK_ENVELOPE_SENDER** | null |
 | Email address to set as the envelope sender for the feedback messages. |
 | **LOG_CAUGHT_EXCEPTIONS** | false |
-| Whether or not to log caught exceptions. |
+| Whether or not to log caught exceptions to the PHP error_log (usually Apache error.log). |
+| **LOG_BROWSER_CONSOLE** | false |
+| Whether to log SPARQL queries to the browser JavaScript console. New in v1.9 |
+| **LOG_FILE_NAME** | null |
+| Full path to file where to log SPARQL queries. New in v1.9 |
 | **SERVICE_LOGO** | null |
 | Customize the vocabulary listing page by adding a service logo by adding a path here. eg. 'resource/pics/custom_logo.png' | 
 | **SERVICE_NAME** | 'Skosmos' |
