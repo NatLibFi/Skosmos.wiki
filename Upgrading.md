@@ -23,6 +23,8 @@ The normal upgrade procedure is:
 
 * As of 1.9, installing Skosmos dependencies requires PHP version 5.6 or newer. However, this can be circumvented by removing two development related dependencies from the composer.json file locally before running composer. These are "symfony/dom-crawler" and "mockery/mockery".
 
+* There are two new configurable settings (UI_HONEYPOT_ENABLE and UI_HONEYPOT_TIME) for fine tuning the new feedback form honeypot. The new honeypot should prevent spam more effectively than the old one. More details at the [configuration page of this wiki](https://github.com/NatLibFi/Skosmos/wiki/Configuration).
+
 ## From Skosmos 1.7 to 1.8
 
 * nothing special
