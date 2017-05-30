@@ -53,7 +53,7 @@ You can start by copying config.inc.dist to config.inc: `cp config.inc.dist conf
 | **UI_HONEYPOT_ENABLED** | true |
 | Whether to include a more advanced honeypot in the feedback form, should help with spam bots. Can be disabled by setting to false in case of problems. |
 | **UI_HONEYPOT_TIME** | 5 |
-| Customize the minimum time that needs to be before submitting the feedback form. Default value of 5 seconds should be fast enough for real users. |
+| Customize the minimum time that needs to pass before the feedback form is submitted. Default value of 5 seconds should be fast enough for real users. |
 
 If you are running behind a reverse proxy you will probably need to [set the base URL](https://github.com/NatLibFi/Skosmos/wiki/ReverseProxy).
 
