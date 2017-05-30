@@ -19,6 +19,10 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 1.8 to 1.9
+
+* As of 1.9, installing Skosmos dependencies requires PHP version 5.6 or newer. However, this can be circumvented by removing two development related dependencies from the composer.json file locally before running composer. These are "symfony/dom-crawler" and "mockery/mockery".
+
 ## From Skosmos 1.7 to 1.8
 
 * nothing special
