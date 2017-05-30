@@ -50,6 +50,10 @@ You can start by copying config.inc.dist to config.inc: `cp config.inc.dist conf
 | Customize the Skosmos CSS by adding a path to your own stylesheet here. eg. 'resource/css/custom.css' |
 | **UI_LANGUAGE_DROPDOWN** | false |
 | Whether to display the UI language selection as a dropdown. This can be useful if you have more than 3 user interface languages. |
+| **UI_HONEYPOT_ENABLED** | true |
+| Whether to include a more advanced honeypot in the feedback form, should help with spam bots. Can be disabled by setting to false in case of problems. |
+| **UI_HONEYPOT_TIME** | 5 |
+| Customize the minimum time that needs to be before submitting the feedback form. Default value of 5 seconds should be fast enough for real users. |
 
 If you are running behind a reverse proxy you will probably need to [set the base URL](https://github.com/NatLibFi/Skosmos/wiki/ReverseProxy).
 
