@@ -18,7 +18,7 @@ How to get your vocabulary into the RDF store depends on the store you use. Many
 
 Example of adding a vocabulary into a specific named graph in Fuseki via s-put:
 
-`s-put http://localhost:3030/dataset http://example/my-vocabulary vocabulary.ttl`
+`s-put http://localhost:3030/ds http://example/my-vocabulary vocabulary.ttl`
 
 # Vocabulary configuration: vocabularies.ttl
 
