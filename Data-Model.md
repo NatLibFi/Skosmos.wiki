@@ -130,7 +130,9 @@ If your vocabulary contains multiple `skos:ConceptScheme` instances, you should 
 
 # Collections, Arrays and Groups
 
-Collections, arrays and groups enable grouping multiple concepts under a common label, which can be useful when a group of concepts shares something in common. Skosmos has an optional sidebar view that enables browsing these groups included in a vocabulary. For groups Skosmos supports the properties skos:Collection and isothes:ConceptGroup. The appropriate type should be configured per vocabulary using the skosmos:groupClass option in the vocabularies.ttl file (See the [vocabularies wikipage](https://github.com/NatLibFi/Skosmos/wiki/Vocabularies) for more details on how to enable the group view).
+Collections, arrays and groups enable grouping multiple concepts under a common label, which can be useful when a group of concepts shares something in common. The web user interface has an optional sidebar view that enables browsing these groups included in a vocabulary.
+
+For groups Skosmos supports the properties skos:Collection and isothes:ConceptGroup. The appropriate type should be configured per vocabulary using the skosmos:groupClass option of the vocabularies.ttl file. See the [vocabularies wikipage](https://github.com/NatLibFi/Skosmos/wiki/Vocabularies) for more detailed instructions on how to enable the group view for your vocabulary.
 
 Example
 ```turtle
