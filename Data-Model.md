@@ -104,11 +104,12 @@ ex:paris a ex:Place, skos:Concept ;
 ```
 ## Deprecated concepts
 
-Deprecated concepts are concepts that are no longer valid but are kept in the vocabulary for backward compatibility. Skosmos can detect that a concept has been deprecated if:
+Deprecated concepts are concepts that are no longer valid but are kept in the vocabulary for backward compatibility. Skosmos can detect that a concept has been deprecated if the concept data includes:
 
-* an owl:deprecated true metadata on the skos:Concept;
-* optionally, the dcterms:isReplacedBy pointing to the concept(s) (one or multiple) that replace this one;
+* owl:deprecated true metadata;
+* optionally, dcterms:isReplacedBy relationships pointing to the concepts (one or multiple) that replace this one;
 
+Example:
 ```turtle
 ex:old a skos:Concept ;
   skos:prefLabel "Old concept that has been replaced by a new concept"@en ;
