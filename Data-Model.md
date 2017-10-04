@@ -102,6 +102,20 @@ ex:new_york a ex:Place, skos:Concept ;
 ex:paris a ex:Place, skos:Concept ;
   skos:prefLabel "Paris"@en .
 ```
+## Deprecated concepts
+
+Deprecated concepts are concepts that are no longer valid but are kept in the vocabulary for backward compatibility. Skosmos can detect that a concept has been deprecated if:
+
+* an owl:deprecated true metadata on the skos:Concept;
+* optionally, the dcterms:isReplacedBy pointing to the concept(s) (one or multiple) that replace this one;
+
+```turtle
+ex:old a skos:Concept ;
+  skos:prefLabel "Old concept that has been replaced by a new concept"@en
+  dct:isReplacedBy ex:new .
+```
+
+Deprecated concepts will not be visible in the alphabetical listing, in the hierarchical view, and cannot be found with the search. However, deprecated concepts can still be accessed through their URI in both the web user interface and the API. The concept page of a deprecated concept includes a notification element that informs the user that the concept has been deprecated, and if possible links to the concept that should be used instead (see http://finto.fi/yso/en/page/p3410).
 
 # Concept schemes
 
