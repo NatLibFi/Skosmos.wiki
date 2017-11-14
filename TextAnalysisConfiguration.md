@@ -58,6 +58,8 @@ Configuration:
 This is the same as above, but using [LetterTokenizer](http://lucene.apache.org/core/5_4_0/analyzers-common/org/apache/lucene/analysis/core/LetterTokenizer.html) to split the label into individual words.
 
 ```
+           # remember to set text:queryParser as above
+
            text:analyzer [
              a text:ConfigurableAnalyzer ;
              text:tokenizer text:LetterTokenizer ;
