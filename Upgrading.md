@@ -19,9 +19,10 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
-## From Skosmos 1.9 to 1.10 (not yet released)
+## From Skosmos 1.9 to 1.10
 
 * The EasyRdf library has been upgraded. All EasyRdf classes have been renamed in the new version. Be extra sure to restart Apache, since the APC cache needs to be cleared.
+* The alphabetical index can now be properly sorted into natural sort order. However, this requires Jena Fuseki 3.4.0 or newer. This can be enabled by setting the option "SPARQL_COLLATION_ENABLED" to true in config.inc.
 
 ## From Skosmos 1.8 to 1.9
 
