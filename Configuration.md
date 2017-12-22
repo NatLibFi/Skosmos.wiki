@@ -42,8 +42,6 @@ You can start by copying config.inc.dist to config.inc: `cp config.inc.dist conf
 | Whether to log SPARQL queries to the browser JavaScript console. New in v1.9 |
 | **LOG_FILE_NAME** | null |
 | Full path to file where to log SPARQL queries. New in v1.9 |
-| **SERVICE_LOGO** | null |
-| Customize the vocabulary listing page by adding a service logo by adding a path here. eg. 'resource/pics/custom_logo.png' | 
 | **SERVICE_NAME** | 'Skosmos' |
 | Customize the service name displayed in the page titles. |
 | **CUSTOM_CSS** | null |
@@ -54,6 +52,7 @@ You can start by copying config.inc.dist to config.inc: `cp config.inc.dist conf
 | Whether to include a more advanced honeypot in the feedback form, should help with spam bots. Can be disabled by setting to false in case of problems. |
 | **UI_HONEYPOT_TIME** | 5 |
 | Customize the minimum time that needs to pass before the feedback form is submitted. Default value of 5 seconds should be fast enough for real users. |
+| SPARQL_COLLATION_ENABLED | false | Use Jena 3.4.0+ collation support to ensure that alphabetical index is in natural sort order for the language |
 
 If you are running behind a reverse proxy you will probably need to [set the base URL](https://github.com/NatLibFi/Skosmos/wiki/ReverseProxy).
 
