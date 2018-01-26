@@ -116,7 +116,7 @@ ex:old a skos:Concept ;
   dct:isReplacedBy ex:new .
 ```
 
-Deprecated concepts will not be visible in the alphabetical listing, in the hierarchical view, and cannot be found with the search. However, deprecated concepts can still be accessed through their URI in both the web user interface and the API.
+Deprecated concepts will not be visible in the alphabetical listing, in the hierarchical view, and cannot be found with the search, unless the option skosmos:showDeprecated is set to true in the vocabularies configuration file. However, deprecated concepts can still be accessed through their URI in both the web user interface and the API.
 
 The concept page of a deprecated concept includes a notification element that informs the user that the concept has been deprecated, and if possible links to the concept that should be used instead (The following link illustrates how Skosmos visualizes deprecated concepts: http://finto.fi/yso/en/page/p3410).
 
