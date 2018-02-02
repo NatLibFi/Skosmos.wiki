@@ -377,8 +377,8 @@ define("DEFAULT_ENDPOINT", "http://localhost:3030/skosmos/sparql");
 ```
 
 ```
-#define("DEFAULT_SPARQL_DIALECT", "Generic")
-define("DEFAULT_SPARQL_DIALECT", "JenaText")
+#define("DEFAULT_SPARQL_DIALECT", "Generic");
+define("DEFAULT_SPARQL_DIALECT", "JenaText");
 ```
 
 ```
