@@ -19,6 +19,10 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 1.* to 2.0
+
+* As of 2.0, Skosmos requires php version 7.0 or newer.
+
 ## From Skosmos 1.9 to 1.10
 
 * The EasyRdf library has been upgraded. All EasyRdf classes have been renamed in the new version. Be extra sure to restart Apache, since the APC cache needs to be cleared.
