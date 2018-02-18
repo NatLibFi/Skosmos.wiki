@@ -11,9 +11,9 @@ For those uncomfortable with this already famous technology, please have at leas
 
 You need to first install Docker-engine (e.g. the linux deamon) to be able to pull Docker images and run Docker containers. The installation steps will depend upon your development host OS. 
 
-For all this tutorial we are using a Ubuntu 16.O4 LTS OS, so we choose and follow the instructions from the documentation for [Docker CE for Ubuntu](https://docs.docker.com/install/linux/docker-ce/ubuntu/). 
+For all this tutorial we are using a [Ubuntu 16.04 LTS](https://www.ubuntu.com/desktop/developers) OS, so we choose and follow the instructions from the documentation on [Docker CE for Ubuntu](https://docs.docker.com/install/linux/docker-ce/ubuntu/). 
 
-There are many ways of installing Docker-engine (using the repository, from a package or using the convenience script), so make your choice and read carefully all the steps before proceeding.
+There are many ways of installing Docker-engine (using the repository, from a package or using the convenience script), so make your choices of your host's OS + install method, and read carefully all the steps before proceeding.
 
 
 ## Docker-compose install
