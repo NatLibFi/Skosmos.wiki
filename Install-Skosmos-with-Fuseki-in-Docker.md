@@ -70,6 +70,18 @@ This command will pull/build images and start all apps inside two containers, an
 
 So to be able to access Skosmos, it should be running in your browser at this [URL](http://localhost:8000/).
 
+### Running just Apache Jena Fuseki container
+
+If you already have Skosmos running but would like to run the container for just Apache Jena Fuseki, have a look at the [official documentation](https://hub.docker.com/r/stain/jena-fuseki/) of the image we use.
+
+### Running just Skosmos
+
+Alternatively, if you already have a running instance of Apache Jena Fuseki, and would like to run just the Skosmos container, you can try the following:
+
+```shell
+docker build -t skosmos .
+docker run -i -t -p 8000:80 -v "$(pwd)":/var/www/html skosmos
+```
 
 ## Adding some data to Skosmos
 
