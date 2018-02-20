@@ -70,6 +70,8 @@ This command will pull/build images and start all apps inside two containers, an
 
 So to be able to access Skosmos, it should be running in your browser at this [URL](http://localhost:8000/).
 
+Please note that the provided setup will configure Skosmos with three locales: English, Finnish, and Swedish, as these are the languages in the config.inc.dist shipped with the code. Feel free to edit this before you create the containers to match your needs.
+
 ### Running just Apache Jena Fuseki container
 
 If you already have Skosmos running but would like to run the container for just Apache Jena Fuseki, have a look at the [official documentation](https://hub.docker.com/r/stain/jena-fuseki/) of the image we use.
