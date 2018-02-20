@@ -41,6 +41,12 @@ You need to first clone the Skosmos-Docker version from kinow's [github reposito
 `php composer.phar install --no-dev`
 
 
+BTW, instead of using the previous two commands for this step, you could already start playing with the **[Composer](https://store.docker.com/images/composer)** Docker container. So be sure to be inside the directory of cloned Skosmos git repository, and execute the following docker commamd for Composer.
+
+`docker run --rm --interactive --tty \
+   --volume $PWD:/app \
+   composer install --ignore-platform-reqs --no-scripts`
+
 
 ### _Bind-mount_ the Skosmos project
 
