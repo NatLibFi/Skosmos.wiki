@@ -54,3 +54,7 @@ For detailed instructions for setting up a text index, please look at the [[Inst
 ## The search doesn't work the way I'd like, for example it doesn't find words within terms.
 
 See [[TextAnalysisConfiguration]] for alternatives.
+
+## It still doesn't work.
+
+Ask for help on [skosmos-users](https://groups.google.com/forum/#!forum/skosmos-users)!
