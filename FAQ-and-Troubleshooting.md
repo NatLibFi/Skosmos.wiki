@@ -1,0 +1,56 @@
+# Frequently Asked Questions
+
+## What is Skosmos?
+
+See the [skosmos.org](http://skosmos.org) website
+
+## What are the system requirements for running Skosmos?
+
+**Hardware:** Skosmos itself doesn't require a huge amount of resources. It runs as PHP scripts within Apache. One script may need a few hundred megabytes of RAM in the worst situations. So any machine with at least 4GB RAM should work fine. For production use, it's best to have multiple CPU cores. But you also need a RDF triple store, which can be on a different machine, see below.
+
+**Operating system:** Skosmos is being developed on Ubuntu Linux (14.04, 16.04) and known to work also on CentOS. Probably it can be made to work on any Linux distribution and macOS. It has been run on Windows with limited success (UI translations didn't work).
+
+**Software:** You need a version of Apache with support for PHP. Starting with Skosmos 2.0+, PHP7 is required.
+
+**Triple store:** You need a SPARQL 1.1 compliant RDF triple store. Jena Fuseki is recommended as Skosmos supports the jena-text index. Other triple stores such as Virtuoso, GraphDB and Blazegraph should work, but without text index support. Fuseki needs a few gigabytes of RAM to work well, but this depends a lot on the size of your SKOS data sets.
+
+## How can I start using Skosmos?
+
+See [[InstallTutorial]]
+
+## Skosmos doesn't support my language. How can I translate it?
+
+See [[Translation]]
+
+# Troubleshooting
+
+## I've installed Skosmos but I can't get it to display any pages / it displays a weird error message.
+
+First, check the Apache error log (typically /var/log/apache2/error.log) to see if there are any detailed error messages.
+
+Typical problems are:
+
+* file and directory permissions: does Apache have the right to read the files?
+* Composer dependencies have not been installed: use `php composer.phar install --no-dev`
+
+## I see strings such as "Hier-nav" and "in_this_language" in the user interface.
+
+Make sure you have installed all the locales that you are using (`$LANGUAGES` setting in `config.inc`)
+
+## I can browse my vocabulary, but the search function doesn't work.
+
+Did you set up a jena-text index when you installed Fuseki? If
+not, you can try this config.inc setting:
+
+```
+define("DEFAULT_SPARQL_DIALECT", "Generic");
+```
+
+It avoids using the text index, but doing this can be slow especially if
+you have a large vocabulary.
+
+For detailed instructions for setting up a text index, please look at the [[InstallTutorial]]
+
+## The search doesn't work the way I'd like, for example it doesn't find words within terms.
+
+See [[TextAnalysisConfiguration]] for alternatives.
