@@ -19,6 +19,8 @@ By default Fuseki has no timeouts. Thus a complex SPARQL query may cause it to c
 
 # Tuning Jetty 
 
+**Note:** this section was written for Fuseki1. If you use Fuseki2, you probably don't need to do this kind of tuning.
+
 If there are lots of parallel requests, Fuseki easily gets overwhelmed, eats too much memory and the JVM GC starts thrashing. By default, there is no limit on the number of parallel requests in Jetty (the servlet container for Fuseki). Also the queue for incoming requests has no upper limit, so even when the situation starts clearing up there may be a long backlog of requests to process. See the [Jetty thread pool tuning documentation](http://wiki.eclipse.org/Jetty/Howto/High_Load#Thread_Pool) for more information.
 
 Fuseki can use a custom Jetty configuration (using the --jetty-config=jetty.xml parameter) where limits can be set on the thread count and the queue size for waiting requests. A Jetty thread count close to the number of CPU cores in the system makes the most sense - queries are generally CPU bound as the TDB database usually fits in disk cache. A thread count significantly above the number of CPU cores will generally just increase Fuseki memory consumption with no improvement in performance.
