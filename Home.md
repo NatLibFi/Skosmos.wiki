@@ -12,6 +12,7 @@ Skosmos is a web-based tool providing services for accessing controlled vocabula
 * [[FusekiTuning]] - how to speed up Fuseki with JVM settings, timeouts and a Varnish HTTP proxy cache
 * [[ReverseProxy]] - hints for running Skosmos behind a HTTP reverse proxy such as Varnish or nginx
 * [[ServingLinkedData]] - how to set up Skosmos to serve vocabulary URI requests with content negotiation and RDF data
+* [[Install Skosmos with Fuseki in Docker]] - using Skosmos within a Docker container
 
 ## Somewhat outdated documentation but possibly still useful
 
