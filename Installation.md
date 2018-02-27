@@ -1,3 +1,10 @@
+# This information has been superseded!
+
+The information below has been superseded by the new [[InstallTutorial]]. However, there may be bits of information that are still relevant, especially if you are using a Linux distribution other than Ubuntu.
+
+---
+
+
 How to install Skosmos
 
 # 0. Preparation
