@@ -5,6 +5,7 @@ Skosmos is a web-based tool providing services for accessing controlled vocabula
 # Installing, configuring and using Skosmos
 
 * [[InstallTutorial]] - the first guide you should read if you want to start using Skosmos
+* [[FAQ and Troubleshooting]] - common questions and issues
 * [[Upgrading]] - upgrading Skosmos to the newest version, including version-specific upgrade instructions
 * [[Configuration]] - global configuration settings
 * [[Vocabularies]] - vocabulary-specific settings
