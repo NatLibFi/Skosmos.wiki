@@ -10,7 +10,7 @@ The default analyzer is LowerCaseKeywordAnalyzer and it is configured like this:
            text:analyzer [ a text:LowerCaseKeywordAnalyzer ]
 ```
 
-Note that you will need to rebuild the text index if you change the analyzer configuration.
+**Note that you will need to rebuild the text index every time you change the analyzer configuration!** You can do so either by reloading the RDF data to Fuseki (easier but may take time) or by using the `jena.textindexer` utility - see the [jena-text documentation](https://jena.apache.org/documentation/query/text-query.html#building-a-text-index) for details on how to do that.
 
 # Matching individual words
 
