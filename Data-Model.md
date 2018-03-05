@@ -73,7 +73,8 @@ Both the old DC 1.1 (namespace prefix `dc11`) and the newer DC Terms (prefix `dc
 
 ## Notations
 
-Notations (`skos:notation`) are displayed as part of the headline on concept pages and in search result lists.
+Notations (`skos:notation`) are displayed as part of the headline on concept pages and in search result lists. 
+By definition "_a notation, also known as classification code, is a string of characters such as "T58.5" or "303.4833" used to uniquely identify a concept within the scope of a given concept scheme_". By convention, "_(`skos:notation`) is used with a typed literal in the object position of the triple_".
 
 ## Other properties
 
