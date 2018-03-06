@@ -22,6 +22,10 @@ See [[InstallTutorial]]
 
 See [[Translation]]
 
+## Where does the name Skosmos come from?
+
+It's a play-on-words, a combination of SKOS and "cosmos" (space), because it's a software for exploring conceptual spaces.
+
 # Troubleshooting
 
 ## I've installed Skosmos but I can't get it to display any pages / it displays a weird error message.
