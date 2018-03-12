@@ -26,6 +26,19 @@ See [[Translation]]
 
 It's a play-on-words, a combination of SKOS and "cosmos" (space), because it's a software for exploring conceptual spaces.
 
+## Why is the URI on the concept page not a link?
+
+The URI is intended for display and for copying and pasting to some other system. A click will select the whole URI, then you can use Ctrl-C to copy it.
+
+Usually (at least for Finto) we use Skosmos itself to "serve" concept information. If the URI was a clickable link, users could click it and get back to the same page, which would be confusing.
+
+See issue #582 for more information.
+
+## How can I make the full vocabulary accessible as download?
+
+Skosmos itself doesn't serve the full vocabulary data. You should put the data on a server where it's accessible by URL and then point to that URL in `vocabularies.ttl` configuration using the `void:dataDump` property.
+
+
 # Troubleshooting
 
 ## I've installed Skosmos but I can't get it to display any pages / it displays a weird error message.
