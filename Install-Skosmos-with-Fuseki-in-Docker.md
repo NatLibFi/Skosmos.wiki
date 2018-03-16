@@ -76,6 +76,8 @@ Please note that the provided setup will configure Skosmos with three locales: E
 
 If you already have Skosmos running but would like to run the container for just Apache Jena Fuseki, have a look at the [official documentation](https://hub.docker.com/r/stain/jena-fuseki/) of the image we use.
 
+There is also good documentation there for binding volumes to have the Fuseki container. Without doing that, you will get a fresh container every time you build it.
+
 ### Running just Skosmos
 
 Alternatively, if you already have a running instance of Apache Jena Fuseki, and would like to run just the Skosmos container, you can try the following:
@@ -97,8 +99,7 @@ To be able, to see some vocabularies on your Skosmos home page, execute those fo
 
   `curl -I -X POST -H Content-Type:text/turtle -T vocabularies.ttl -G http://localhost:3030/skosmos/data`
 
-
-
+Please note that you may want to change the volume settings for your Fuseki container if you would like to have your data to be persisted after the container is stopped. Read the [Fuseki Docker](https://hub.docker.com/r/stain/jena-fuseki/) documentation for ways of doing that.
 
 Enjoy !
 
