@@ -22,7 +22,6 @@ There are many ways of installing Docker-engine (using the repository, from a pa
 
 So to install Compose, simply follow the two line commands as explained on this [documentation](https://docs.docker.com/compose/install/#install-compose).
 
-
 # Skosmos in Docker
 
 ## Install dependencies
@@ -59,6 +58,12 @@ Now all this said, all you need to know is we need to [_bind-mount_](https://doc
   `- .:/var/www/html`
 
 Important: You need to understand that the `.:` means that we are telling Docker to inject the content of our **current ** directory, e.g. it refers to the absolute path of working directory we cloned for Skosmos.
+
+## Update the configuration file
+
+By default, the Skosmos configuration file included with the project points to a remote SPARQL endpoint. When using the provided Docker and docker-compose setup you will probably want to change the configuration file to point to the `skosmos-fuseki` container.
+
+As your code now resides virtually in the `skosmos` container, in order to access the `skosmos-fuseki` container you cannot use `http://localhost:3030` as endpoint, but instead should use `http://fuseki:3030` or a similar URL matching your `docker-compose.yml` settings.
 
 # Skosmos start
 
