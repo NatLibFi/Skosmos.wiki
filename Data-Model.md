@@ -113,6 +113,7 @@ Deprecated concepts are concepts that are no longer valid but are kept in the vo
 Example:
 ```turtle
 ex:old a skos:Concept ;
+  owl:deprecated true ;
   skos:prefLabel "Old concept that has been replaced by a new concept"@en ;
   dct:isReplacedBy ex:new .
 ```
