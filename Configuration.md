@@ -59,7 +59,7 @@ If you are running behind a reverse proxy you will probably need to [set the bas
 
 # vocabularies.ttl
 
-This is a Turtle file listing all the vocabularies and containing a small SKOS classification that defines the categories shown on the front page of ONKI Light. See [[Vocabularies]] for details.
+This is a Turtle file listing all the vocabularies and containing a small SKOS classification that defines the categories shown on the front page of Skosmos. See [[Vocabularies]] for details.
 
 # about.inc
 
