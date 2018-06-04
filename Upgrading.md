@@ -21,7 +21,8 @@ The normal upgrade procedure is:
 
 ## From Skosmos 1.* to 2.0
 
-* As of 2.0, Skosmos requires php version 7.0 or newer.
+* As of 2.0, Skosmos requires php version 7.0 or newer. Note that there are [problems with PHP 7.2]() related to the JsonLD library, so it might be easiest to use either PHP 7.0 or 7.1.
+* The configuration files `config.inc` and `vocabularies.ttl` are no longer used. Instead, all configuration is done in the file `config.ttl`.
 
 ## From Skosmos 1.9 to 1.10
 
