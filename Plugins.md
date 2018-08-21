@@ -46,7 +46,7 @@ The first way to activate plugins in Skosmos is globally. This is done via the `
 ```turtle
 :config a skosmos:Configuration ;
   # ...
-  skosmos:globalPlugins ( "plugin1", "plugin2", "plugin3" ) .
+  skosmos:globalPlugins ( "plugin1" "plugin2" "plugin3" ) .
 ```
 
 This will initialize the plugins "*plugin1*", "*plugin2*", and "*plugin3*" for all Skosmos.
