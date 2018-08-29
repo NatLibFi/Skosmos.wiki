@@ -4,7 +4,7 @@
   - [[InstallFusekiJenaText]]
   - [[InstallTutorial]]
   - [[Install Skosmos with Fuseki in Docker]]
-  - [[Install Skosmos using a Vagrant virtual machine]]
+  - [[Install Skosmos using a Vagrant VM]]
   - [[Upgrading]]
 * Configuration
   - [[Configuration]]
