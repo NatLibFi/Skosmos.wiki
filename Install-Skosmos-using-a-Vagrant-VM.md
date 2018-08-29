@@ -1,5 +1,3 @@
-# Installing Skosmos inside a Vagrant virtual machine
-
 **Vagrant** provides a **virtual machine** to host a local **Skosmos** setup.
 
 In this Vagrant virtual environment, we use **Ansible** to deploy and run the Skosmos web application, while **not** deploying **Jena-Fuseki**. For data, we use another endpoint ([http://api.dev.finto.fi/sparql](http://api.dev.finto.fi/sparql)).
