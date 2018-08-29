@@ -1,4 +1,4 @@
-# Setting Skosmos up inside a Vagrant virtual environment
+# Installing Skosmos inside a Vagrant virtual machine
 
 **Vagrant** provides a **virtual machine** to host a local **Skosmos** setup.
 
