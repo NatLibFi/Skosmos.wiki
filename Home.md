@@ -14,6 +14,7 @@ Skosmos is a web-based tool providing services for accessing controlled vocabula
 * [[ReverseProxy]] - hints for running Skosmos behind a HTTP reverse proxy such as Varnish or nginx
 * [[ServingLinkedData]] - how to set up Skosmos to serve vocabulary URI requests with content negotiation and RDF data
 * [[Install Skosmos with Fuseki in Docker]] - using Skosmos within a Docker container
+* [[Install Skosmos using a Vagrant VM]] - using Skosmos within a Vagrant virtual machine
 
 ## Somewhat outdated documentation but possibly still useful
 
