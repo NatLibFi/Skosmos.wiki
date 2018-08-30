@@ -46,7 +46,7 @@ See the [Vagrant Cheat Sheet](https://gist.github.com/wpscholar/a49594e2e2b918f4
 
 ## Potential issues and quirks
 
-* If 'vagrant up' produces an error when trying to run the **ansible-playbook**, you have most likely not installed Ansible to your computer. To fix this, make sure to [install Ansible to the Vagrant host computer](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html).
+* If `vagrant up` produces an error when trying to run the **ansible-playbook**, you have most likely not installed Ansible to your computer. To fix this, make sure to [install Ansible to the Vagrant host computer](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html).
 
 * Sometimes the Ansible Playbook installation might leave hanging or time out. Wait for the Ansible Playbook to finish its tasks. Run `vagrant up` if it results in a timeout.
 
