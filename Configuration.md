@@ -5,7 +5,7 @@ Skosmos is configured using two files:
   * config.inc sets some general parameters
   * vocabularies.ttl is used to configure the vocabularies shown in Skosmos
 
-From version 2.0, both files have been merged (see [upgrade instructions](Upgrading#from-skosmos-1-to-20))
+From version 2.0, both files have been merged to config.ttl (see [upgrade instructions](Upgrading#from-skosmos-1-to-20))
 
 # config.inc
 
