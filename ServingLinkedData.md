@@ -18,7 +18,7 @@ If you are using an Apache virtual host for `id.example.org` you can use mod_rew
 
 ```
 RewriteEngine On
-RewriteRule ^/myvocab/(.*) http://example.org/skosmos/entity?uri=http://id.example.org/myvocab/$0 [P]
+RewriteRule ^/myvocab/(.*) http://example.org/skosmos/entity?uri=http://id.example.org/myvocab/$1 [P]
 ```
 
 For this rule to work, you will need to enable the Apache modules `rewrite`, `proxy` and `proxy_http`. The `[P]` flag causes Apache to perform a proxy request, so that the client will directly see the redirect (to HTML or RDF) served by the `/entity` URL. If you leave out this flag, the client will see two redirects: first the one to the `/entity` URL and the second one to the HTML or RDF served by the `/entity` URL.
