@@ -63,16 +63,16 @@ Check that you have set both the default SPARQL endpoint (`skosmos:sparqlEndpoin
 ## I can browse my vocabulary, but the search function doesn't work.
 
 Did you set up a jena-text index when you installed Fuseki? If
-not, you can try this config.inc setting:
+not, you can try this config.ttl setting:
 
 ```
-define("DEFAULT_SPARQL_DIALECT", "Generic");
+skosmos:sparqlDialect "Generic" ;
 ```
 
 It avoids using the text index, but doing this can be slow especially if
 you have a large vocabulary.
 
-For detailed instructions for setting up a text index, please look at the [[InstallTutorial]]
+For detailed instructions for setting up a text index, please look at the [[InstallTutorial]].
 
 ## The search doesn't work the way I'd like, for example it doesn't find words within terms.
 
