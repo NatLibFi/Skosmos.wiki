@@ -8,7 +8,7 @@ See the [skosmos.org](http://skosmos.org) website
 
 **Hardware:** Skosmos itself doesn't require a huge amount of resources. It runs as PHP scripts within Apache. One script may need a few hundred megabytes of RAM in the worst situations. So any machine with at least 4GB RAM should work fine. For production use, it's best to have multiple CPU cores. But you also need a RDF triple store, which can be on a different machine, see below.
 
-**Operating system:** Skosmos is being developed on Ubuntu Linux (14.04, 16.04) and known to work also on CentOS. Probably it can be made to work on any Linux distribution and macOS. It has been run on Windows with limited success (UI translations didn't work).
+**Operating system:** Skosmos is being developed on Ubuntu Linux (14.04, 16.04, 18.04) and known to work also on CentOS. Probably it can be made to work on any Linux distribution and macOS. It has been run on Windows with limited success (UI translations didn't work).
 
 **Software:** You need a version of Apache with support for PHP. Starting with Skosmos 2.0+, PHP7 is required.
 
