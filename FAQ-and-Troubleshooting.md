@@ -52,7 +52,13 @@ Typical problems are:
 
 ## I see strings such as "Hier-nav" and "in_this_language" in the user interface.
 
-Make sure you have installed all the locales that you are using (`$LANGUAGES` setting in `config.inc`)
+Make sure you have installed all the locales that you are using (`skosmos:languages` setting in `config.ttl`)
+
+The command `locale -a` will display all the installed locales.
+
+## Some pages are loading, others are not. The log shows failed SPARQL requests, but in my Fuseki logs there are no errors.
+
+Check that you have set both the default SPARQL endpoint (`skosmos:sparqlEndpoint` setting near the top of `config.ttl`) and the vocabulary-specific SPARQL endpoint (`void:sparqlEndpoint`) correctly. If one of these is pointing to a nonexisting URL, you will see failed requests.
 
 ## I can browse my vocabulary, but the search function doesn't work.
 
@@ -71,6 +77,10 @@ For detailed instructions for setting up a text index, please look at the [[Inst
 ## The search doesn't work the way I'd like, for example it doesn't find words within terms.
 
 See [[TextAnalysisConfiguration]] for alternatives.
+
+## How can I enable/disable the Groups tab?
+
+The Groups tab is enabled by the vocabulary-specific `skosmos:groupClass` setting. If you don't want the tab, you should remove this setting from `config.ttl`.
 
 ## It still doesn't work.
 
