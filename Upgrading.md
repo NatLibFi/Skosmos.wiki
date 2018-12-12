@@ -4,11 +4,11 @@ Upgrading Skosmos to a newer version
 
 The normal upgrade procedure is:
  
-* make a backup of your current installation, especially config.inc and vocabularies.ttl
+* make a backup of your current installation, especially config.ttl (or config.inc and vocabularies.ttl for <2.0)
 * upgrade your code to the new version, either:
   * download a new version and replace the files, or
   * switch to the new version branch using e.g. `git checkout v2.1-maintenance`
-* migrate (copy) config.inc and vocabularies.ttl to your new installation if necessary, or create new ones (see [[Configuration]])
+* migrate (copy) config.ttl to your new installation if necessary, or create a new one (see [[Configuration]])
 * update Composer just in case: `php composer.phar self-update`
 * update dependencies: `php composer.phar update --no-dev`
   * If you want to do your own development, run unit tests, generate documentation etc., you should omit the `--no-dev` option and Composer will install required packages for development as well.
