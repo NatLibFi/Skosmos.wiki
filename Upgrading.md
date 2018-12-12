@@ -19,6 +19,10 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 2.0 to 2.1
+
+* nothing special
+
 ## From Skosmos 1.* to 2.0
 
 * As of 2.0, Skosmos requires php version 7.0 or newer. Note that there are [problems with PHP 7.2](https://github.com/NatLibFi/Skosmos/issues/758) related to the JsonLD library, so it might be easiest to use either PHP 7.0 or 7.1.
