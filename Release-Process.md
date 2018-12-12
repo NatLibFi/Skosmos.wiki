@@ -10,9 +10,10 @@ Steps to perform around a release:
 9. When everything is fine, make a release from the maintenance branch using the GitHub Releases UI
 10. Upgrade the production installs to the new release (make sure to also migrate new configuration directives, custom CSS changes, headers and footers etc.)
 11. Switch your working directory back to the master branch: `git checkout master`
-12. Add a tag to mark the beginning of a new development cycle: `git tag -a v1.0-dev -m "mark the start of 1.0 development"`
-13. Push the new tag to GitHub: `git push --tags`
-14. Adjust milestones: mark the completed milestone as closed and create a new one for the next cycle
+12. Create an empty commit to detach master from the maintenance branch: `git commit --allow-empty -m "mark the start of 2.2 development"`
+13. Add a tag to mark the beginning of a new development cycle: `git tag -a v2.2-dev`
+14. Push the new tag to GitHub: `git push --tags`
+15. Adjust milestones: mark the completed milestone as closed and create a new one for the next cycle
 
 # Backporting fixes to the maintenance branch
 
