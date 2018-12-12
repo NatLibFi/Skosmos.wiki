@@ -21,7 +21,7 @@ The normal upgrade procedure is:
 
 ## From Skosmos 2.0 to 2.1
 
-* nothing special
+* PHP 7.2 now works since the compatibility issue in the JsonLD library has been fixed.
 
 ## From Skosmos 1.* to 2.0
 
