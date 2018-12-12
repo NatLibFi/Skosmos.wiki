@@ -7,7 +7,7 @@ The normal upgrade procedure is:
 * make a backup of your current installation, especially config.inc and vocabularies.ttl
 * upgrade your code to the new version, either:
   * download a new version and replace the files, or
-  * switch to the new version branch using e.g. `git checkout v1.6-maintenance`
+  * switch to the new version branch using e.g. `git checkout v2.1-maintenance`
 * migrate (copy) config.inc and vocabularies.ttl to your new installation if necessary, or create new ones (see [[Configuration]])
 * update Composer just in case: `php composer.phar self-update`
 * update dependencies: `php composer.phar update --no-dev`
