@@ -2,7 +2,7 @@ How to publish a new vocabulary with Skosmos, or update an existing one
 
 # Introduction
 
-Vocabularies are managed in the RDF store accessed by Skosmos via SPARQL. The available vocabularies are configured in the `vocabularies.ttl` file.
+Vocabularies are managed in the RDF store accessed by Skosmos via SPARQL. The available vocabularies are configured in the `config.ttl` file (in Skosmos 1.x, the file was named `vocabularies.ttl`).
 
 # Managing vocabulary data
 
@@ -22,7 +22,7 @@ Example of adding a vocabulary into a specific named graph in Fuseki via s-put:
 
 # Vocabulary configuration: vocabularies.ttl
 
-The vocabularies to show in Skosmos are configured in the file \`vocabularies.ttl\` which is an RDF file in Turtle syntax. You can copy the \`vocabularies.ttl.dist\` file as your starting point, as it contains many examples of vocabularies.
+The vocabularies to show in Skosmos are configured in the file \`config.ttl\` which is an RDF file in Turtle syntax. You can copy the \`config.ttl.dist\` file as your starting point, as it contains many examples of vocabularies.
 
 Each vocabulary is expressed as a skosmos:Vocabulary instance (subclass of void:Dataset). The localname of the instance determines the vocabulary identifier used within Skosmos (e.g. as part of URLs). The vocabulary instance may have the following properties:
 
@@ -53,4 +53,4 @@ skosmos:showDeprecated | optional | Set to true if you want deprecated concepts 
 skosmos:showPropertyInSearch | optional | Enables you to configure additional concept properties to be shown on the search results page e.g. skos:note, skos:broadMatch etc.
 skosmos:fallbackLanguages | optional | Enables you to configure the order of languages used as a fallback when no label is found for a concept in the desired content language. The order is expressed as an ordered collection where the highest priority comes first e.g. ( "en" "fr" "de" ). (New in 2.0)
 
-In addition to vocabularies, the `vocabularies.ttl` file also contains a classification for the vocabularies expressed as SKOS. The categorization is used to group the vocabularies shown in the front page. Currently, only a flat list of categories is supported. Each category should be a skos:Concept and should have a `skos:prefLabel` property in all the languages supported by Skosmos.
+In addition to vocabularies, the `config.ttl` file also contains a classification for the vocabularies expressed as SKOS. The categorization is used to group the vocabularies shown in the front page. Currently, only a flat list of categories is supported. Each category should be a skos:Concept and should have a `skos:prefLabel` property in all the UI languages configued for Skosmos.
