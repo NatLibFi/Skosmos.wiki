@@ -20,7 +20,7 @@ Example of adding a vocabulary into a specific named graph in Fuseki via s-put:
 
 `s-put http://localhost:3030/ds http://example/my-vocabulary vocabulary.ttl`
 
-# Vocabulary configuration: vocabularies.ttl
+# Vocabulary configuration: config.ttl
 
 The vocabularies to show in Skosmos are configured in the file \`config.ttl\` which is an RDF file in Turtle syntax. You can copy the \`config.ttl.dist\` file as your starting point, as it contains many examples of vocabularies.
 
