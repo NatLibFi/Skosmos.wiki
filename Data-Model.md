@@ -1,6 +1,6 @@
 This page documents the RDF constructs, including but not limited to SKOS, that Skosmos supports. In general, Skosmos should work with any well-formed SKOS Core vocabularies. Skosmos is not limited to SKOS Core: there is support for many Dublin Core properties, some extensions from ISO 25964 and also support for custom classes and properties.
 
-It is recommended use [Skosify](https://code.google.com/p/skosify/) to pre-process your SKOS vocabulary and fix potential problems before publishing it in Skosmos.
+It is recommended use [Skosify](https://github.com/NatLibFi/Skosify) to pre-process your SKOS vocabulary and fix potential problems before publishing it in Skosmos.
 
 # Concepts
 
