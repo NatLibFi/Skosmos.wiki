@@ -50,7 +50,7 @@ Typical problems are:
 * file and directory permissions: does Apache have the right to read the files?
 * Composer dependencies have not been installed: use `php composer.phar install --no-dev`
 
-## I see strings such as "Hier-nav" and "in_this_language" in the user interface.
+## I see strings such as "Hier-nav" and "in_this_language" in the user interface. OR Some properties such as skos:scopeNote are not being displayed on concept pages.
 
 Make sure you have installed all the locales that you are using (`skosmos:languages` setting in `config.ttl`)
 
