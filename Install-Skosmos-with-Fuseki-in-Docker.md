@@ -75,7 +75,7 @@ This command will pull/build images and start all apps inside two containers, an
 
 So to be able to access Skosmos, it should be running in your browser at this [URL](http://localhost:8000/).
 
-Please note that the provided setup will configure Skosmos with three locales: English, Finnish, and Swedish, as these are the languages in the config.inc.dist shipped with the code. Feel free to edit this before you create the containers to match your needs.
+Please note that the provided setup will configure Skosmos with three locales: English, Finnish, and Swedish, as these are the languages in the config.ttl shipped with the code. Feel free to edit this before you create the containers to match your needs.
 
 ### Running just Apache Jena Fuseki container
 
@@ -100,9 +100,9 @@ To be able, to see some vocabularies on your Skosmos home page, execute those fo
 
   `curl -I -u admin:admin -XPOST --data "dbName=skosmos&dbType=tdb" -G http://localhost:3030/$/datasets/`
 
-1. then, to load example vocabulary
+2. then, to load example vocabulary
 
-  `curl -I -X POST -H Content-Type:text/turtle -T vocabularies.ttl -G http://localhost:3030/skosmos/data`
+  `curl -I -X POST -H Content-Type:text/turtle -T unescothes.ttl -G http://skos.um.es/unescothes/`
 
 Please note that you may want to change the volume settings for your Fuseki container if you would like to have your data to be persisted after the container is stopped. Read the [Fuseki Docker](https://hub.docker.com/r/stain/jena-fuseki/) documentation for ways of doing that.
 
