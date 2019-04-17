@@ -36,7 +36,7 @@ See issue #582 for more information.
 
 ## How can I make the full vocabulary accessible as download?
 
-Skosmos itself doesn't serve the full vocabulary data. You should put the data on a server where it's accessible by URL and then point to that URL in `vocabularies.ttl` configuration using the `void:dataDump` property.
+Skosmos itself doesn't serve the full vocabulary data. You should put the data on a server where it's accessible by URL and then point to that URL in `config.ttl` configuration using the `void:dataDump` property.
 
 
 # Troubleshooting
