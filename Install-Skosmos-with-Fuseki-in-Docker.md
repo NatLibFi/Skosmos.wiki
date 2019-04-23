@@ -49,9 +49,9 @@ BTW, instead of using the previous two commands for this step, you could already
 
 ### _Bind-mount_ the Skosmos project
 
-In fact, inside the cloned project can be found two files : _Dockerfile_ and _docker-compose.yml_. This last one is a docker-compose file defining running two containers or services named _fuseki_ and _web_. Those are based on two images : _stain/jena-fuseki_ (for Jena-Fuseki) and a built one (web, for Skosmos. BTW, better to rename web by skosmos...), respectively. This last image has to be built because we need to manually add some minimal php extensions and modules (gettext, mod_rewrite) so that Skosmos works properly. To do that, we have the other file _Dockerfile_ which indeed states all we need, including php:7.0-apache image.
+In fact, inside the cloned project can be found two files : _Dockerfile_ and _docker-compose.yml_. This last one is a docker-compose file defining running two containers or services named _fuseki_ and _skosmos_. Those are based on two images : _stain/jena-fuseki_ (for Jena-Fuseki) and a built one (for Skosmos), respectively. This last image has to be built because we need to manually add some minimal php extensions and modules (gettext, mod_rewrite) so that Skosmos works properly. To do that, we have the other file _Dockerfile_ which indeed states all we need, including php:7.0-apache image.
 
-Now all this said, all you need to know is we need to [_bind-mount_](https://docs.docker.com/storage/bind-mounts/) the Skosmos web app (e.g. the Skosmos directory created by the previous cloned Skosmos repository) inside this web container. This is done thanks to the lines 13-14 in the _docker-compose.yml_ file.
+Now all this said, all you need to know is we need to [_bind-mount_](https://docs.docker.com/storage/bind-mounts/) the Skosmos web app (e.g. the Skosmos directory created by the previous cloned Skosmos repository) inside this web container. This is done thanks to the lines ~13-14 in the _docker-compose.yml_ file.
 
   `volumes:`
 
@@ -61,7 +61,7 @@ Important: You need to understand that the `.:` means that we are telling Docker
 
 ## Update the configuration file
 
-By default, the Skosmos configuration file included with the project points to a remote SPARQL endpoint. When using the provided Docker and docker-compose setup you will probably want to change the configuration file to point to the `skosmos-fuseki` container.
+By default, the Skosmos configuration file included with the project points to a remote SPARQL endpoint. When using the provided Docker and docker-compose setup you will probably want to change the configuration file to point to the `fuseki` container.
 
 As your code now resides virtually in the `skosmos` container, in order to access the `skosmos-fuseki` container you cannot use `http://localhost:3030` as endpoint, but instead should use `http://fuseki:3030` or a similar URL matching your `docker-compose.yml` settings.
 
@@ -69,13 +69,13 @@ As your code now resides virtually in the `skosmos` container, in order to acces
 
 ## Running containers 
 
-The most easy and delightfull part of Docker is the powerful of Docker-engine's API commands. All you need to start it all is one command to execute (of course being inside our Skosmos directory): `docker-compose up`  
+The most easy and delightful part of Docker is the powerful of Docker-engine's API commands. All you need to start it all is one command to execute (of course being inside our Skosmos directory): `docker-compose up`  
 
-This command will pull/build images and start all apps inside two containers, and a lot of Docker logs will be scrolled on your screen, that's all right only containers' info about their lifecycle procecessing. 
+This command will pull/build images and start all apps inside two containers, and a lot of Docker logs will be scrolled on your screen, that's all right only containers' info about their lifecycle processing. 
 
 So to be able to access Skosmos, it should be running in your browser at this [URL](http://localhost:8000/).
 
-Please note that the provided setup will configure Skosmos with three locales: English, Finnish, and Swedish, as these are the languages in the config.ttl shipped with the code. Feel free to edit this before you create the containers to match your needs.
+Please note that the provided setup will configure Skosmos with three locales: English, Finnish, and Swedish, as these are the languages in the `config.ttl` shipped with the code. Feel free to edit this before you create the containers to match your needs.
 
 ### Running just Apache Jena Fuseki container
 
