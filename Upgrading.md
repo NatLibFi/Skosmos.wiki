@@ -19,6 +19,10 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 2.1 to 2.2
+
+* Skosmos can now create Last-Modified HTTP headers for concepts or vocabularies which include `dct:modified` timestamps. This needs to be enabled with the per-vocabulary setting `skosmos:useModifiedDate "true"` in `config.ttl`.
+
 ## From Skosmos 2.0 to 2.1
 
 * PHP 7.2 now works since the compatibility issue in the JsonLD library has been fixed. So you may use either PHP 7.0, 7.1 or 7.2.
