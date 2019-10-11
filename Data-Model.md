@@ -84,6 +84,10 @@ By definition "_a notation, also known as classification code, is a string of ch
 * `foaf:homepage`
 * `skosext:partOf`
 
+## Additional custom properties
+
+Furthermore, Skosmos can display arbitrary properties, if the endpoint (graph) provides an `rdfs:label` for the property.
+
 ## Types of concepts
 
 You can define custom types of concepts, i.e. subclasses of `skos:Concept`, in your RDF data. The type will be displayed by Skosmos and you can also restrict searches by type. 
