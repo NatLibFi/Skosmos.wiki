@@ -14,7 +14,7 @@ See the [[Data model]] page for more information about what is and isn't support
 
 ## Putting vocabularies into the RDF store
 
-How to get your vocabulary into the RDF store depends on the store you use. Many RDF stores nowadays support the SPARQL HTTP Graph Store protocol. If you use Jena Fuseki, you can use the [SPARQL over HTTP](http://jena.apache.org/documentation/serving_data/soh.html) tools such as `s-put` that come with the Fuseki distribution.
+How to get your vocabulary into the RDF store depends on the store you use. Many RDF stores nowadays support the SPARQL HTTP Graph Store protocol. If you use Jena Fuseki, you can use the [SPARQL over HTTP](https://jena.apache.org/documentation/fuseki2/soh.html) tools such as `s-put` that come with the Fuseki distribution.
 
 Example of adding a vocabulary into a specific named graph in Fuseki via s-put:
 
