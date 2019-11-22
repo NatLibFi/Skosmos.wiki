@@ -122,29 +122,22 @@ WantedBy=multi-user.target
 
 The JVM_ARGS line with -Xmx parameter sets the maximum amount of memory to consume in the Java Virtual Machine and eventually, Fuseki. The default is often too low. This depends on the amount of data you have, how you load it, and what else the server is doing, but generally, giving Fuseki around half the available RAM seems to be a good starting point. Here we have set it to 6GB. STW Thesaurus and UNESCO Thesaurus are quite small so we could get by with the default amount in this case.
 
-Then we will install the init script that controls the Fuseki service. We can use the init script `fuseki` from the Fuseki distribution, it just needs to be symlinked into `/etc/init.d`:
+### Check that Fuseki starts up using the systemd script
+
+Now we test that we can start Fuseki using the above systemd script and configuration.
 
 ```sh
-$ cd /etc/init.d
-$ sudo ln -s /opt/fuseki/fuseki .
+$ sudo systemctl start fuseki
 ```
 
-### Check that Fuseki starts up using the init script
-
-Now we test that we can start Fuseki using the above init script and configuration.
-
-```sh
-$ sudo service fuseki start
-```
-
-If everything worked fine, we will see a message that Fuseki was started. If there are problems, you should check the log file `/var/log/fuseki/stderrout.log` for details.
+If everything worked fine, we can see that the Fuseki was started and running by running command `$ sudo systemctl status fuseki`. If there are problems, you should check the log file `/var/log/fuseki/stderrout.log` or run `$ sudo journalctl -xe` for more details.
 
 ### Add Fuseki as a system service
 
-With the init script working, we can enable running Fuseki as a system service using the following command:
+With the systemd script working, we can enable running Fuseki as a system service using the following command:
 
 ```sh
-$ sudo update-rc.d fuseki defaults
+$ sudo systemctl enable fuseki
 ```
 
 This hooks up the necessary symlinks. To make sure, you can verify that it works by rebooting the machine and checking that the Fuseki process exists after booting, for example using the command `ps ax|grep fuseki` which should list the Java process of Fuseki.
@@ -164,16 +157,16 @@ Note that if you are running Fuseki within a VirtualBox VM and want to use the b
 Use the user interface to create a dataset with these options:
 
 * name: `skosmos`
-* type: persistent
+* type: `persistent (TDB2)`
 
-This creates a basic Jena TDB database under the directory `/var/lib/fuseki/databases/skosmos` and its configuration file `/etc/fuseki/configuration/skosmos.ttl`.
+This creates Jena TDB2 database under the directory `/var/lib/fuseki/databases/skosmos` and its configuration file `/etc/fuseki/configuration/skosmos.ttl`.
 
 ### B. Creating the database from the command line
 
 Fuseki2 has an [administrative protocol](https://jena.apache.org/documentation/fuseki2/fuseki-server-protocol.html) that we can use to create the dataset using e.g. the `curl` command line tool:
 
 ```sh
-curl --data "dbName=skosmos&dbType=tdb" http://localhost:3030/$/datasets/
+curl --data "dbName=skosmos&dbType=tdb2" http://localhost:3030/$/datasets
 ```
 
 If you get no error, the operation was successful. To verify, you can check that the directory `/var/lib/fuseki/databases/skosmos/` exists.
