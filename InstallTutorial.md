@@ -287,7 +287,7 @@ Go to the Fuseki web interface again, open the "Dataset" tab and click on "uploa
 * For STW Thesaurus, enter the graph name `http://zbw.eu/stw/`, select the file `stw.ttl` and click on "upload now".
 * For UNESCO Thesaurus, enter the graph name `http://skos.um.es/unescothes/`, select the file `unescothes.ttl` and click on "upload now".
 
-The graph names are arbitrary URIs (here we use the URI namespaces as graph names) but they must match the Skosmos configuration later on.
+The graph names may be arbitrary URIs (here we use the URI namespaces as graph names) but they must match the Skosmos configuration later on.
 
 To be sure that the uploads went well, you can open the "info" tab and click on "count triples in all graphs". It should show that the default graph is empty (0 triples) and the two other graphs should have around 109,000 and 75,000 triples, respectively.
 
@@ -306,19 +306,19 @@ Then you can use `s-put` to load data like this:
 /opt/fuseki/bin/s-put http://localhost:3030/skosmos/data http://skos.um.es/unescothes/ unescothes.ttl
 ```
 
-If you get no error message, the operations were succesful. You can verify by checking the size of the database:  the command `du -sh /var/lib/fuseki/databases/skosmos/` should show that the database is about 80 MB.
+If you get no error message, the operations were succesful. You can verify by checking the size of the database:  the command `du -sh /var/lib/fuseki/databases/skosmos/` should show that the database is about 250 MB.
 
 Congratulations, now your database is ready!
 
 # Install Skosmos and its requirements
 
 ## Install Apache and PHP
-Start by installing Apache and PHP5.
+Start by installing Apache and PHP7.
 ```sh
-$ sudo apt-get install apache2 libapache2-mod-php5
-$ sudo apt-get install php5-curl
+$ sudo apt-get install apache2 libapache2-mod-php7.2
+$ sudo apt-get install php7.2 php7.2-curl php7.2-xsl php7.2-intl
 ```
-After this you should verify that Apache is running by pointing your web browser at http://localhost/ . It should show the Apache default page.
+After this you should verify that Apache is running by pointing your web browser at http://localhost/ . It should show the Apache default page. If not, one should be able to start it with `sudo service apache2 start` and to set it to start at boot with `sudo systemctl apache2 enable`. 
 
 Note that if you are running Fuseki within a VirtualBox VM and want to use the browser from the host machine, a port forwarding rule needs to be added to the VirtualBox settings (Network -> Port Forwarding...). The rule is: Name="apache", Protocol="TCP", Host Port="8000", Guest Port="80", other fields can be left blank. Confirm with OK. This can be done also while the VM is running. Then you can open http://localhost:8000/ from the browser on the host machine.
 
