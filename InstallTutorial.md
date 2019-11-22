@@ -1,6 +1,6 @@
-In this tutorial we will install Skosmos on a fresh Ubuntu 14.04 Server machine. The goal is to get Skosmos 1.5 running together with an Apache Jena Fuseki 2.3.0 triple store on the same machine and serving two example vocabularies that are available as SKOS files: [STW Thesaurus](http://zbw.eu/stw/) and [UNESCO Thesaurus](http://skos.um.es/unescothes/).
+In this tutorial we will install Skosmos on a fresh Ubuntu 18.04 Server machine. The goal is to get Skosmos 2.x running together with an Apache Jena Fuseki 3.13.1 triple store on the same machine and serving two example vocabularies that are available as SKOS files: [STW Thesaurus](http://zbw.eu/stw/) and [UNESCO Thesaurus](http://skos.um.es/unescothes/).
 
-A fresh Ubuntu 14.04.03 Server (amd64) virtual machine with 4GB RAM was created for this purpose, with up to date system packages. None of the package sets (LAMP server etc) were installed during the OS install. Instead we will install the necessary packages in the steps below.
+A fresh Ubuntu 18.04.03 Server (amd64) virtual machine with 16GB RAM was created for this purpose, with up to date system packages. None of the package sets (LAMP server etc) were installed during the OS install. Instead we will install the necessary packages in the steps below.
 
 # SSH access to virtual host
 
@@ -18,15 +18,14 @@ After these operations I can ssh in to the virtual machine from my host using `s
 
 ## Install Java 8
 
-First we will need a Java 8 environment (JRE is enough for Fuseki but you can also use a JDK). This is a bit tricky since neither OpenJDK 8 nor Oracle Java 8 are available in the main Ubuntu 14.04 repositories. There are PPAs for both though. We will install OpenJDK 8 from the [openjdk-r](https://launchpad.net/~openjdk-r/+archive/ubuntu/ppa) repository.
+First we will need a Java 8 environment (JRE is enough for Fuseki but you can also use a JDK).
 
 ```sh
-$ sudo apt-add-repository ppa:openjdk-r/ppa
 $ sudo apt-get update
 $ sudo apt-get install openjdk-8-jre
 ```
 
-This will install a bunch of packages and take a while. Verify that Java is installed by running `java -version`. It should return information about the Java environment. Check that it's Java 8 i.e. version 1.8.0. 
+This will install a bunch of packages and take a while. Verify that Java is installed by running `java -version`. It should return information about the Java environment. Check that it's Java 8 i.e. version 1.8. 
 If you get another version such as 1.7.0, it means you still have an older Java installed. Either remove the older Java packages, or set the Java 8 as the default version:
 
 ```sh
@@ -38,16 +37,14 @@ $ sudo update-java-alternatives --set java-1.8.0-openjdk-amd64
 
 ## Install Fuseki
 
-Fuseki is distributed in a tar.gz archive containing everything. We will download it to the user home directory and unpack it under `/opt`. We will also create a symbolic link (simply called `/opt/fuseki`) to the current version, which will make it easier to upgrade Fuseki in the future by simply changing the symlink to point to the new version.
-
-**NOTE**: Fuseki 2.3.1 is not recommended for use with Skosmos due to regressions in the jena-text module, therefore we will use 2.3.0. Also 2.4.0 snapshots could be used.
+Fuseki is distributed in a tar.gz archive containing everything. We will download it from https://jena.apache.org/download/ to the user home directory and unpack it under `/opt`. We will also create a symbolic link (simply called `/opt/fuseki`) to the current version, which will make it easier to upgrade Fuseki in the future by simply changing the symlink to point to the new version.
 
 ```sh
 $ cd
-$ wget https://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-2.3.0.tar.gz
+$ wget http://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-3.13.1.tar.gz
 $ cd /opt
-$ sudo tar xzf ~/apache-jena-fuseki-2.3.0.tar.gz
-$ sudo ln -s apache-jena-fuseki-2.3.0 fuseki
+$ sudo tar xzf ~/apache-jena-fuseki-3.13.1.tar.gz
+$ sudo ln -s apache-jena-fuseki-3.13.1 fuseki
 ```
 Now check that Fuseki starts up:
 
@@ -102,22 +99,28 @@ $ sudo ln -s /var/log/fuseki logs
 
 ## Make Fuseki start automatically at boot
 
-We want to have Fuseki always running. To do so, we will need to create a configuration file and set up an init script.
+We want to have Fuseki always running. To do so, we will need to create and configure a systemd script.
 
-### Create a configuration file for the init script
+### Create the systemd script
 
-To make Fuseki use the above directories, we will create a file `/etc/default/fuseki` with this content:
+To make Fuseki use the above directories, we will create a file `/etc/systemd/system/fuseki.service` with this content:
 
-```sh
-export FUSEKI_HOME=/opt/fuseki
-export FUSEKI_BASE=/etc/fuseki
-
-FUSEKI_USER=fuseki
-JAVA_OPTIONS="-Xmx2048M"
 ```
-(note that we have to use explicit `export` statements here due to Fuseki bug [JENA-1099](https://issues.apache.org/jira/browse/JENA-1099). This has been fixed in the 2.4.0 snapshots so `export` is only necessary for Fuseki 2.3.x)
+[Unit]
+Description=Fuseki
+[Service]
+Environment=FUSEKI_HOME=/opt/fuseki
+Environment=FUSEKI_BASE=/etc/fuseki
+Environment=JVM_ARGS=-Xmx6G
+User=fuseki
+ExecStart=/opt/fuseki/fuseki-server
+Restart=on-failure
+RestartSec=15
+[Install]
+WantedBy=multi-user.target
+```
 
-The JAVA_OPTIONS line sets the amount of memory to give Fuseki. The default is 1.2GB, which is often too low. This depends on the amount of data you have, how you load it, and what else the server is doing, but generally, giving Fuseki around half the available RAM seems to be a good starting point. STW Thesaurus and UNESCO Thesaurus are quite small so we could get by with the default amount in this case.
+The JVM_ARGS line with -Xmx parameter sets the maximum amount of memory to consume in the Java Virtual Machine and eventually, Fuseki. The default is often too low. This depends on the amount of data you have, how you load it, and what else the server is doing, but generally, giving Fuseki around half the available RAM seems to be a good starting point. Here we have set it to 6GB. STW Thesaurus and UNESCO Thesaurus are quite small so we could get by with the default amount in this case.
 
 Then we will install the init script that controls the Fuseki service. We can use the init script `fuseki` from the Fuseki distribution, it just needs to be symlinked into `/etc/init.d`:
 
