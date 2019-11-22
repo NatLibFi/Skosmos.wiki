@@ -185,40 +185,62 @@ Then we edit the database configuration file `/etc/fuseki/configuration/skosmos.
 
 ```
 @prefix :      <http://base/#> .
-@prefix tdb:   <http://jena.hpl.hp.com/2008/tdb#> .
 @prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix tdb2:  <http://jena.apache.org/2016/tdb#> .
 @prefix ja:    <http://jena.hpl.hp.com/2005/11/Assembler#> .
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix fuseki: <http://jena.apache.org/fuseki#> .
 @prefix text:  <http://jena.apache.org/text#> .
 @prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
 
-:service_tdb_all  a                   fuseki:Service ;
-        rdfs:label                    "TDB+text skosmos" ;
-        fuseki:dataset                :text_dataset ;
-        fuseki:name                   "skosmos" ;
-        fuseki:serviceQuery           "query" , "sparql" ;
-        fuseki:serviceReadGraphStore  "get" ;
-        fuseki:serviceReadWriteGraphStore
-                "data" ;
-        fuseki:serviceUpdate          "update" ;
-        fuseki:serviceUpload          "upload" .
+ja:DatasetTxnMem  rdfs:subClassOf  ja:RDFDataset .
+ja:MemoryDataset  rdfs:subClassOf  ja:RDFDataset .
+ja:RDFDatasetOne  rdfs:subClassOf  ja:RDFDataset .
+ja:RDFDatasetSink  rdfs:subClassOf  ja:RDFDataset .
+ja:RDFDatasetZero  rdfs:subClassOf  ja:RDFDataset .
+
+tdb2:DatasetTDB  rdfs:subClassOf  ja:RDFDataset .
+tdb2:DatasetTDB2  rdfs:subClassOf  ja:RDFDataset .
+
+tdb2:GraphTDB  rdfs:subClassOf  ja:Model .
+tdb2:GraphTDB2  rdfs:subClassOf  ja:Model .
+
+<http://jena.hpl.hp.com/2008/tdb#DatasetTDB>
+    rdfs:subClassOf  ja:RDFDataset .
+
+<http://jena.hpl.hp.com/2008/tdb#GraphTDB>
+    rdfs:subClassOf  ja:Model .
+
+text:TextDataset
+    rdfs:subClassOf  ja:RDFDataset .
+
+:service_tdb_all  a               fuseki:Service ;
+    rdfs:label                    "TDB2+text skosmos" ;
+    fuseki:dataset                :text_dataset ;
+    fuseki:name                   "skosmos" ;
+    fuseki:serviceQuery           "query" , "" , "sparql" ;
+    fuseki:serviceReadGraphStore  "get" ;
+    fuseki:serviceReadQuads       "" ;
+    fuseki:serviceReadWriteGraphStore "data" ;
+    fuseki:serviceReadWriteQuads  "" ;
+    fuseki:serviceUpdate          "" , "update" ;
+    fuseki:serviceUpload          "upload" .
 
 :text_dataset a text:TextDataset ;
-	text:dataset :tdb_dataset_readwrite ;
-#	tdb:unionDefaultGraph true ;
-	text:index :index_lucene .
+    text:dataset :tdb_dataset_readwrite ;
+    text:index :index_lucene . 
 
 :tdb_dataset_readwrite
-        a tdb:DatasetTDB ;
-        tdb:location  "/etc/fuseki/databases/skosmos" .
+    a tdb2:DatasetTDB2 ;
+    # tdb2:unionDefaultGraph true ;
+    tdb2:location  "/etc/fuseki/databases/skosmos" .
 
 :index_lucene a text:TextIndexLucene ;
-	text:directory <file:/etc/fuseki/databases/skosmos/text> ;
-	text:entityMap :entity_map ;
-	text:storeValues true .
+    text:directory <file:/etc/fuseki/databases/skosmos/text> ;
+    text:entityMap :entity_map ;
+    text:storeValues true .
 
-# Text index configuration for Skosmos 1.4 and above (requires Fuseki 1.3.0+ or 2.3.0+)
+# Text index configuration for Skosmos
 :entity_map a text:EntityMap ;
     text:entityField      "uri" ;
     text:graphField       "graph" ;
