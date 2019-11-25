@@ -1,4 +1,6 @@
-In this tutorial we will install Skosmos on a fresh Ubuntu 18.04 Server machine. The goal is to get Skosmos 2.x running together with an Apache Jena Fuseki 3.13.1 triple store on the same machine and serving two example vocabularies that are available as SKOS files: [STW Thesaurus](http://zbw.eu/stw/) and [UNESCO Thesaurus](http://skos.um.es/unescothes/).
+### Notice - Update in progress for the incoming Skosmos 2.2 release - some details may still be outdated/inaccurate
+
+In this tutorial we will install Skosmos on a fresh Ubuntu 18.04 Server machine. The goal is to get Skosmos 2.2 running together with an Apache Jena Fuseki 3.13.1 triple store on the same machine and serving two example vocabularies that are available as SKOS files: [STW Thesaurus](http://zbw.eu/stw/) and [UNESCO Thesaurus](http://skos.um.es/unescothes/).
 
 A fresh Ubuntu 18.04.03 Server (amd64) virtual machine with 16GB RAM was created for this purpose, with up to date system packages. None of the package sets (LAMP server etc) were installed during the OS install. Instead we will install the necessary packages in the steps below.
 
@@ -318,7 +320,9 @@ Start by installing Apache and PHP7.
 $ sudo apt-get install apache2 libapache2-mod-php7.2
 $ sudo apt-get install php7.2 php7.2-curl php7.2-xsl php7.2-intl
 ```
-After this you should verify that Apache is running by pointing your web browser at http://localhost/ . It should show the Apache default page. If not, one should be able to start it with `sudo service apache2 start` and to set it to start at boot with `sudo systemctl apache2 enable`. 
+After this you should verify that Apache is running by pointing your web browser at http://localhost/. It should show the Apache default page. If not, one should be able to start it with `sudo service apache2 start` and to set it to start at boot with `sudo systemctl apache2 enable`. 
+Additionally, before continuing, set (if not already set) the timezone declaration for php:
+Open `/etc/php/7.2/cli/conf.d/timezone.ini` and add a line like `date.timezone=$YOUR_TIMEZONE` e.g., `date.timezone="Europe/Helsinki"` to the file. Remember to save the file. Now, you will have to restart the apache server for this setting to kick off.
 
 Note that if you are running Fuseki within a VirtualBox VM and want to use the browser from the host machine, a port forwarding rule needs to be added to the VirtualBox settings (Network -> Port Forwarding...). The rule is: Name="apache", Protocol="TCP", Host Port="8000", Guest Port="80", other fields can be left blank. Confirm with OK. This can be done also while the VM is running. Then you can open http://localhost:8000/ from the browser on the host machine.
 
@@ -335,10 +339,11 @@ Then you'll need to allow setting options in directory-specific `.htaccess` file
         </Directory>
 ```
 
-You should also enable the Apache module `mod_rewrite` since Skosmos requires that to work.
+You should also enable the Apache modules `mod_rewrite` and `mod_expires` since Skosmos requires those to work.
 
 ```sh
 $ sudo a2enmod rewrite
+$ sudo a2enmod expires
 ```
 
 After these changes you can restart Apache and the installation should be ready for running Skosmos.
@@ -355,11 +360,11 @@ Start by cloning the Skosmos repository to your Apache DocumentRoot. To be able 
 $ sudo apt-get install git
 ```
 
-Then we can clone the Skosmos 1.5 code from GitHub:
+Then we can clone the Skosmos 2.2 code from GitHub:
 
 ```sh
 $ cd /var/www/html/
-$ sudo git clone -b v1.5-maintenance https://github.com/NatLibFi/Skosmos.git
+$ sudo git clone -b v2.2-maintenance https://github.com/NatLibFi/Skosmos.git
 ```
 After git has finished cloning the repository enter it and download and install Composer for managing the library dependencies.
 
