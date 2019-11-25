@@ -381,51 +381,52 @@ $ sudo php composer.phar install --no-dev
 
 After installing the dependencies you need to configure the Skosmos installation. You can start by copying the default configuration files and using those as a basis for building your own configuration file.
 ```sh
-$ sudo cp config.inc.dist config.inc
-$ sudo cp vocabularies.ttl.dist vocabularies.ttl
+$ sudo cp config.ttl.dist config.ttl
 ```
 
 Let's start by enabling the fuseki text index we created earlier.
 ```sh
-$ sudo nano config.inc
+$ sudo nano config.ttl
 ```
 We'll make the following changes to the configuration:
 1. Set the default SPARQL endpoint to the local Fuseki and the `skosmos` dataset
 2. Set the default SPARQL dialect to "JenaText" to use the jena-text index
-3. Set the UI languages to English and German (remove Finnish and Swedish)
+3. Add German translation to the UI languages
+
+Please note that the Turtle notation requires using `;` instead of `.` whenever the shorthand syntax for predicate lists is used as per [Turtle spesification](https://www.w3.org/TR/turtle/#predicate-lists) (provided that the triple not the last one for the common subject).
+```
+Add triple
+:config skosmos:sparqlEndpoint <http://localhost:3030/skosmos/sparql> .
+and comment out the other skosmos:sparqlEndpoint declarations for :config.
 
 ```
-#define("DEFAULT_ENDPOINT", "http://localhost:3030/ds/sparql");
-define("DEFAULT_ENDPOINT", "http://localhost:3030/skosmos/sparql");
+
+```
+Switch the following triple
+:config skosmos:sparqlDialect "Generic" .
+into
+:config skosmos:sparqlDialect "JenaText" .
 ```
 
 ```
-#define("DEFAULT_SPARQL_DIALECT", "Generic");
-define("DEFAULT_SPARQL_DIALECT", "JenaText");
+// interface languages available, and the corresponding system locales (you may remove Finnish and Swedish)
+:config skosmos:languages (
+    [ rdfs:label "en" ; rdf:value "en_GB.utf8" ]
+    [ rdfs:label "de" ; rdf:value "de_DE.utf8" ]
+  ) .
 ```
 
-```
-// interface languages available, and the corresponding system locales
-$LANGUAGES = array(
-  'en' => 'en_GB.utf8',
-  'de' => 'de_DE.utf8'
-);
-```
-
-Your machine may not have the English and German locales installed, which are necessary for the Skosmos UI translations to work. To generate the locales, run these commands:
+Your machine may not have English and/or German locales installed, which are necessary for the Skosmos UI translations to work. To generate the locales as well as to ensure that the preliminaries exist, run these commands:
 
 ```sh
+sudo apt-get install gettext
+sudo apt-get install php-gettext
 sudo locale-gen en_GB.utf8
 sudo locale-gen de_DE.utf8
 ``` 
+Restart apache in order to have these in effect.
 
-Next we'll edit the vocabulary configuration file to include STW and UNESCO Thesaurus which we uploaded to Fuseki earlier.
-
-```sh
-$ sudo nano vocabularies.ttl
-```
-
-We will add the following lines of configuration so Skosmos knows to look for the vocabularies from our Fuseki SPARQL endpoint. Add these somewhere after the prefix lines in the vocabularies.ttl file.
+Next we will add vocabulary definitions and configurations for STW and UNESCO Thesaurus so that so Skosmos knows to look for the vocabularies from our Fuseki SPARQL endpoint. Add these blocks of code after the `#Skosmos vocabularies` line in the config.ttl file.
 
 ```
 :unesco a skosmos:Vocabulary, void:Dataset ;
@@ -451,7 +452,7 @@ We will add the following lines of configuration so Skosmos knows to look for th
     skosmos:sparqlGraph <http://zbw.eu/stw/> .
 ```
 
-You can remove the `ysa` and `yso` example vocabulary definitions.
+You can remove the `ysa` and `yso` example vocabulary definitions, even though they should point to a separate SPARQL endpoint and work out-of-the-box.
 
 Now you should be able to see the STW and Unescothes on the Skosmos front page. Point your browser to http://localhost/Skosmos/ (or http://localhost:8000/Skosmos/ from the host machine) and verify that you can see and open the vocabulary front pages. Replace localhost with your server ip if you're not doing this locally. 
 
