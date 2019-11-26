@@ -508,7 +508,7 @@ backend default {
     .port = "3030";
 }
 
-sub vcl_fetch {
+sub vcl_recv {
     # store for a long time (1 week)
     set beresp.ttl = 1w;
     # always gzip before storing, to save space in the cache
