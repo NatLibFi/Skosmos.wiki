@@ -1,5 +1,3 @@
-### Notice - Update in progress for the incoming Skosmos 2.2 release - some details may still be outdated/inaccurate
-
 In this tutorial we will install Skosmos on a fresh Ubuntu 18.04 Server machine. The goal is to get Skosmos 2.2 running together with an Apache Jena Fuseki 3.13.1 triple store on the same machine and serving two example vocabularies that are available as SKOS files: [STW Thesaurus](http://zbw.eu/stw/) and [UNESCO Thesaurus](http://skos.um.es/unescothes/).
 
 A fresh Ubuntu 18.04.03 Server (amd64) virtual machine with 16GB RAM was created for this purpose, with up to date system packages. None of the package sets (LAMP server etc) were installed during the OS install. Instead we will install the necessary packages in the steps below.
@@ -9,7 +7,7 @@ A fresh Ubuntu 18.04.03 Server (amd64) virtual machine with 16GB RAM was created
 You can skip this if you're not using a VirtualBox (or similar) VM environment. For convenience (e.g. copy/paste working in a terminal window) the SSH server package was installed on the virtual machine:
 
 ```sh
-$ sudo apt-get install openssh-server
+$ sudo apt install openssh-server
 ```
 
 Since the VM uses NAT networking by default, a port forwarding rule needs to be added to the VirtualBox settings (Network -> Port Forwarding...). The rule is: Name="ssh", Protocol="TCP", Host Port="2222", Guest Port="22", other fields can be left blank. Confirm with OK. This can be done also while the VM is running.
@@ -23,8 +21,8 @@ After these operations I can ssh in to the virtual machine from my host using `s
 First we will need a Java 8 environment (JRE is enough for Fuseki but you can also use a JDK).
 
 ```sh
-$ sudo apt-get update
-$ sudo apt-get install openjdk-8-jre-headless
+$ sudo apt update
+$ sudo apt install openjdk-8-jre-headless
 ```
 
 This will install a bunch of packages and take a while. Verify that Java is installed by running `java -version`. It should return information about the Java environment. Check that it's Java 8 i.e. version 1.8. 
@@ -280,7 +278,7 @@ If everything went well this will create a jena-text Lucene index under `/var/li
 
 With the database and text index now ready, we can load the vocabulary data. Again this can be done either using the Fuseki web interface, or via the command line.
 
-First we need to download the example datasets, i.e. [STW Thesaurus](http://zbw.eu/stw/version/latest/download/stw.ttl.zip) and [UNESCO Thesaurus](http://skos.um.es/unescothes/unescothes.ttl) (these links are to Turtle downloads though Fuseki accepts also other RDF syntaxes). The STW Thesaurus additionally needs to be uncompressed: `unzip stw.ttl.zip` - you may need to install the `unzip` tool first using the command `sudo apt-get install unzip` .
+First we need to download the example datasets, i.e. [STW Thesaurus](http://zbw.eu/stw/version/latest/download/stw.ttl.zip) and [UNESCO Thesaurus](http://skos.um.es/unescothes/unescothes.ttl) (these links are to Turtle downloads though Fuseki accepts also other RDF syntaxes). The STW Thesaurus additionally needs to be uncompressed: `unzip stw.ttl.zip` - you may need to install the `unzip` tool first using the command `sudo apt install unzip` .
 
 ### A. Loading data using the Fuseki web interface
 
@@ -298,7 +296,7 @@ To be sure that the uploads went well, you can open the "info" tab and click on 
 Instead of the web interface, we can use the command line tool `s-put` that comes with Fuseki to load data. However, this tool requires a Ruby interpreter, so you may  need to install it first:
 
 ```
-sudo apt-get install ruby
+sudo apt install ruby
 ```
 
 Then you can use `s-put` to load data like this:
@@ -317,8 +315,8 @@ Congratulations, now your database is ready!
 ## Install Apache and PHP
 Start by installing Apache and PHP7.
 ```sh
-$ sudo apt-get install apache2 libapache2-mod-php7.2
-$ sudo apt-get install php7.2 php7.2-curl php7.2-xsl php7.2-intl php7.2-mbstring 
+$ sudo apt install apache2 libapache2-mod-php7.2
+$ sudo apt install php7.2 php7.2-curl php7.2-xsl php7.2-intl php7.2-mbstring 
 ```
 After this you should verify that Apache is running by pointing your web browser at http://localhost/. It should show the Apache default page. If not, one should be able to start it with `sudo service apache2 start` and to set it to start at boot with `sudo systemctl apache2 enable`. 
 Additionally, before continuing, set (if not already set) the timezone declaration for php:
@@ -357,7 +355,7 @@ $ sudo service apache2 restart
 Start by cloning the Skosmos repository to your Apache DocumentRoot. To be able to do this we'll need to install the git client.
 
 ```sh
-$ sudo apt-get install git
+$ sudo apt install git
 ```
 
 Then we can clone the Skosmos 2.2 code from GitHub:
@@ -419,8 +417,8 @@ into
 Your machine may not have English and/or German locales installed, which are necessary for the Skosmos UI translations to work. To generate the locales as well as to ensure that the preliminaries exist, run these commands:
 
 ```sh
-sudo apt-get install gettext
-sudo apt-get install php-gettext
+sudo apt install gettext
+sudo apt install php-gettext
 sudo locale-gen en_GB.utf8
 sudo locale-gen de_DE.utf8
 ``` 
@@ -464,7 +462,7 @@ Now that basic Skosmos functionality is working, we can try to make it faster. B
 
 To measure response time, we will use the simple Apache benchmark tool `ab`, which needs to be installed first:
 ```
-sudo apt-get install apache2-utils
+sudo apt install apache2-utils
 ```
 
 Best practice would be to run the benchmarking tool from another machine, but since we are only interested in relative performance, and `ab` is very lightweight, we can also just run it from the same machine.
@@ -483,11 +481,11 @@ ab -n 100 http://localhost/Skosmos/stw/en/index
 The first optimization step is to install the APC cache for PHP. Skosmos uses APC for caching the vocabulary configuration file since the Turtle parsing can be quite slow when you have many vocabularies in your configuration file. APC is also used for caching queries made to resources other than the Fuseki instance. This alone can considerably speed up your Skosmos page load times.
 
 ```sh
-$ sudo apt-get install php-apcu
+$ sudo apt install php-apcu
 $ sudo service apache2 restart
 ```
 
-Now we can measure the performance again using `ab`. On my machine, the requests per second increased to about 17 and 2.8, i.e. about 10-30% faster, not bad for just installing an additional package. With a larger number of vocabularies (and thus a larger `vocabularies.ttl` file), the improvement would have been even larger.
+Now we can measure the performance again using `ab`. On my machine, the requests per second increased to about 17 and 2.8, i.e. about 10-30% faster, not bad for just installing an additional package. With a larger number of vocabularies (and thus a larger `config.ttl` file), the improvement would have been even larger.
 
 ## Install Varnish
 
@@ -495,7 +493,7 @@ Another way to speed up Skosmos is to add a HTTP proxy cache in front of Fuseki.
 
 We will first install the Varnish package. This will install Varnish 5.2.1-1:
 ```sh
-sudo apt-get install varnish
+sudo apt install varnish
 ```
 
 By default in Ubuntu 18.04, Varnish will listen on TCP port 6081. It will use a non-persistent in-memory cache of 256MB to store HTTP responses. This is fine for the purposes of this example, but can be changed by editing the `/etc/default/varnish` file. In particular, the amount of memory allocated to the cache could be increased to improve the cache hit rate if you have lots of vocabulary data.
