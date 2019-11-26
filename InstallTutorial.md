@@ -24,7 +24,7 @@ First we will need a Java 8 environment (JRE is enough for Fuseki but you can al
 
 ```sh
 $ sudo apt-get update
-$ sudo apt-get install openjdk-8-jre
+$ sudo apt-get install openjdk-8-jre-headless
 ```
 
 This will install a bunch of packages and take a while. Verify that Java is installed by running `java -version`. It should return information about the Java environment. Check that it's Java 8 i.e. version 1.8. 
@@ -483,7 +483,7 @@ ab -n 100 http://localhost/Skosmos/stw/en/index
 The first optimization step is to install the APC cache for PHP. Skosmos uses APC for caching the vocabulary configuration file since the Turtle parsing can be quite slow when you have many vocabularies in your configuration file. APC is also used for caching queries made to resources other than the Fuseki instance. This alone can considerably speed up your Skosmos page load times.
 
 ```sh
-$ sudo apt-get install php-apc
+$ sudo apt-get install php-apcu
 $ sudo service apache2 restart
 ```
 
@@ -493,16 +493,18 @@ Now we can measure the performance again using `ab`. On my machine, the requests
 
 Another way to speed up Skosmos is to add a HTTP proxy cache in front of Fuseki. The cache will store answers to recurring SPARQL queries and answer them much faster than Fuseki could. Many of the SPARQL queries that Skosmos performs will be repeated many times, so this will speed up Skosmos. However, it doesn't improve worst case response times.
 
-We will first install the Varnish package:
+We will first install the Varnish package. This will install Varnish 5.2.1-1:
 ```sh
 sudo apt-get install varnish
 ```
 
-By default in Ubuntu 14.04, Varnish will listen on TCP port 6081. It will use a non-persistent in-memory cache of 256MB to store HTTP responses. This is fine for the purposes of this example, but can be changed by editing the `/etc/default/varnish` file. In particular, the amount of memory allocated to the cache could be increased to improve the cache hit rate if you have lots of vocabulary data.
+By default in Ubuntu 18.04, Varnish will listen on TCP port 6081. It will use a non-persistent in-memory cache of 256MB to store HTTP responses. This is fine for the purposes of this example, but can be changed by editing the `/etc/default/varnish` file. In particular, the amount of memory allocated to the cache could be increased to improve the cache hit rate if you have lots of vocabulary data.
 
 The Varnish back-end configuration needs to be changed. It must be told to access Fuseki instead of some other web server. Additionally we will ask Varnish to store responses for up to one week (instead of the default 2 minutes) in a compressed form, which will allow many more responses to be stored in the cache, at the cost of some CPU time for compressing and uncompressing. Edit the `/etc/varnish/default.vcl` to look like this:
 
 ```
+vcl 4.0;
+
 backend default {
     .host = "127.0.0.1";
     .port = "3030";
@@ -526,13 +528,15 @@ Note that since the cache is non-persistent, you can always clear the cache simp
 
 Now we need to tell Skosmos to access the Fuseki SPARQL endpoint via Varnish instead of directly. To do this, we will change references to 3030 (the Fuseki port) to 6081 (the Varnish port).
 
-In `config.inc`:
+In `config.ttl`:
 
+For `# Skosmos main configuration`:
 ```
-define("DEFAULT_ENDPOINT", "http://localhost:6081/skosmos/sparql");
+:config a skosmos:Configuration ;
+    skosmos:sparqlEndpoint <http://localhost:6081/skosmos/sparql> ;
 ```
 
-In `vocabularies.ttl`, for both `stw` and `unesco`:
+For both `stw` and `unesco`:
 
 ```
     void:sparqlEndpoint <http://localhost:6081/skosmos/sparql> ;
@@ -542,7 +546,7 @@ Now we can measure performance again using `ab`. This time the result is about 1
 
 # Conclusion
 
-In this tutorial we walked through installing Fuseki and Skosmos on an Ubuntu 14.04 server and also optimized its performance. After having set up a basic Skosmos installation this way, we could [https://github.com/NatLibFi/Skosmos/wiki/Vocabularies](add more vocabularies), [configure the text index](https://github.com/NatLibFi/Skosmos/wiki/TextAnalysisConfiguration) to fine tune search behavior, or [configure Skosmos](https://github.com/NatLibFi/Skosmos/wiki/Configuration) to behave differently or look different.
+In this tutorial we walked through installing Fuseki and Skosmos on an Ubuntu 18.04 server and also optimized its performance. After having set up a basic Skosmos installation this way, we could [https://github.com/NatLibFi/Skosmos/wiki/Vocabularies](add more vocabularies), [configure the text index](https://github.com/NatLibFi/Skosmos/wiki/TextAnalysisConfiguration) to fine tune search behavior, or [configure Skosmos](https://github.com/NatLibFi/Skosmos/wiki/Configuration) to behave differently or look different.
 
 
 ***
