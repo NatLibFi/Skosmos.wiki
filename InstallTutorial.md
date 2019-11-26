@@ -318,7 +318,7 @@ Congratulations, now your database is ready!
 Start by installing Apache and PHP7.
 ```sh
 $ sudo apt-get install apache2 libapache2-mod-php7.2
-$ sudo apt-get install php7.2 php7.2-curl php7.2-xsl php7.2-intl
+$ sudo apt-get install php7.2 php7.2-curl php7.2-xsl php7.2-intl php7.2-mbstring 
 ```
 After this you should verify that Apache is running by pointing your web browser at http://localhost/. It should show the Apache default page. If not, one should be able to start it with `sudo service apache2 start` and to set it to start at boot with `sudo systemctl apache2 enable`. 
 Additionally, before continuing, set (if not already set) the timezone declaration for php:
