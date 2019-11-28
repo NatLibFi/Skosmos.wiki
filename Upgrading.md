@@ -23,7 +23,7 @@ The normal upgrade procedure is:
 
 * Skosmos can now create Last-Modified HTTP headers for concepts or vocabularies which include `dct:modified` timestamps. This needs to be enabled with the per-vocabulary setting `skosmos:useModifiedDate "true"` in `config.ttl`.
 * MARCXML has been added to the supported downloading formats. Set the vocabulary data dump location (an IRI) as you would normally do with `void:dataDump` and state the following triples `dct:format "application/marcxml+xml" ; dct:language "$rdflangtag" .` about that IRI.
-* `skosmos:marcSourceCode` may be set language independently per vocabulary and requested via REST API. 
+* `skosmos:marcSourceCode` may be set language independently per vocabulary and retrieved via REST API using the `/vocabid/` general information retrieving method.
 
 ## From Skosmos 2.0 to 2.1
 
