@@ -7,7 +7,7 @@ The normal upgrade procedure is:
 * make a backup of your current installation, especially config.ttl (or config.inc and vocabularies.ttl for <2.0)
 * upgrade your code to the new version, either:
   * download a new version and replace the files, or
-  * switch to the new version branch using e.g. `git checkout v2.1-maintenance`
+  * switch to the new version branch using e.g. `git checkout v2.2-maintenance`
 * migrate (copy) config.ttl to your new installation if necessary, or create a new one (see [[Configuration]])
 * update Composer just in case: `php composer.phar self-update`
 * update dependencies: `php composer.phar update --no-dev`
@@ -22,6 +22,8 @@ The normal upgrade procedure is:
 ## From Skosmos 2.1 to 2.2
 
 * Skosmos can now create Last-Modified HTTP headers for concepts or vocabularies which include `dct:modified` timestamps. This needs to be enabled with the per-vocabulary setting `skosmos:useModifiedDate "true"` in `config.ttl`.
+* MARCXML has been added to the supported downloading formats. Set the vocabulary data dump location (an IRI) as you would normally do with `void:dataDump` and state the following triples `dct:format "application/marcxml+xml" ; dct:language "$rdflangtag" .` about that IRI.
+* `skosmos:marcSourceCode` may be set language independently per vocabulary and requested via REST API. 
 
 ## From Skosmos 2.0 to 2.1
 
