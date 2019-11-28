@@ -474,7 +474,7 @@ ab -n 100 http://localhost/Skosmos/unesco/en/page/C00926
 ab -n 100 http://localhost/Skosmos/stw/en/index
 ```
 
-`ab` will report many figures, but let's just concentrate on the "Requests per second" value. On my example virtual machine, after running this several times, the reported numbers stabilize around 12 and 2.5, respectively. Not too bad, but could be improved!
+`ab` will report many figures, but let's just concentrate on the "Requests per second" value. On my example virtual machine, after running this several times, the reported numbers stabilize around 16 and 4, respectively. Not too bad, but could be improved!
 
 ## Install APC
 
@@ -485,7 +485,7 @@ $ sudo apt install php-apcu
 $ sudo service apache2 restart
 ```
 
-Now we can measure the performance again using `ab`. On my machine, the requests per second increased to about 17 and 2.8, i.e. about 10-30% faster, not bad for just installing an additional package. With a larger number of vocabularies (and thus a larger `config.ttl` file), the improvement would have been even larger.
+Now we can measure the performance again using `ab`. On my machine, the requests per second increased to about 23 and 4.6, i.e. about 15-40% faster, not bad for just installing an additional package. With a larger number of vocabularies (and thus a larger `config.ttl` file), the improvement would have been even larger.
 
 ## Install Varnish
 
@@ -540,7 +540,7 @@ For both `stw` and `unesco`:
     void:sparqlEndpoint <http://localhost:6081/skosmos/sparql> ;
 ```
 
-Now we can measure performance again using `ab`. This time the result is about 19 requests per second for the concept page and 16 requests per second for the STW index page. For concepts the speedup is about 10% over just using APC (the reason it's not more is that the main SPARQL query for concept information is a POST request cannot be cached). The performance of the alphabetical index improved more than fivefold!
+Now we can measure performance again using `ab`. This time the result is about 24 requests per second for the concept page and 4.6 requests per second for the STW index page. For the index page, the speedup is about 4% over just using APC. The total improvement in execution times was 50% for the index page and 15% for the concept page. Not bad!
 
 # Conclusion
 
