@@ -1,6 +1,6 @@
 Steps to perform around a release:
 
-1. Make sure everything is done on the master branch, all issues for the current milestone are closed, performance has not regressed, documentation is up to date etc. so we are ready for release
+1. Make sure everything is done on the master branch, all issues for the current milestone are closed, performance has not regressed, all issues and PRs that have been closed during the development phase have been tagged with the release milestone, documentation is up to date etc. so we are ready for release
 2. Make sure you are up to date and on the master branch: `git pull && git checkout master`
 3. Make sure package dependencies are up to date: `php composer.phar self-update && php composer.phar update`
 4. Create a new maintenance branch and switch to it: `git checkout -b v1.2-maintenance && git push origin v1.2-maintenance`
