@@ -318,7 +318,8 @@ Start by installing Apache and PHP7.
 $ sudo apt install apache2 libapache2-mod-php7.2
 $ sudo apt install php7.2 php7.2-curl php7.2-xsl php7.2-intl php7.2-mbstring 
 ```
-After this you should verify that Apache is running by pointing your web browser at http://localhost/. It should show the Apache default page. If not, one should be able to start it with `sudo service apache2 start` and to set it to start at boot with `sudo systemctl apache2 enable`. 
+After this you should verify that Apache is running by pointing your web browser at http://localhost/. It should show the Apache default page. If not, one should be able to start it with `sudo service apache2 start` and to set it to start at boot with `sudo systemctl apache2 enable`. In case you are using Windows Subsystem for Linux (WSL), you may get `Protocol not available: AH00076: Failed to enable APR_TCP_DEFER_ACCEPT` warning that may render http://localhost/ non-functional. To fix this warning, prepend `/etc/apache2/apache2.conf` with `AcceptFilter http none` and restart Apache. 
+ 
 Additionally, before continuing, set (if not already set) the timezone declaration for php:
 Open `/etc/php/7.2/cli/conf.d/timezone.ini` and add a line like `date.timezone=$YOUR_TIMEZONE` e.g., `date.timezone="Europe/Helsinki"` to the file. Remember to save the file. Now, you will have to restart the apache server for this setting to kick off.
 
