@@ -30,7 +30,7 @@ Property | Required? | Description
 -------- | --------- | --------------------------------------------------
 dc:title | required | Title of vocabulary (in different languages)
 dc:subject | required | Category of vocabulary (see below)
-void:uriSpace | required | The URI namespace for vocabulary objects. These may not overlap.
+void:uriSpace | required | The URI namespace for vocabulary objects.
 skosmos:language | required | Language(s) that the vocabulary supports.
 skosmos:defaultLanguage | optional | Default language of the vocabulary. If the vocabulary supports multiple languages, this property is required.
 void:sparqlEndpoint | required | URI of the SPARQL endpoint containing this vocabulary
