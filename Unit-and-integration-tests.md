@@ -1,4 +1,5 @@
-The Skosmos codebase comes with a set of unit and integration tests under the `tests/` directory that exercise most of the code and try to ensure that things keep working. The tests are executed in the Travis CI environment after every commit. See the [.travis.yml](https://github.com/NatLibFi/Skosmos/blob/master/.travis.yml) configuration for details on how the CI has been set up.
+As part of the continuous integration workflow,
+Skosmos codebase comes with a set of unit and integration tests under the `tests/` directory that exercise most of the code and try to ensure that things keep working. The tests are executed in the Travis CI environment after every commit. See the [.travis.yml](https://github.com/NatLibFi/Skosmos/blob/master/.travis.yml) configuration for details on how the CI has been set up.
 
 # Running the tests locally
 
@@ -24,3 +25,7 @@ Under the root directory, run:
 You can also run just a specific set of tests:
 
     vendor/bin/phpunit tests/ConceptTest.php
+
+## Good to know
+
+It has been noticed that disabling the `xdebug` feature (if set up) speeds up the local testing process.
