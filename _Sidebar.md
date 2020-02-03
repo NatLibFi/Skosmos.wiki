@@ -20,6 +20,7 @@
 * Development
   - [[Branches and Tags]]
   - [[Release Process]]
+  - [[Continuous Integration Services]]
   - [[Unit and Integration Tests]]
 * Support
   - [[FAQ and Troubleshooting]]
