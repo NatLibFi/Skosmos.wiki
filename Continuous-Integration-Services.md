@@ -13,6 +13,7 @@ This service rates all new pushes/PRs and gives a numeric interpretation on the 
 
 
 ## Code Climate
+This service gives a rough estimate on the maintainability of the codebase as well as reports the test coverage. Additionally, code issues can be looked upon in a faceted search, which is handy as there is a built-in support for multiple coding language (for Skosmos, this currently means css, js and php). Please see [.codeclimate.yml](https://github.com/NatLibFi/Skosmos/blob/master/.codeclimate.yml) for our configuration file.
 
 ## Insight
 
