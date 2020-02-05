@@ -1,10 +1,10 @@
-There are multiple CI services currently in use that give us valuable information about how a change (whether it be a PR, commit or new branch) in Skosmos codebase will behave and be evaluated. The most up-to-date grading of Skosmos by these pieces of software is displayed on [the landing page](https://github.com/NatLibFi/Skosmos) of this repository as badges. 
+There are multiple CI services currently in use that give us valuable information about how a change (whether it be a PR, latest commit or new branch) in Skosmos codebase will behave and be evaluated. The most up-to-date grading of Skosmos by these pieces of software is displayed on [the landing page](https://github.com/NatLibFi/Skosmos) of this repository as badges. 
 
 Besides general code-related scrutinization of code, there exists a set of Skosmos-spesific unit and integration tests that some of the CI services will make use of. Please see the dedicated wiki page about [the unit and integration tests](Unit-and-integration-tests) for more details and for a comprehensive tutorial on how to setup and test Skosmos locally.
 
 Here's a listing of services in use (in no particular order):
 ## Travis CI
-
+This service runs the unit and integration tests described in the `/tests` directory after each new push/PR to the repository. A special [.travis.yml](https://github.com/NatLibFi/Skosmos/blob/master/.travis.yml) configuration file is applied, which specifies the environment(s) and sequence of actions to be taken beforehand/after the integration tests. The result (build is passing/failing) is displayed for each change and can be looked upon. See [the unit and integration tests](Unit-and-integration-tests) wiki page for more information on running the tests locally.
 
 ## Scrutinizer
 
