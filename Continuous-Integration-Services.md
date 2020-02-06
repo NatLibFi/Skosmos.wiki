@@ -16,8 +16,8 @@ This service rates all new pushes/PRs and gives a numeric interpretation on the 
 This service gives a rough estimate on the maintainability of the codebase as well as reports the test coverage. Additionally, code issues can be looked upon in a faceted search, which is handy as there is a built-in support for multiple coding language (for Skosmos, this currently means css, js and php). Please see [.codeclimate.yml](https://github.com/NatLibFi/Skosmos/blob/master/.codeclimate.yml) for our configuration file.
 
 ## Insight
-This service analyzes the codebase for quality control measures. As it is completely PHP focused software, it may provide very detailed information on the issues it encounters. However, as it keeps only the last 5 analyzes, one must constantly follow its output.
+This service analyzes the codebase for quality control measures. As it is completely PHP focused software, it may provide very detailed information on the issues it encounters. However, one must constantly follow its output as it only keeps the last 5 analyzes.
 
 ## Sonarcloud
-
+_**New as of 2019-11**_ This service provides yet another view on the codebase and code quality control. As the pinpoints and power of services differ, this service may provide new insight and point to unfound code issues. Please see  	[.sonarcloud.properties](https://github.com/NatLibFi/Skosmos/blob/master/.sonarcloud.properties) for our configuration file.
 
