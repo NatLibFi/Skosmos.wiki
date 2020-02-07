@@ -6,6 +6,9 @@ Here's a listing of services in use (in no particular order):
 ## Travis CI
 This service runs the unit and integration tests described in the `/tests` directory after each new push/PR to the repository. A special [.travis.yml](https://github.com/NatLibFi/Skosmos/blob/master/.travis.yml) configuration file is applied, which specifies the environment(s) and sequence of actions to be taken beforehand/after the integration tests. The result (build is passing/failing) is displayed for each change and can be looked upon. See [the unit and integration tests](Unit-and-integration-tests) wiki page for more information on running the tests locally.
 
+## Codecov
+_**New as of 2020-02**_ This service measures the coverage of unit and integration tests, i.e. which code lines are exercised by the test. For pull requests, it reports the changes in coverage caused by the code changes and complains if the coverage decreases.
+
 ## Scrutinizer
 This service rates all new pushes/PRs and gives a numeric interpretation on the changes. It can also be used to track down possible bugs and introduced issues, whether they be informational, best practice violations or duplicated code, few to mention.
 
