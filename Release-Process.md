@@ -1,17 +1,17 @@
 Steps to perform around a release:
 
 1. Make sure everything is done on the master branch, all issues for the current milestone are closed, performance has not regressed, all issues and PRs that have been closed during the development phase have been tagged with the release milestone, documentation is up to date etc. so we are ready for release
-2. Make sure you are up to date and on the master branch: `git pull && git checkout master`
+2. In your own Skosmos git repo, make sure you are up to date and on the master branch: `git pull && git checkout master`
 3. Make sure package dependencies are up to date: `php composer.phar self-update && php composer.phar update`
-4. Create a new maintenance branch and switch to it: `git checkout -b v1.2-maintenance && git push origin v1.2-maintenance`
-6. Test that the maintenance branch works in staging: `git pull && git checkout v1.2-maintenance && php composer.phar self-update && php composer.phar update && apachectl restart`
+4. Create a new maintenance branch and switch to it: `git checkout -b v2.3-maintenance && git push origin v2.3-maintenance`
+6. Test that the maintenance branch works in staging: `git pull && git checkout v2.3-maintenance && php composer.phar self-update && php composer.phar update && apachectl restart`
 7. Commit additional patches to the maintenance branch if necessary
 8. Update the [[Upgrading]] page and check other wiki documentation possibly affected by the release, e.g. [[Installation]]
 9. When everything is fine, make a release from the maintenance branch using the GitHub Releases UI
 10. Upgrade the production installs to the new release (make sure to also migrate new configuration directives, custom CSS changes, headers and footers etc.)
 11. Switch your working directory back to the master branch: `git checkout master`
-12. Create an empty commit to detach master from the maintenance branch: `git commit --allow-empty -m "mark the start of 2.2 development"`
-13. Add a tag to mark the beginning of a new development cycle: `git tag -a v2.2-dev`
+12. Create an empty commit to detach master from the maintenance branch: `git commit --allow-empty -m "mark the start of 2.3 development"`
+13. Add a tag to mark the beginning of a new development cycle: `git tag -a v2.3-dev`
 14. Push the new tag to GitHub: `git push --tags`
 15. Adjust milestones: mark the completed milestone as closed and create a new one for the next cycle
 
