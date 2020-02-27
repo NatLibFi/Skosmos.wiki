@@ -392,7 +392,7 @@ We'll make the following changes to the configuration:
 2. Set the default SPARQL dialect to "JenaText" to use the jena-text index
 3. Add German translation to the UI languages
 
-Please note that the Turtle notation requires using `;` instead of `.` whenever the shorthand syntax for predicate lists is used as per [Turtle spesification](https://www.w3.org/TR/turtle/#predicate-lists) (provided that the triple not the last one for the common subject).
+Please note that the Turtle notation requires using `;` instead of `.` whenever the shorthand syntax for predicate lists is used as per [Turtle specification](https://www.w3.org/TR/turtle/#predicate-lists) (provided that the triple not the last one for the common subject).
 ```
 Add triple
 :config skosmos:sparqlEndpoint <http://localhost:3030/skosmos/sparql> .
