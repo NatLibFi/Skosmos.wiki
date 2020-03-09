@@ -48,6 +48,7 @@ skosmos:hasMultiLingualProperty | optional | Property to be displayed with all 
 skosmos:showChangeList | optional | If the vocabulary concepts include timestamps (dc:created) you can choose to display the newest concept listing as a tab in the sidebar. (New in 1.4)
 skosmos:feedbackRecipient | optional | If you want to direct the vocabulary specific feedback to an another e-mail adress enter it here. The default feedback recipient will also get a copy even if this has been set.
 skosmos:showStatistics | optional | Set to false if you don't want Skosmos to show concept and label counts on the vocabulary home page - for large vocabularies they can be slow. (New in 1.5)
+skosmos:searchByNotation | optional | When set to true the scope of the search includes skos:notation codess in this vocabulary. N.B. The values of the notation property should be indexed in jena text if the global SPARQL dialect is set as "JenaText" (New in 2.4)
 skosmos:showNotation | optional | Set to false if you don't want Skosmos to show notation codes (skos:notation). This can be useful if the concept labels include the notations. (New in 1.7)
 skosmos:sortByNotation | optional | When set to true, sort the concepts by their notation codes instead of their labels. Default is false.
 skosmos:showDeprecated | optional | Set to true if you want deprecated concepts to be shown in alphabetical listing, hierarchical tree and full-text search results. See The data model page[https://github.com/NatLibFi/Skosmos/wiki/Data-Model#deprecated-concepts] for more information. (New in 1.10)
