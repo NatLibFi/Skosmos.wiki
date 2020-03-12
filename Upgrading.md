@@ -19,6 +19,11 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 2.3 to 2.4
+
+* New per-vocabulary configuration setting `skosmos:searchByNotation` (boolean) can be used to enable searching concepts by their notation codes. If you use jena-text, you will also need to add `skos:notation` to the EntityMap in the Fuseki configuration file for your dataset (see [this commit](https://github.com/NatLibFi/Skosmos/commit/504a9b8438adb262ab9040cc0fe8b377f0296650#diff-50e60802202ef21a7482e551121ac040) for an example) and rebuild your text index.
+* New per-vocabulary configuration setting `skosmos:alphabeticalListQualifier` can be set to the value `skos:notation` to show notation codes in the alphabetical index.
+
 ## From Skosmos 2.2 to 2.3
 
 * The minimum required PHP version is now 7.1. PHP 7.2 and 7.3 are also supported.
