@@ -118,6 +118,11 @@ text:TextIndexLucene  rdfs:subClassOf   text:TextIndex .
            text:predicate skos:hiddenLabel ;
            text:analyzer [ a text:LowerCaseKeywordAnalyzer ]
          ]
+         # skos:notation
+         [ text:field "notation" ;
+           text:predicate skos:notation ;
+           text:analyzer [ a text:LowerCaseKeywordAnalyzer ]
+         ]
      ) . 
 ```
 
