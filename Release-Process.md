@@ -9,7 +9,7 @@ Steps to perform around a release:
 8. Update the [[Upgrading]] page and check other wiki documentation possibly affected by the release, e.g. [[Installation]]
 9. When everything is fine, make a release from the maintenance branch using the GitHub Releases UI
 10. Announce the release on [skosmos-users](https://groups.google.com/forum/#!forum/skosmos-users)
-11. Upgrade the production installs to the new release (make sure to also migrate new configuration directives, custom CSS changes, headers and footers etc.)
+11. Upgrade the production install (finto.fi) to the new release, using the same process as for staging in step 6 (make sure to also migrate new configuration directives, custom CSS changes, headers and footers etc.)
 12. Switch your working directory back to the master branch: `git checkout master`
 13. Create an empty commit to detach master from the maintenance branch: `git commit --allow-empty -m "mark the start of 2.3 development"`
 14. Add a tag to mark the beginning of a new development cycle: `git tag -a v2.3-dev`
