@@ -159,4 +159,4 @@ Load Skosmos, and you should now have a custom message being displayed, as well 
 
 ## Other plugins
 
-[Search for Skosmos plugins created at NatLibFi](https://github.com/NatLibFi?q=skosmos-widget&type=&language=)
+[Search for Skosmos plugins created at NatLibFi](https://github.com/NatLibFi?q=skosmos-widget&type=&language=) (they are all named according to the pattern Skosmos-widget-*)
