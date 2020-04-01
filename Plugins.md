@@ -156,3 +156,7 @@ Putting it all together, the plugin is complete. We just need to enable it. Modi
 Load Skosmos, and you should now have a custom message being displayed, as well as the callback message in the browser console.
 
 ![plugin-example](https://user-images.githubusercontent.com/304786/41096267-2ffcd33a-6aa8-11e8-83d3-6ec2c8aae76e.png)
+
+## Other plugins
+
+[Search for Skosmos plugins created at NatLibFi](https://github.com/NatLibFi?q=skosmos-widget&type=&language=)
