@@ -441,6 +441,7 @@ Next we will add vocabulary definitions and configurations for STW and UNESCO Th
     skosmos:language "en", "es", "fr", "ru";
     skosmos:defaultLanguage "en";
     skosmos:showTopConcepts true ;
+    skosmos:fullAlphabeticalIndex true ;
     skosmos:groupClass isothes:ConceptGroup ;
     void:sparqlEndpoint <http://localhost:3030/skosmos/sparql> ;
     skosmos:sparqlGraph <http://skos.um.es/unescothes/> .
