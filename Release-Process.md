@@ -4,7 +4,7 @@ Steps to perform around a release:
 2. In your own Skosmos git repo, make sure you are up to date and on the master branch: `git checkout master && git pull`
 3. Make sure package dependencies are up to date and installable without any breakage: `php composer.phar self-update && php composer.phar update`
 4. Create a new maintenance branch and switch to it: `git checkout -b v2.3-maintenance && git push origin v2.3-maintenance`
-6. Test that the maintenance branch works in staging (log on to finto-kk, cd to /var/www/staging.finto.fi): `git pull && git checkout v2.3-maintenance && php composer.phar self-update && php composer.phar update && apachectl restart`
+6. Test that the maintenance branch works in staging (log on to finto-kk, cd to /var/www/staging.finto.fi): `git pull && git checkout v2.3-maintenance && php composer.phar self-update && php composer.phar update && apachectl restart` and go to staging.finto.fi to see that the new release of Skosmos is running okay
 7. Commit additional patches to the maintenance branch if necessary
 8. Update the [[Upgrading]] page and check other wiki documentation possibly affected by the release, e.g. [[Installation]]
 9. When everything is fine, make a release from the maintenance branch using the GitHub Releases UI
