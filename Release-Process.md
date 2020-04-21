@@ -8,7 +8,7 @@ Steps to perform around a release:
 7. Commit additional patches to the maintenance branch if necessary
 8. Update the [[Upgrading]] page and check other wiki documentation possibly affected by the release, e.g. [[InstallTutorial]]
 9. When everything is fine, make a release from the maintenance branch using the [GitHub Releases](https://github.com/NatLibFi/Skosmos/releases) UI: Tag version "v2.x", target branch is the v2.x-maintenance branch you just created, the title is "Skosmos 2.x", enter the release notes, and press Publish
-10. Announce the release on [skosmos-users](https://groups.google.com/forum/#!forum/skosmos-users)
+10. Announce the release on [skosmos-users](https://groups.google.com/forum/#!forum/skosmos-users): copy the text from the GitHub release page into a new post
 11. Upgrade the production install (finto.fi) to the new release, using the same process as for staging in step 6 (make sure to also migrate new configuration directives, custom CSS changes, headers and footers etc.)
 12. Switch your working directory back to the master branch: `git checkout master`
 13. Create an empty commit to detach master from the maintenance branch: `git commit --allow-empty -m "mark the start of 2.3 development"`
