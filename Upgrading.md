@@ -21,7 +21,7 @@ The normal upgrade procedure is:
 
 ## From Skosmos 2.4 to 2.5
 
-* There is now support for parameterized (configurable) plugins. For example, the message plugin can now be customized with a message.
+* There is now support for parameterized (configurable) plugins. For example, [the message plugin can now be customized with a message](https://github.com/NatLibFi/Skosmos/wiki/Plugins#parameterized-plugins).
 
 ## From Skosmos 2.3 to 2.4
 
