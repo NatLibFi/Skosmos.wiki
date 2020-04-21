@@ -41,6 +41,8 @@ Plugins are enabled in the configuration file, `config.ttl`. There are two ways 
 
 ## Activating Plugins
 
+### Global Plugins
+
 The first way to activate plugins in Skosmos is globally. This is done via the `skosmos:globalPlugins` property in the `config.ttl` configuration file.
 
 ```turtle
@@ -50,6 +52,8 @@ The first way to activate plugins in Skosmos is globally. This is done via the `
 ```
 
 This will initialize the plugins "*plugin1*", "*plugin2*", and "*plugin3*" for all Skosmos.
+
+### Vocabulary-specific Plugins
 
 The second way to activate plugins, is per vocabulary. This is done via the `skosmos:usePlugin` property. This property is not from `skosmos:Configuration`, but added to each `skosmos:Vocabulary`, zero or multiple times.
 
@@ -67,6 +71,42 @@ The second way to activate plugins, is per vocabulary. This is done via the `sko
 ```
 
 In the example we have the vocabulary `ysa`, being configured in Skosmos to load the plugins `plugin1` and `plugin2`. These plugins will appear only on the pages of the vocabularies where they were enabled via the `skosmos:usePlugin`.
+
+### Parameterized Plugins
+
+The third way to activate plugins is to use the `skosmos:useParamPlugin` property. This can be added to a vocabulary multiple times if needed, which then activates those plugins for the vocabulary and it's concept pages.
+
+```turtle
+:ysa a skosmos:Vocabulary, void:Dataset ;
+    dc:title "YSA - Yleinen suomalainen asiasanasto"@fi,
+        "YSA - Allmän tesaurus på finska"@sv,
+        "YSA - General Finnish thesaurus"@en ;
+    # ...
+    void:sparqlEndpoint <http://api.dev.finto.fi/sparql> ;
+    skosmos:useParamPlugin :messageWidget ;
+    skosmos:sparqlGraph <http://www.yso.fi/onto/ysa/>
+.
+
+:messageWidget  a skosmos:ParameterizedPlugin ;
+                skosmos:usePlugin "awesome-message-widget";
+                skosmos:parameters [
+                        a schema:PropertyValue ;
+                        schema:propertyID "msg";
+                        Schema:value "Message in Finnish"@fi, "Message in Swedish"@sv, “Default message without language code”;
+                    ] ,
+                    [
+                        a schema:PropertyValue ;
+                        schema:propertyID "color" ;
+                        schema:value "#800000" ;
+                    ] ,
+                    [
+                        a schema:PropertyValue ;
+                        schema:propertyID "imageUrl" ;
+                        schema:value "http://example.com/media/unicorn.png" ;
+                    ] .
+```
+
+This way it is possible to pass parameters to a plugin. The plugin is identified by `skosmos:usePlugin` determined for the `:messageWidget` resource. Each parameter is identified by `schema:propertyID`. It is up to the plugin to interperet these parameters. An example of this can be seen [here](https://github.com/NatLibFi/Skosmos-widget-message).
 
 ## Backup and Log monitoring
 
