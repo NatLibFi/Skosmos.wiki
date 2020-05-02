@@ -551,7 +551,7 @@ Now we can measure performance again using `ab`. This time the result is about 2
 
 # Conclusion
 
-In this tutorial we walked through installing Fuseki and Skosmos on an Ubuntu 18.04 server and also optimized its performance. After having set up a basic Skosmos installation this way, we could [https://github.com/NatLibFi/Skosmos/wiki/Vocabularies](add more vocabularies), [configure the text index](https://github.com/NatLibFi/Skosmos/wiki/TextAnalysisConfiguration) to fine tune search behavior, or [configure Skosmos](https://github.com/NatLibFi/Skosmos/wiki/Configuration) to behave differently or look different.
+In this tutorial we walked through installing Fuseki and Skosmos on an Ubuntu 18.04 server and also optimized its performance. After having set up a basic Skosmos installation this way, we could [add more vocabularies](https://github.com/NatLibFi/Skosmos/wiki/Vocabularies), [configure the text index](https://github.com/NatLibFi/Skosmos/wiki/TextAnalysisConfiguration) to fine tune search behavior, or [configure Skosmos](https://github.com/NatLibFi/Skosmos/wiki/Configuration) to behave differently or look different.
 
 
 ***
