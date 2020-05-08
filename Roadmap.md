@@ -2,17 +2,33 @@ Skosmos is developed using an agile process, which means that plans for future r
 
 This page lists a number of high level goals. Actual development items are represented as GitHub issues and their development is planned and tracked through sprint-specific GitHub Project boards.
 
-# Skosmos 2.3
+# Roadmap for 2020
 
-Goals:
-* Better performance especially for mappings to remote resources such as Wikidata and LCSH
-* Improved functionality for classifications, e.g. better support for notation codes
-* Code quality and continuous integration improvements
-* Documentation improvements
+* **February sprint and release:**
+Code quality and performance improvements, better support for publication of classifications
 
-# Next releases
+* **March sprint and release:**
+better support for publication of classifications
 
-Goals not decided yet, but potentially:
-* Support for PHP 7.4
-* Further improvements in documentation
-* Further improvements in code quality
+* **April sprint and release:**
+usability improvements, UI translations, support for Docker installations
+
+* **May sprint and release:**
+API functionality improvements
+
+* **June sprint and release:**
+Concept page improvements
+
+* **September sprint and release:**
+TBC
+
+* **October sprint and release:**
+TBC
+
+* **November sprint and release:**
+TBC
+
+* **December sprint and release:**
+TBC
+
+
