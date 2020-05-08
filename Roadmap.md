@@ -11,7 +11,7 @@ Code quality and performance improvements, better support for publication of cla
 Better support for publication of classifications
 
 * **April sprint and release:**
-usability improvements, UI translations, support for Docker installations
+Usability improvements, UI translations, support for Docker installations
 
 * **May sprint and release:**
 API functionality improvements
