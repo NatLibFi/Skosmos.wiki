@@ -8,7 +8,7 @@ This page lists a number of high level goals. Actual development items are repre
 Code quality and performance improvements, better support for publication of classifications
 
 * **March sprint and release:**
-better support for publication of classifications
+Better support for publication of classifications
 
 * **April sprint and release:**
 usability improvements, UI translations, support for Docker installations
