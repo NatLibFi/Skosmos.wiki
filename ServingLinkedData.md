@@ -26,3 +26,21 @@ For this rule to work, you will need to enable the Apache modules `rewrite`, `pr
 # Forcing the vocabulary to use
 
 Using the above configuration, Skosmos will infer from the URI which vocabulary contains the data for the concepts, based on the `void:uriSpace` settings in the vocabularies.ttl file. However, sometimes URI namespaces are not so clear-cut. You can pass the `/entity` URL a `vocab` parameter (e.g. `vocab=myvocab`) to force Skosmos to serve the concept data from a specific vocabulary instead of relying on the URL.
+
+# Serving vocabulary data files
+
+In addition to providing Linked Data for individual concept and other resource URIs, Skosmos can also offer downloads of the full vocabulary data. However, the actual files must be served by a web server. This may well be the same Apache web server used to run Skosmos. 
+
+The download URLs must be defined in the Skosmos configuration file `config.ttl` using the property `void:dataDump`. The format is determined from the file extension: `.ttl` for Turtle, `.rdf` for RDF/XML and `.mrcx` for MARCXML. Multiple URL values may be given to support different formats in parallel.
+
+The vocabulary downloads are served through the REST API. The `data` method, when called without a `uri` parameter, will redirect to the download URL. If there are multiple URLs Skosmos will perform content negotiation.
+
+The web server should be configured to serve the files as "attachments" to prevent browsers from trying to display them - otherwise large vocabularies may freeze or crash the browser (see issue #901). Adding this snippet to the Apache virtual host configuration sets all `.ttl`, `.rdf` and `.mrcx` files as attachments:
+
+    # set Content-Disposition header for RDF and MARCXML downloads
+    # so that browsers don't try to render them
+    <IfModule mod_headers.c>
+        <FilesMatch "\.(ttl|rdf|mrcx)$">
+            Header set Content-Disposition "attachment"
+        </FilesMatch>
+    </IfModule>
