@@ -54,6 +54,7 @@ skosmos:sortByNotation | optional | When set to true, sort the concepts by their
 skosmos:showDeprecated | optional | Set to true if you want deprecated concepts to be shown in alphabetical listing, hierarchical tree and full-text search results. See The data model page[https://github.com/NatLibFi/Skosmos/wiki/Data-Model#deprecated-concepts] for more information. (New in 1.10)
 skosmos:showPropertyInSearch | optional | Enables you to configure additional concept properties to be shown on the search results page e.g. skos:note, skos:broadMatch etc.
 skosmos:useParamPlugin | optional | Enables you to activate a separately configured [plugin](https://github.com/NatLibFi/Skosmos/wiki/Plugins#parameterized-plugins) (New in 2.5)
+skosmos:propertyOrder | optional | Set the order of properties on the concept and search result pages. See [[Setting the property order]] for details. (New in 2.7)
 skosmos:usePlugin | optional | Activates a [plugin](https://github.com/NatLibFi/Skosmos/wiki/Plugins#vocabulary-specific-plugins) for the vocabulary
 skosmos:fallbackLanguages | optional | Enables you to configure the order of languages used as a fallback when no label is found for a concept in the desired content language. The order is expressed as an ordered collection where the highest priority comes first e.g. ( "en" "fr" "de" ). (New in 2.0)
 skosmos:marcSourceCode | optional | Enables you to set the MARC source code(s) for each language e.g. "yso/fin"@fi or "ysa" (New in 2.2)
