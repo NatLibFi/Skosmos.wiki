@@ -19,6 +19,10 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 2.6 to 2.7
+
+* Tooltips can now be shown for custom properties (non-SKOS, non-DC properties that have been defined within the vocauulary data). The tooltip text is read from `rdfs:comment` and `skos:definition` properties. If you use custom properties in your data, please make sure that the tooltips are what you expect.
+
 ## From Skosmos 2.5 to 2.6
 
 * The 2.6 release brings enhanced functionality for generating Last-Modified headers and responding to If-Modified-Since requests with 304 responses, which speeds up page reload times and REST API access when the client already has a cached copy of the resource. This requires a reliable `dc:modified` timestamp on the main concept scheme (for example Skosify can add this) and must be enabled on a per-vocabulary basis with the `skosmos:useModified` configuration setting. (Note that this may slow down the worst case, cold-cache performance slightly)  
