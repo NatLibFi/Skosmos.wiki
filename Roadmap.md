@@ -23,10 +23,10 @@ Concept page improvements
 TBC
 
 * **October sprint and release:**
-TBC
+Layout and accessibility improvements
 
 * **November sprint and release:**
-TBC
+[Finto.fi server update]
 
 * **December sprint and release:**
 TBC
