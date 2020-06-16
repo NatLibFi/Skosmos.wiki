@@ -20,13 +20,13 @@ API functionality improvements
 Concept page improvements
 
 * **September sprint and release:**
-TBC
-
-* **October sprint and release:**
 Layout and accessibility improvements
 
-* **November sprint and release:**
+* **October sprint and release:**
 [Finto.fi server update]
+
+* **November sprint and release:**
+TBC
 
 * **December sprint and release:**
 TBC
