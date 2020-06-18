@@ -12,7 +12,7 @@ The default order is: `rdf:type dc:isReplacedBy skos:definition skos:broader iso
 
 # 2. ISO 25964 property order
 
-The ISO 25964 standard specifies a suggested order for fields in thesauri. The ISO 25964 order can be selected by setting `skosmos:propertyOrder` to `skosmos:iso25964PropertyOrder`. Note that the ISO standard doesn't cover all the fields used in typical SKOS vocabularies, such as Dublin Core properties, so the standard has been adapted.
+The ISO 25964 standard specifies a suggested order for fields in thesauri. The ISO 25964 order can be selected by setting `skosmos:propertyOrder` to `skosmos:iso25964PropertyOrder`. Note that the ISO standard doesn't cover all the fields used in typical SKOS vocabularies, such as Dublin Core properties, so the standard has been slightly adapted. Also, the definition is shown next to the scope note near the top, which is allowed by the standard as an option.
 
 The ISO 25964 order is: `skos:note skos:scopeNote skos:definition rdfs:comment dc11:source dc:source skos:altLabel skos:broader isothes:broaderGeneric isothes:broaderPartitive isothes:broaderInstantial skos:narrower isothes:narrowerGeneric isothes:narrowerPartitive isothes:narrowerInstantial skos:related skos:historyNote skosmos:memberOf skosmos:memberOfArray`
 
