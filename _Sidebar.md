@@ -10,7 +10,7 @@
   - [[Plugins]]
   - [[ReverseProxy]]
   - [[TextAnalysisConfiguration]]
-  - [[Translation]]
+  - [[Setting the property order]]
 * Using Skosmos
   - [[Data Model]]
   - [[Embedded JSON LD]]
@@ -23,5 +23,6 @@
   - [[Release Process]]
   - [[Continuous Integration Services]]
   - [[Unit and Integration Tests]]
+  - [[Translation]]
 * Support
   - [[FAQ and Troubleshooting]]
