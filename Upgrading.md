@@ -23,6 +23,7 @@ The normal upgrade procedure is:
 
 * It is now possible to configure the order of properties shown on concept and search result pages. See [[Setting the property order]] for details.
 * Tooltips can now be shown for custom properties (non-SKOS, non-DC properties that have been defined within the vocabulary data). The tooltip text is read from `rdfs:comment` and `skos:definition` properties. If you use custom properties in your data, please make sure that the tooltips are what you expect.
+* The PHP internationalisation extension (`intl`) is now required. Installing this extension has been mentioned in the [[InstallTutorial]] for a long time, but until now it has been possible to use Skosmos without it. It can usually be installed from the system package `php-intl` or a version-specific package such as `php7.3-intl`.
 
 ## From Skosmos 2.5 to 2.6
 
