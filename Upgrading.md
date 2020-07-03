@@ -13,6 +13,7 @@ The normal upgrade procedure is:
 * update dependencies: `php composer.phar update --no-dev`
   * If you want to do your own development, run unit tests, generate documentation etc., you should omit the `--no-dev` option and Composer will install required packages for development as well.
   * if Composer asks for your Github username and password, you may have hit the Github API rate limit - see the [Composer documentation](https://getcomposer.org/doc/articles/troubleshooting.md#api-rate-limit-and-oauth-tokens) for details (either give your username/password or use an OAuth token)
+* clear Twig template cache (default location: `/tmp/skosmos-template-cache`)
 * restart Apache (this will clear gettext and APC caches - reloading is not enough!)
 * clear your browser cache, as it may contain JavaScript or CSS files from the old version
 * see version-specific notes below for more
