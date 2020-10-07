@@ -20,6 +20,12 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 2.7 to 2.8
+
+In the Skosmos version 2.8, several major changes have been made in the HTML structure and CSS rules. Before upgrading to the Skosmos 2.8, you must do the following:
+- If you use your own CSS styles, check that there are no conflicts between Skosmos CSS styles and them.
+- Check that your own CSS styles still work properly.
+
 ## From Skosmos 2.6 to 2.7
 
 * It is now possible to configure the order of properties shown on concept and search result pages. See [[Setting the property order]] for details.
