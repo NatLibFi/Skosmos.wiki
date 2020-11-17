@@ -26,7 +26,7 @@ Layout and accessibility improvements
 [Finto.fi server update]
 
 * **November sprint and release:**
-TBC
+[Finto.fi server update]
 
 * **December sprint and release:**
 TBC
