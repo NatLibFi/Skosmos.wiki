@@ -67,3 +67,30 @@ This is the same as above, but using [LetterTokenizer](http://lucene.apache.org/
            ] 
 ```
 
+# Selective accent foldig plus individual words
+
+This is similar to the one above, but using [SelectiveFoldingFilter](https://jena.apache.org/documentation/javadoc/text/org/apache/jena/query/text/filter/SelectiveFoldingFilter.html) to drop some of the non ASCII characters to their nearest equivalents. You can configure which non-ASCII characters are used in their original form in the text index.
+
+```
+# add the following to your text:TextIndexLucene instance
+      text:defineAnalyzers (
+          [ text:defineFilter <#selectiveFoldingFilter> ;
+              text:filter [
+                  a text:GenericFilter ;
+                  text:class "org.apache.jena.query.text.filter.SelectiveFoldingFilter" ;
+                  text:params (
+                      [ text:paramName "whitelisted" ;
+                        text:paramType text:TypeSet ;
+                        text:paramValue ("Å" "Ä" "Ö" "å" "ä" "ö") ] )
+              ]
+          ]
+      )
+```
+Then you can use a following analyzer in your entityMap:
+```
+          text:analyzer [
+            a text:ConfigurableAnalyzer ;
+            text:tokenizer text:KeywordTokenizer ;
+            text:filters (<#selectiveFoldingFilter> text:LowerCaseFilter)
+            ]
+```
