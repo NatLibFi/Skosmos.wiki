@@ -28,7 +28,4 @@ Layout and accessibility improvements
 * **November sprint and release:**
 [Finto.fi server update]
 
-* **December sprint and release:**
-TBC
-
 
