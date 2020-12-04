@@ -358,7 +358,7 @@ $ sudo service apache2 restart
 
 ## Install Skosmos
 
-Start by cloning the Skosmos repository to your Apache DocumentRoot. To be able to do this we'll need to install the git client.
+Start by cloning the Skosmos repository to wherever you want. To be able to do this we'll need to install the git client.
 
 ```sh
 $ sudo apt install git
@@ -367,30 +367,36 @@ $ sudo apt install git
 Then we can clone the Skosmos 2.6 code from GitHub:
 
 ```sh
-$ cd /var/www/html/
-$ sudo git clone -b v2.6-maintenance https://github.com/NatLibFi/Skosmos.git
+$ cd $PATH_TO_LOCAL_INSTALLATION_DIRECTORY
+$ git clone -b v2.6-maintenance https://github.com/NatLibFi/Skosmos.git
 ```
 After git has finished cloning the repository enter it and download and install Composer for managing the library dependencies.
 
 ```sh
-$ cd /var/www/html/Skosmos/
-$ curl -sS https://getcomposer.org/installer | sudo php
+$ cd $PATH_TO_LOCAL_INSTALLATION_DIRECTORY/Skosmos/
+$ curl -sS https://getcomposer.org/installer | php
 ```
-After you have downloaded and installed Composer you can simply install the dependencies required to run Skosmos. If you wish to to do some software development with your Skosmos installation you should omit the "--no-dev" part. Then you'll be able to run the unit tests and update the gettext translations.
+After you have downloaded and installed Composer you can simply install the dependencies required to run Skosmos. If you wish to to do some software development with your Skosmos installation you should omit the "--no-dev" part. Then you'll be able to run the unit tests and update the gettext translations. Please note that composer.phar is not recommended to be run using root/super user privileges.
 ```sh
-$ sudo php composer.phar install --no-dev
+$ php composer.phar install --no-dev
 ```
+
+In case you did not install Skosmos directly under /var/www/html (for which the above directory-changing commands require root/super user privileges), add a symlink (use `Skosmos` for `$LINK_NAME` to find Skosmos at `http://localhost/Skosmos`):
+```sh
+$ sudo ln -s $PATH_TO_LOCAL_INSTALLATION_DIRECTORY/Skosmos /var/www/html/$LINK_NAME
+```
+
 
 ## Configure Skosmos
 
 After installing the dependencies you need to configure the Skosmos installation. You can start by copying the default configuration files and using those as a basis for building your own configuration file.
 ```sh
-$ sudo cp config.ttl.dist config.ttl
+$ cp config.ttl.dist config.ttl
 ```
 
 Let's start by enabling the fuseki text index we created earlier.
 ```sh
-$ sudo nano config.ttl
+$ nano config.ttl
 ```
 We'll make the following changes to the configuration:
 1. Set the default SPARQL endpoint to the local Fuseki and the `skosmos` dataset
