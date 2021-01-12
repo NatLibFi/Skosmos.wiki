@@ -2,6 +2,21 @@ Skosmos is developed using an agile process, which means that plans for future r
 
 This page lists a number of high level goals. Actual development items are represented as GitHub issues and their development is planned and tracked through sprint-specific GitHub Project boards.
 
+# Roadmap for 2021
+
+* **Sprint 1/4 development focus:**
+TBD
+
+* **Sprint 2/4 development focus:**
+TBD
+
+* **Sprint 3/4 development focus:**
+TBD
+
+* **Sprint 4/4 development focus:**
+TBD
+
+
 # Roadmap for 2020
 
 * **February sprint and release:**
