@@ -5,19 +5,19 @@ This page lists a number of high level goals. Actual development items are repre
 # Roadmap for 2021
 
 * **Sprint 1/4 development focus:**
-Loose ends and bug fixes
+* Loose ends and bug fixes
 
 * **Sprint 2/4 development focus:**
-Better visualization of vocabulary changes
-Better support for classifications
+* Better visualization of vocabulary changes
+* Better support for classifications
 
 * **Sprint 3/4 development focus:**
-Search improvements
+* Search improvements
 
 * **Sprint 4/4 development focus:**
-Better support for multiligual vocabularies
-UI improvements 
-Code quality and review of selected technical implemention choices (tech debt)
+* Better support for multiligual vocabularies
+* UI improvements 
+* Code quality and review of selected technical implemention choices (tech debt)
 
 
 # Roadmap for 2020
