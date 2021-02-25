@@ -20,6 +20,10 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 2.8 to 2.9
+
+* Nothing out of ordinary, following normal upgrading procedure is enough.
+
 ## From Skosmos 2.7 to 2.8
 
 In the Skosmos version 2.8, several major changes have been made in the HTML structure and CSS rules. Before upgrading to the Skosmos 2.8, you must do the following:
