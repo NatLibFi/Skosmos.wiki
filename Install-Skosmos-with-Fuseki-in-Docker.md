@@ -1,3 +1,10 @@
+It is possible to run Skosmos within a Docker container. We provide the Dockerfiles necessary to build a container and instructions for how to use it. If you are familiar with Docker tools, this is an easy way of testing Skosmos without having to install a lot of dependencies. There are two alternate setups:
+
+1. Running a single container with just Skosmos itself (you will have to run a separate instance of Fuseki outside the container)
+2. Running three containers containing Skosmos, Fuseki and the Varnish HTTP cache, using docker-compose to bind them together
+
+In both cases the configuration mirrors the setup used in the [[InstallTutorial]]: there are two example vocabularies (STW Thesaurus and UNESCO Thesaurus) that you can browse. This is not intended for production use, but rather as a starting point for experimentation and further configuration.
+
 See the `README.md` and other files in the [./dockerfiles/](https://github.com/NatLibFi/Skosmos/tree/master/dockerfiles) directory of Skosmos for more about using Skosmos with Fuseki in Docker.
 
 This page had more information about Skosmos under Docker before, but that information is mostly outdated because of improvements made in Skosmos 2.10. If you like you can still consult the [previous version](https://github.com/NatLibFi/Skosmos/wiki/Install-Skosmos-with-Fuseki-in-Docker/f7eabdf28f62d4a77774dd2e03385a6aab39216c) for reference.
