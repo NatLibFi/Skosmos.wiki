@@ -23,6 +23,7 @@ The normal upgrade procedure is:
 ## From Skosmos 2.9 to 2.10
 
 * PHP 7.1 is no longer supported. If you are still running that version, you need to upgrade PHP first before (or at the same time as) upgrading Skosmos. Support for PHP 7.4 has been introduced.
+* If you have been running Skosmos as a Docker container, check out the new Dockerfiles. See the wiki page for [running Skosmos with Docker](https://github.com/NatLibFi/Skosmos/wiki/Install-Skosmos-with-Fuseki-in-Docker) for details.
 
 ## From Skosmos 2.8 to 2.9
 
