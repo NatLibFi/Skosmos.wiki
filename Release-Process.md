@@ -12,9 +12,10 @@ Steps to perform around a release:
 11. Upgrade the production install (finto.fi) to the new release, using the same process as for staging in step 5: log on to finto-kk, cd to /var/www/finto.fi (make sure to also migrate new configuration directives, custom CSS changes, headers and footers etc.). Do not checkout to the master branch!
 12. At your own dev environment: Switch your working directory back to the master branch: `git checkout master`
 13. At your own dev environment: Create an empty commit to detach master from the maintenance branch: `git commit --allow-empty -m "mark the start of 2.6 development"`
-14. Add a tag to mark the beginning of a new development cycle: `git tag -a v2.6-dev`
-15. Push the new tag to GitHub: `git push --tags`
-16. Adjust milestones: mark the completed milestone as closed and create a new one for the next cycle
+14. Push the commit to GitHub: `git push`
+15. Add a tag to mark the beginning of a new development cycle: `git tag -a v2.6-dev`
+16. Push the new tag to GitHub: `git push --tags`
+17. Adjust milestones: mark the completed milestone as closed and create a new one for the next cycle
 
 # Backporting fixes to the maintenance branch
 
