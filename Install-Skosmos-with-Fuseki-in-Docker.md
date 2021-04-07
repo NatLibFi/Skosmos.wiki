@@ -1,4 +1,4 @@
-It is possible to run Skosmos within a Docker container. We provide the Dockerfiles necessary to build a container and instructions for how to use it. If you are familiar with Docker tools, this is an easy way of testing Skosmos without having to install a lot of dependencies. There are two alternate setups:
+It is possible to run Skosmos within a Docker container. We provide the Dockerfiles necessary to build an image and instructions for how to run it within a container. If you are familiar with Docker tools, this is an easy way of testing Skosmos without having to install a lot of dependencies. There are two alternate setups:
 
 1. Running a single container with just Skosmos itself (you will have to run a separate instance of Fuseki outside the container)
 2. Running three containers containing Skosmos, Fuseki and the Varnish HTTP cache, using docker-compose to bind them together
