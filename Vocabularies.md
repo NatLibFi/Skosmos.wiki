@@ -2,7 +2,7 @@ How to publish a new vocabulary with Skosmos, or update an existing one
 
 # Introduction
 
-Vocabularies are managed in the RDF store accessed by Skosmos via SPARQL. The available vocabularies are configured in the `config.ttl` file (in Skosmos 1.x, the file was named `vocabularies.ttl`).
+Vocabularies are managed in the RDF store accessed by Skosmos via SPARQL. The vocabularies to show in Skosmos are configured in the file \`config.ttl\` which is an RDF file in Turtle syntax. See [[Configuration]] for details.
 
 # Managing vocabulary data
 
@@ -20,8 +20,6 @@ Example of adding a vocabulary into a specific named graph in Fuseki via s-put:
 
 `s-put http://localhost:3030/ds http://example/my-vocabulary vocabulary.ttl`
 
-# Vocabulary configuration: config.ttl
 
-The vocabularies to show in Skosmos are configured in the file \`config.ttl\` which is an RDF file in Turtle syntax. 
-See [[Configuration]] for details.
+
 
