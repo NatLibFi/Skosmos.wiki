@@ -14,28 +14,28 @@ The global gonfiguration settings, usually set at the top of the `config.ttl` fi
 
 | Property | Required? | Description | Default value if not set |
 | -------- | --------- | ----------- | ------------------------ |
-| skosmos:sparqlEndpoint | no | The default SPARQL endpoint URL | Value of SKOSMOS_SPARQL_ENDPOINT environment variable or `<http://localhost:3030/ds/sparql>` |
-| skosmos:sparqlDialect | no | Default SPARQL query dialect, or "Generic" for plain SPARQL 1.1. Set to "JenaText" instead if you use Fuseki with the Apache Jena text index. | `Generic` |
+| skosmos:sparqlEndpoint | optional | The default SPARQL endpoint URL | Value of SKOSMOS_SPARQL_ENDPOINT environment variable or `<http://localhost:3030/ds/sparql>` |
+| skosmos:sparqlDialect | optional | Default SPARQL query dialect, or "Generic" for plain SPARQL 1.1. Set to "JenaText" instead if you use Fuseki with the Apache Jena text index. | `Generic` |
 | skosmos:sparqlCollationEnabled | no | Use Jena 3.4.0+ collation support to ensure that alphabetical index is in natural sort order for the language. | `false` |
-| skosmos:sparqlTimeout | no | SPARQL request timeout in seconds. | 20 |
-| skosmos:httpTimeout | no | External HTTP request timeout in seconds. | 5 |
-| skosmos:serviceName | no | The service name displayed in the page titles. | "Skosmos" |
-| skosmos:baseHref | no | Base URL of the installation, when running behind a [[ReverseProxy]] | (unset) |
-| skosmos:languages | no | List of available user interface languages. | `( [ rdfs:label "en"; rdf:value "en_GB.utf8" ] )` |
-| skosmos:searchResultSize | no | The number of search results to display per page | 20 |
-| skosmos:transitiveLimit | no | How many items (maximum) to retrieve in transitive property queries. | 1000 |
-| skosmos:logCaughtExceptions | no | Whether or not to log caught exceptions to the PHP error_log (usually Apache error.log). | `false` |
-| skosmos:logBrowserConsole | no | Whether to log SPARQL queries to the browser JavaScript console. | `false` |
-| skosmos:logFileName | no | Full path to file where to log SPARQL queries. | (unset) |
-| skosmos:templateCache | no | Defines a location where Twig caches its rendered templates. Avoid using the same location for different Skosmos instances! | `"/tmp/skosmos-template-cache"` |
-| skosmos:customCss | no | Customize the Skosmos CSS by adding a path to your own stylesheet here, eg. `"resource/css/custom.css"` | (unset) |
-| skosmos:feedbackAddress | no | Default email address where the feedback form sends the messages. | (unset) |
-| skosmos:feedbackSender | no | Email address to set as the sender for the feedback messages. | (unset) |
-| skosmos:feedbackEnvelopeSender | no | Email address to set as the envelope sender for the feedback messages. | (unset) |
-| skosmos:uiLanguageDropdown | no | Whether to display the UI language selection as a dropdown. This can be useful if you have more than 3 user interface languages. | `false` |
-| skosmos:uiHoneypotEnabled | no | Whether to include a more advanced honeypot in the feedback form. Should help with spam bots. Can be disabled in case of problems. | `true` |
-| skosmos:uiHoneypotTime | no | Customize the minimum time that needs to pass before the feedback form is submitted. Default value of 5 seconds should be fast enough for real users. | 5 |
-| skosmos:globalPlugins | no | List of global [[Plugins]] to enable | `()` |
+| skosmos:sparqlTimeout | optional | SPARQL request timeout in seconds. | 20 |
+| skosmos:httpTimeout | optional | External HTTP request timeout in seconds. | 5 |
+| skosmos:serviceName | optional | The service name displayed in the page titles. | "Skosmos" |
+| skosmos:baseHref | optional | Base URL of the installation, when running behind a [[ReverseProxy]] | (unset) |
+| skosmos:languages | optional | List of available user interface languages. | `( [ rdfs:label "en"; rdf:value "en_GB.utf8" ] )` |
+| skosmos:searchResultSize | optional | The number of search results to display per page | 20 |
+| skosmos:transitiveLimit | optional | How many items (maximum) to retrieve in transitive property queries. | 1000 |
+| skosmos:logCaughtExceptions | optional | Whether or not to log caught exceptions to the PHP error_log (usually Apache error.log). | `false` |
+| skosmos:logBrowserConsole | optional | Whether to log SPARQL queries to the browser JavaScript console. | `false` |
+| skosmos:logFileName | optional | Full path to file where to log SPARQL queries. | (unset) |
+| skosmos:templateCache | optional | Defines a location where Twig caches its rendered templates. Avoid using the same location for different Skosmos instances! | `"/tmp/skosmos-template-cache"` |
+| skosmos:customCss | optional | Customize the Skosmos CSS by adding a path to your own stylesheet here, eg. `"resource/css/custom.css"` | (unset) |
+| skosmos:feedbackAddress | optional | Default email address where the feedback form sends the messages. | (unset) |
+| skosmos:feedbackSender | optional | Email address to set as the sender for the feedback messages. | (unset) |
+| skosmos:feedbackEnvelopeSender | optional | Email address to set as the envelope sender for the feedback messages. | (unset) |
+| skosmos:uiLanguageDropdown | optional | Whether to display the UI language selection as a dropdown. This can be useful if you have more than 3 user interface languages. | `false` |
+| skosmos:uiHoneypotEnabled | optional | Whether to include a more advanced honeypot in the feedback form. Should help with spam bots. Can be disabled in case of problems. | `true` |
+| skosmos:uiHoneypotTime | optional | Customize the minimum time that needs to pass before the feedback form is submitted. Default value of 5 seconds should be fast enough for real users. | 5 |
+| skosmos:globalPlugins | optional | List of global [[Plugins]] to enable | `()` |
 
 # Vocabulary-specific configuration
 
