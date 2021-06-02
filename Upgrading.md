@@ -20,6 +20,10 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 2.10 to 2.11
+
+* Nothing out of ordinary, following normal upgrading procedure is enough.
+
 ## From Skosmos 2.9 to 2.10
 
 * PHP 7.1 is no longer supported. If you are still running that version, you need to upgrade PHP first before (or at the same time as) upgrading Skosmos. Support for PHP 7.4 has been introduced.
