@@ -4,12 +4,12 @@ Steps to perform around a release:
 2. In your own Skosmos git repo, make sure you are up to date and on the master branch: `git checkout master && git pull`
 3. Make sure package dependencies are up to date and installable without any breakage: `php composer.phar self-update && php composer.phar update`
 4. Create a new maintenance branch and switch to it: `git checkout -b v2.6-maintenance && git push origin v2.6-maintenance`
-6. Test that the maintenance branch works in staging (log on to finto-kk, cd to /var/www/staging.finto.fi): `git pull && git checkout v2.6-maintenance && php composer.phar self-update && php composer.phar update && apachectl restart` and go to staging.finto.fi to see that the new release of Skosmos is running okay
+6. Test that the maintenance branch works in staging (log on to finto-web-kk, cd to /var/www/staging.finto.fi): `git pull && git checkout v2.6-maintenance && php composer.phar self-update && php composer.phar update && apachectl restart` and go to staging.finto.fi to see that the new release of Skosmos is running okay
 7. Commit additional patches to the maintenance branch if necessary
 8. Update the [[Upgrading]] page and check other wiki documentation possibly affected by the release, e.g. [[InstallTutorial]]
 9. When everything is fine, make a release from the maintenance branch using the [GitHub Releases](https://github.com/NatLibFi/Skosmos/releases) UI: Tag version "v2.x", target branch is the v2.x-maintenance branch you just created, the title is "Skosmos 2.x", enter the release notes, and press Publish
 10. Announce the release on [skosmos-users](https://groups.google.com/forum/#!forum/skosmos-users): copy the text from the GitHub release page into a new post
-11. Upgrade the production install (finto.fi) to the new release, using the same process as for staging in step 5: log on to finto-kk, cd to /var/www/finto.fi (make sure to also migrate new configuration directives, custom CSS changes, headers and footers etc.). Do not checkout to the master branch!
+11. Upgrade the production install (finto.fi) to the new release, using the same process as for staging in step 5: log on to finto-web-kk, cd to /var/www/finto.fi (make sure to also migrate new configuration directives, custom CSS changes, headers and footers etc.). Do not checkout to the master branch!
 12. At your own dev environment: Switch your working directory back to the master branch: `git checkout master`
 13. At your own dev environment: Create an empty commit to detach master from the maintenance branch: `git commit --allow-empty -m "mark the start of 2.6 development"`
 14. Push the commit to GitHub: `git push`
