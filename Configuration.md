@@ -16,7 +16,7 @@ The global gonfiguration settings, usually set at the top of the `config.ttl` fi
 | -------- | --------- | ----------- | ------------------------ |
 | skosmos:sparqlEndpoint | optional | The default SPARQL endpoint URL | Value of SKOSMOS_SPARQL_ENDPOINT environment variable or `<http://localhost:3030/ds/sparql>` |
 | skosmos:sparqlDialect | optional | Default SPARQL query dialect, or "Generic" for plain SPARQL 1.1. Set to "JenaText" instead if you use Fuseki with the Apache Jena text index. | `Generic` |
-| skosmos:sparqlCollationEnabled | no | Use Jena 3.4.0+ collation support to ensure that alphabetical index is in natural sort order for the language. | `false` |
+| skosmos:sparqlCollationEnabled | optional | Use Jena 3.4.0+ collation support to ensure that alphabetical index is in natural sort order for the language. | `false` |
 | skosmos:sparqlTimeout | optional | SPARQL request timeout in seconds. | 20 |
 | skosmos:httpTimeout | optional | External HTTP request timeout in seconds. | 5 |
 | skosmos:serviceName | optional | The service name displayed in the page titles. | "Skosmos" |
