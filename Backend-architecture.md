@@ -28,7 +28,7 @@ The Resolver submodule is responsible for connecting to external resolution serv
 
 ## View
 
-The View module consists of Twig templates for generating HTML pages. The main template that generates the page structure is called `light.twig`
+The View module consists of Twig templates for generating HTML pages. The main template that generates the overall HTML page structure is called `light.twig`. It is extended by many templates specific to particular page types. There are also common shared template blocks `concept-shared` and `vocab-shared` that other templates include, in subroutine call style.
 
 ## Controller
 
