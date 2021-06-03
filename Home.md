@@ -26,6 +26,7 @@ Skosmos is a web-based tool providing services for accessing controlled vocabula
 * [[Data Model]] - requirements for vocabulary data (SKOS + some spported extensions)
 * [[REST API]] - documentation for the Skosmos REST API (superseded by Swagger specification)
 * [[Embedded JSON LD]] - information about the JSON-LD data embedded in HTML pages by Skosmos 2.0+
+* [[Backend architecture]] - overview of the Skosmos PHP codebase for developers
 
 # Development processes
 
