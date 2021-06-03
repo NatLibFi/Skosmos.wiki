@@ -79,9 +79,9 @@ skosmos:usePlugin | optional | Activates a [plugin](https://github.com/NatLibFi/
 void:dataDump | optional | URL (actually, an IRI) where the vocabulary data will be downloaded (to be shown as a link on the vocabulary home page). As of Skosmos 0.7, you can specify both Turtle and RDF/XML download URLs as separate values | Skosmos will recognize the file extension from the URL (.ttl and .rdf) and show appropriate links. As of Skosmos 2.2, MARCXML is supported. In case of multilingual vocabularies, you may set the following triples dc:format "application/marcxml+xml" | dc:language "$rdflangtag" . about the data dump IRI so that Skosmos knows to serve the correct monolingual MARC file for each language.
 skosmos:conceptSchemesInHierarchy | optional | Boolean option to view multiple concept schemes in the same vocabulary's hierarchy tree
 skosmos:defaultSidebarView | optional | String option to open a specific tab on the side bar when loading the vocabulary page. 'group' 'hierarchy' and 'alphabetical'
-skosmos:externalProperty | optional | A property uri or an array of property uris to show links to external resources for the concepts in this vocabulary
-skosmos:hierarchyProperty | optional | A property uri or an array of property uris used for visualizing concept hierarchies
-skosmos:indexShowClass | optional | A property uri or an array of property uris used shown in alphabetical index and in the label statistics for the vocabulary page
+skosmos:externalProperty | optional | A property URI or an array of property URIs to show links to external resources for the concepts in this vocabulary
+skosmos:hierarchyProperty | optional | A property URI or an array of property URIs used for visualizing concept hierarchies
+skosmos:indexShowClass | optional | A property URI or an array of property URIs used to show in the alphabetical index and in the label statistics for the vocabulary page
 skosmos:sparqlDialect | optional | 'JenaText' or 'Generic' implementation used in the fuseki sparql endpoint
 skosmos:useModifiedDate | optional | Boolean whether to use Last-Modified header information and send HTTP 304 responses for the browser for subsequent requests
 
