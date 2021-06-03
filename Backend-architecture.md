@@ -10,13 +10,15 @@ The diagram below illustrates the MVC modules and the most important classes wit
 
 ## Model
 
-The central class in the Model module is called **Model**. It represents global application state. Global application data (e.g. which vocabularies have been configured and global search over all vocabularies) are accessed directly through the Model object. The individual vocabularies (represented as **Vocabulary** objects) can be found by getVocabulary and getVocabularies methods. Vocabulary-specific data (e.g. individual concepts or search within a single vocabulary) is accessed through the Vocabulary objects. The Model and Vocabulary classes in turn access the data either from the configuration classes or the SPARQL submodule (see below).
+The central class in the Model module is called **Model**. It represents global application state. Global application data (e.g. which vocabularies have been configured and global search over all vocabularies) are accessed directly through the Model object. The individual vocabularies (represented as **Vocabulary** objects) can be found by getVocabulary and getVocabularies methods. Vocabulary-specific data (e.g. individual concepts or search within a single vocabulary) is accessed through the Vocabulary objects. The Model and Vocabulary classes in turn access the data either from the configuration classes or the SPARQL and Resolver submodules (see below).
 
 Global configuration (usually the first section of the `config.ttl` file) is handled by the **GlobalConfig** class. Vocabulary-specific configuration is handled by **VocabularyConfig** objects.
 
 The **Request** class represents a single HTTP request originating from the user. It holds all the information about the request, for example the UI and content language, the page type (or REST API method) and any parameters such as concept URI or search string.
 
-Many methods in the Model and Vocabulary classes return instances that are subclasses of **DataObject**. It functions as a wrapper around an EasyRdf\Resource object, which represents an RDF resource (for example a vocabulary in the configuration file, or a concept in a SKOS vocabulary). The View module never works directly on EasyRdf\Resource objects; instead, the templates access methods in the DataObject classes.
+Many methods in the Model and Vocabulary classes return instances that are subclasses of **DataObject**. It functions as a wrapper around an EasyRdf\Resource object, which represents an RDF resource (for example a vocabulary in the configuration file, or a concept in a SKOS vocabulary). The View module never works directly on EasyRdf\Resource objects; instead, the templates access methods in the DataObject classes. The **VocabularyDataObject** is a subclass of DataObject that also holds a reference to a particular Vocabulary.
+
+The **Concept** class represents an individual concept within a vocabulary. It contains **ConceptProperty** objects, which represent individual RDF properties such as `skos:broader` and `skos:definition` (with one or more values). The values of a property are represented by the classes **ConceptPropertyValue** (for RDF resources, e.g. other concepts in the same vocabulary), **ConceptPropertyValueLiteral** (for RDF literals such as labels, notes and definitions) and **ConceptPropertyMappingValue** (the values of mapping properties such as `skos:closeMatch`, which are most likely concepts in another vocabulary).
 
 ### SPARQL submodule
 
