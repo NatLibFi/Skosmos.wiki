@@ -1,5 +1,6 @@
+This page documents the architecture of the PHP backend code of Skosmos. It is meant as an introduction to the codebase and explains the most important components.
 
-# Model-View-Controller
+# Model-View-Controller pattern
 
 The Skosmos PHP backend codebase follows the [Model-View-Controller](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) software design pattern. The **Model** module is responsible for managing all data; it handles the Skosmos configuration, the connections to SPARQL endpoints, and the representation of data in a structure that is easy to handle by the View module. The **View** module consists of templates that generate HTML code for browsers and other web clients. The **Controller** module ties together the Model and View; it reacts to user actions, queries the Model for data, passes the data to the View for rendering and returns the result to the user.
 
@@ -21,6 +22,8 @@ The SPARQL submodule consists of two classes, **GenericSparql** and **JenaTextSp
 
 ### Resolver submodule
 
+The Resolver submodule is responsible for connecting to external resolution services such as Wikidata, the Library of Congress id.loc.gov service and any generic Linked Data URI lookup services.
+
 ## View
 
 The View module consists of Twig templates for generating HTML pages. The main template that generates the page structure is called `light.twig`
@@ -37,5 +40,8 @@ A `.htaccess` file (for Apache) is used to rewrite URLs to these entry point scr
 
 # Static resources (CSS, images, JavaScript)
 
+The static resources that are part of the frontend live under the `resources/` directory. In addition, some frontend libraries (e.g. Bootstrap and jQuery) are managed by Composer and stored under the `components` directory.
 
 # Translation files
+
+The translation files store the language-specific strings visible in the UI in the traditional gettext format. They are stored under `resource/translations/`. The `*.po` files contain the strings in a plain text format that is then compiled to the binary `*.mo` format for actual use. See [[Translations]] for some more details.
