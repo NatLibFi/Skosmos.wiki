@@ -1,7 +1,7 @@
 
 # Model-View-Controller
 
-The Skosmos PHP backend codebase follows the [Model-View-Controller software design pattern](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller). The **Model** module is responsible for managing the data; it handles the Skosmos configuration, the connections to SPARQL endpoints, and the representation of data in a structure that is easy to handle by the View module. The **View** module consists of templates that generate HTML code for browsers and other web clients. The **Controller** module ties together the Model and View; it reacts to user actions, queries the Model for data, passes the data to the View for rendering and returns the result to the user.
+The Skosmos PHP backend codebase follows the [Model-View-Controller](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) software design pattern. The **Model** module is responsible for managing all data; it handles the Skosmos configuration, the connections to SPARQL endpoints, and the representation of data in a structure that is easy to handle by the View module. The **View** module consists of templates that generate HTML code for browsers and other web clients. The **Controller** module ties together the Model and View; it reacts to user actions, queries the Model for data, passes the data to the View for rendering and returns the result to the user.
 
 - diagram
 
