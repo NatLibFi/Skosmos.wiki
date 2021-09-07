@@ -48,4 +48,4 @@ The static resources that are part of the frontend live under the `resources/` d
 
 # Translation files
 
-The translation files store the language-specific strings visible in the UI in the traditional gettext format. They are stored under `resource/translations/`. The `*.po` files contain the strings in a plain text format that is then compiled to the binary `*.mo` format for actual use. See [[Translations]] for some more details.
+The translation files store the language-specific strings visible in the UI in the traditional gettext format. They are stored under `resource/translations/`. The `*.po` files contain the strings in a plain text format that is then compiled to the binary `*.mo` format for actual use. See [[Translation]] for some more details.
