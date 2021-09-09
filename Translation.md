@@ -19,7 +19,7 @@ To translate to a new language, you need to:
 4. Once your translation is ready, ask for it to be integrated into Skosmos (open an issue here on GitHub). If you are a developer, you can try it out for yourself like this:
   * download the messages from Transifex using the "download for use" link
   * save the file as resource/translations/skosmos_XX.po where XX is your ISO 639-1 language code
-  * run the trans_script shell script to compile the messages into a `mo` file
+  * run the `compile-translations` shell script to compile the messages into a `mo` file
   * add the new language to `config.ttl` so it gets used
   * make sure that you have the locale for your language installed (check `locale -a` output); if not, you should install it (e.g. "sudo locale-gen xx-XX.utf8")
   * restart Apache (so the gettext cache gets cleared)
@@ -57,6 +57,6 @@ For example if you want to make changes to the Finnish translation of Skosmos th
 
 ## Using the updated translations
 
-After you have made the desired changes to the .po file you will need to run the translation script `trans_script` located in the same folder e.g., in Ubuntu with command `sh trans_script`. The script creates the machine readable .mo files and moves them to the corresponding folders. Finally it restarts the local Apache server so you can see your changes immediately without any cached results.
+After you have made the desired changes to the .po file you will need to run the translation script `compile-translations` (known as `trans_script` in older Skosmos versions) located in the same folder e.g., in Ubuntu with command `sh compile-translations`. The script creates the machine readable .mo files and moves them to the corresponding folders. Finally it restarts the local Apache server so you can see your changes immediately without any cached results.
 
 
