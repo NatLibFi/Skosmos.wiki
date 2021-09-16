@@ -73,7 +73,7 @@ skosmos:showNotationAsProperty | optional | Set to false if you do not want Skos
 skosmos:showPropertyInSearch | optional | Enables you to configure additional concept properties to be shown on the search results page e.g. skos:note, skos:broadMatch etc.
 skosmos:showStatistics | optional | Set to false if you don't want Skosmos to show concept and label counts on the vocabulary home page - for large vocabularies they can be slow. (New in 1.5)
 skosmos:showTopConcepts | optional | Set to true if you want to enable the Hierarchy tab showing top-level concepts on the vocabulary home page.
-skosmos:sortByNotation | optional | When set to true, sort the concepts by their notation codes instead of their labels. Default is false.
+skosmos:sortByNotation | optional | Sort the concepts in the hierarchy display and on the concept page (e.g. narrower and related concepts) by their notation codes instead of their labels. Possible values are "lexical" (lexical sort order, e.g. "10" < "2" < "21") and "natural" (natural sort order, e.g. "2" < "10" < "21"). Setting this to true is interpreted as "lexical". Default is false. (New in 2.12; in earlier versions, only true and false values are supported)
 skosmos:sparqlGraph | optional | Named graph within SPARQL endpoint containing the data for this vocabulary. If not specified, the default graph is used.
 skosmos:useParamPlugin | optional | Enables you to activate a separately configured [plugin](https://github.com/NatLibFi/Skosmos/wiki/Plugins#parameterized-plugins) (New in 2.5)
 skosmos:usePlugin | optional | Activates a [plugin](https://github.com/NatLibFi/Skosmos/wiki/Plugins#vocabulary-specific-plugins) for the vocabulary
