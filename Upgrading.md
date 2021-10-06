@@ -20,6 +20,10 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 2.11 to 2.12
+
+* The default option for showing skos:notation values for a concept is set on. If you wish to keep the previous look, the `skosmos:showNotation` option needs to be set to false in `config.ttl`.
+
 ## From Skosmos 2.10 to 2.11
 
 * Nothing out of ordinary, following normal upgrading procedure is enough.
