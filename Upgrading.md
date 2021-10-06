@@ -22,7 +22,7 @@ The normal upgrade procedure is:
 
 ## From Skosmos 2.11 to 2.12
 
-* The default option for showing skos:notation values for a concept is set on. If you wish to keep the previous look, the `skosmos:showNotation` option needs to be set to false in `config.ttl`.
+* By default, SKOS notations are now shown on the concept page as regular properties. If you wish not to show them, the `skosmos:showNotationAsProperty` option needs to be set to false in `config.ttl`.
 
 ## From Skosmos 2.10 to 2.11
 
