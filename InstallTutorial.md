@@ -1,6 +1,6 @@
-In this tutorial we will install Skosmos on a fresh Ubuntu 18.04 Server machine. The goal is to get Skosmos 2.11 running together with an Apache Jena Fuseki 3.13.1 triple store on the same machine and serving two example vocabularies that are available as SKOS files: [STW Thesaurus](http://zbw.eu/stw/) and [UNESCO Thesaurus](http://skos.um.es/unescothes/).
+In this tutorial we will install Skosmos on a fresh Ubuntu 20.04 Server machine. The goal is to get Skosmos 2.12 running together with an Apache Jena Fuseki 4.2.0 triple store on the same machine and serving two example vocabularies that are available as SKOS files: [STW Thesaurus](http://zbw.eu/stw/) and [UNESCO Thesaurus](http://skos.um.es/unescothes/).
 
-A fresh Ubuntu 18.04.03 Server (amd64) virtual machine with 16GB RAM was created for this purpose, with up to date system packages. None of the package sets (LAMP server etc) were installed during the OS install. Instead we will install the necessary packages in the steps below.
+A fresh Ubuntu 20.04.03 Server (amd64) virtual machine with 8GB RAM and a 20GB virtual hard disk (VDI) was created for this purpose, with up to date system packages. None of the package sets (LAMP server etc) were installed during the OS install. Instead we will install the necessary packages in the steps below.
 
 # SSH access to virtual host
 
@@ -16,35 +16,35 @@ After these operations I can ssh in to the virtual machine from my host using `s
 
 # Install Apache Jena Fuseki
 
-## Install Java 8
+## Install Java 11
 
-First we will need a Java 8 environment (JRE is enough for Fuseki but you can also use a JDK).
+First we will need a Java 11 environment (JRE is enough for Fuseki but you can also use a JDK).
 
 ```sh
 $ sudo apt update
-$ sudo apt install openjdk-8-jre-headless
+$ sudo apt install default-jre-headless
 ```
 
-This will install a bunch of packages and take a while. Verify that Java is installed by running `java -version`. It should return information about the Java environment. Check that it's Java 8 i.e. version 1.8. 
-If you get another version such as 1.7.0, it means you still have an older Java installed. Either remove the older Java packages, or set the Java 8 as the default version:
+This will install a bunch of packages and take a while. Verify that Java is installed by running `java -version`. It should return information about the Java environment. Check that it's Java 11 i.e. version 11.0.something.
+If you get another version such as 1.8.0, it means you still have an older Java installed. Either remove the older Java packages, or set the Java 11 as the default version:
 
 ```sh
 # show the available Java versions
 $ sudo update-java-alternatives -l
 # set the version to use
-$ sudo update-java-alternatives --set java-1.8.0-openjdk-amd64
+$ sudo update-java-alternatives --set java-1.11.0-openjdk-amd64
 ```
 
 ## Install Fuseki
 
-Fuseki is distributed in a tar.gz archive containing everything. We will download it from https://jena.apache.org/download/ to the user home directory and unpack it under `/opt`. We will also create a symbolic link (simply called `/opt/fuseki`) to the current version, which will make it easier to upgrade Fuseki in the future by simply changing the symlink to point to the new version.
+Fuseki is distributed in a tar.gz archive containing everything. We will download it from apache.org to the user home directory and unpack it under `/opt`. We will also create a symbolic link (simply called `/opt/fuseki`) to the current version, which will make it easier to upgrade Fuseki in the future by simply changing the symlink to point to the new version.
 
 ```sh
 $ cd
-$ wget http://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-3.13.1.tar.gz
+$ wget https://dlcdn.apache.org/jena/binaries/apache-jena-fuseki-4.2.0.tar.gz
 $ cd /opt
-$ sudo tar xzf ~/apache-jena-fuseki-3.13.1.tar.gz
-$ sudo ln -s apache-jena-fuseki-3.13.1 fuseki
+$ sudo tar xzf ~/apache-jena-fuseki-4.2.0.tar.gz
+$ sudo ln -s apache-jena-fuseki-4.2.0 fuseki
 ```
 Now check that Fuseki starts up:
 
@@ -111,7 +111,7 @@ Description=Fuseki
 [Service]
 Environment=FUSEKI_HOME=/opt/fuseki
 Environment=FUSEKI_BASE=/etc/fuseki
-Environment=JVM_ARGS=-Xmx6G
+Environment=JVM_ARGS=-Xmx4G
 User=fuseki
 ExecStart=/opt/fuseki/fuseki-server
 Restart=on-failure
@@ -120,7 +120,7 @@ RestartSec=15
 WantedBy=multi-user.target
 ```
 
-The JVM_ARGS line with -Xmx parameter sets the maximum amount of memory to consume in the Java Virtual Machine and eventually, Fuseki. The default is often too low. This depends on the amount of data you have, how you load it, and what else the server is doing, but generally, giving Fuseki around half the available RAM seems to be a good starting point. Here we have set it to 6GB. STW Thesaurus and UNESCO Thesaurus are quite small so we could get by with the default amount in this case.
+The JVM_ARGS line with -Xmx parameter sets the maximum amount of memory to consume in the Java Virtual Machine and eventually, Fuseki. The default is often too low. This depends on the amount of data you have, how you load it, and what else the server is doing, but generally, giving Fuseki around half the available RAM seems to be a good starting point. Here we have set it to 4GB. STW Thesaurus and UNESCO Thesaurus are quite small so we could get by with the default amount in this case.
 
 ### Check that Fuseki starts up using the systemd script
 
@@ -163,7 +163,7 @@ This creates Jena TDB2 database under the directory `/var/lib/fuseki/databases/s
 
 ### B. Creating the database from the command line
 
-Fuseki2 has an [administrative protocol](https://jena.apache.org/documentation/fuseki2/fuseki-server-protocol.html) that we can use to create the dataset using e.g. the `curl` command line tool:
+Fuseki2 has an [administration protocol](https://jena.apache.org/documentation/fuseki2/fuseki-server-protocol.html) that we can use to create the dataset using e.g. the `curl` command line tool:
 
 ```sh
 curl --data "dbName=skosmos&dbType=tdb2" http://localhost:3030/$/datasets
@@ -298,7 +298,7 @@ To be sure that the uploads went well, you can open the "info" tab and click on 
 
 ### B. Loading data using the command line 
 
-Instead of the web interface, we can use the command line tool `s-put` that comes with Fuseki to load data. However, this tool requires a Ruby interpreter, so you may  need to install it first:
+Instead of the web interface, we can use the command line tool `s-put` that comes with Fuseki to load data. However, this tool requires a Ruby interpreter, so you may need to install it first:
 
 ```
 sudo apt install ruby
@@ -320,15 +320,14 @@ Congratulations, now your database is ready!
 ## Install Apache and PHP
 Start by installing Apache and PHP7.
 ```sh
-$ sudo apt install apache2 libapache2-mod-php7.2
-$ sudo apt install php7.2 php7.2-xsl php7.2-intl php7.2-mbstring 
+$ sudo apt install apache2 libapache2-mod-php7.4 php7.4 php7.4-xsl php7.4-intl php7.4-mbstring
 ```
 After this you should verify that Apache is running by pointing your web browser at http://localhost/. It should show the Apache default page. If not, one should be able to start it with `sudo service apache2 start` and to set it to start at boot with `sudo systemctl enable apache2`. In case you are using Windows Subsystem for Linux (WSL), you may get `Protocol not available: AH00076: Failed to enable APR_TCP_DEFER_ACCEPT` warning that may render http://localhost/ non-functional. To fix this warning, prepend `/etc/apache2/apache2.conf` with `AcceptFilter http none` and restart Apache. 
  
 Additionally, before continuing, set (if not already set) the timezone declaration for php:
-Open `/etc/php/7.2/cli/conf.d/timezone.ini` and add a line like `date.timezone=$YOUR_TIMEZONE` e.g., `date.timezone="Europe/Helsinki"` to the file. Remember to save the file. Now, you will have to restart the apache server for this setting to kick off.
+Open `/etc/php/7.4/apache2/conf.d/timezone.ini` and add a line like `date.timezone=$YOUR_TIMEZONE` e.g., `date.timezone="Europe/Helsinki"` to the file. Remember to save the file. Now, you will have to restart the apache server for this setting to take effect.
 
-Note that if you are running Fuseki within a VirtualBox VM and want to use the browser from the host machine, a port forwarding rule needs to be added to the VirtualBox settings (Network -> Port Forwarding...). The rule is: Name="apache", Protocol="TCP", Host Port="8000", Guest Port="80", other fields can be left blank. Confirm with OK. This can be done also while the VM is running. Then you can open http://localhost:8000/ from the browser on the host machine.
+Note that if you are running Apache within a VirtualBox VM and want to use the browser from the host machine, a port forwarding rule needs to be added to the VirtualBox settings (Network -> Port Forwarding...). The rule is: Name="apache", Protocol="TCP", Host Port="8000", Guest Port="80", other fields can be left blank. Confirm with OK. This can be done also while the VM is running. Then you can open http://localhost:8000/ from the browser on the host machine.
 
 ## Configure Apache for Skosmos
 
@@ -364,11 +363,11 @@ Start by cloning the Skosmos repository to wherever you want. To be able to do t
 $ sudo apt install git
 ```
 
-Then we can clone the Skosmos 2.11 code from GitHub:
+Then we can clone the Skosmos 2.12 code from GitHub:
 
 ```sh
 $ cd $PATH_TO_LOCAL_INSTALLATION_DIRECTORY
-$ git clone -b v2.11-maintenance https://github.com/NatLibFi/Skosmos.git
+$ git clone -b v2.12-maintenance https://github.com/NatLibFi/Skosmos.git
 ```
 After git has finished cloning the repository enter it and download and install Composer for managing the library dependencies.
 
