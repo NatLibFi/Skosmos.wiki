@@ -22,7 +22,7 @@ The normal upgrade procedure is:
 
 ## From Skosmos 2.12 to 2.13
 
-* You can now do theming in Skosmos by overriding CSS custom properties ("CSS variables") that define the colors used in the user interface. Take a look at the colors defined at the top of the [styles.css](https://github.com/NatLibFi/Skosmos/blob/master/resource/css/styles.css) file.
+* You can now do theming in Skosmos by overriding CSS custom properties ("CSS variables") that define the colors used in the user interface. Take a look at the colors defined at the top of the [styles.css](https://github.com/NatLibFi/Skosmos/blob/master/resource/css/styles.css) file and PR #1226 where this feature was implemented.
 
 ## From Skosmos 2.11 to 2.12
 
