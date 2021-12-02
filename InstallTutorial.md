@@ -40,7 +40,7 @@ $ sudo update-java-alternatives --set java-1.11.0-openjdk-amd64
 Fuseki is distributed in a tar.gz archive containing everything. We will download it from apache.org to the user home directory and unpack it under `/opt`. We will also create a symbolic link (simply called `/opt/fuseki`) to the current version, which will make it easier to upgrade Fuseki in the future by simply changing the symlink to point to the new version.
 
 ```sh
-$ cd
+$ cd ~
 $ wget https://dlcdn.apache.org/jena/binaries/apache-jena-fuseki-4.2.0.tar.gz
 $ cd /opt
 $ sudo tar xzf ~/apache-jena-fuseki-4.2.0.tar.gz
