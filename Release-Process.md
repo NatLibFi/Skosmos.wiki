@@ -3,19 +3,19 @@ Steps to perform around a release:
 1. Make sure everything is done on the master branch, all issues for the current milestone are closed, performance has not regressed, all issues and PRs that have been closed during the development phase have been tagged with the release milestone, documentation is up to date etc. so we are ready for release
 2. In your own Skosmos git repo, make sure you are up to date and on the master branch: `git checkout master && git pull`
 3. Make sure package dependencies are up to date and installable without any breakage: `php composer.phar self-update && php composer.phar update`
-4. Create a new maintenance branch and switch to it: `git checkout -b v2.6-maintenance && git push origin v2.6-maintenance`
-6. Test that the maintenance branch works in staging (log on to finto-web-kk, cd to /var/www/staging.finto.fi): `git pull && git checkout v2.6-maintenance && php composer.phar self-update && php composer.phar update && apachectl restart` and go to staging.finto.fi to see that the new release of Skosmos is running okay
-7. Commit additional patches to the maintenance branch if necessary
-8. Update the [[Upgrading]] page and check other wiki documentation possibly affected by the release, e.g. [[InstallTutorial]]
-9. When everything is fine, make a release from the maintenance branch using the [GitHub Releases](https://github.com/NatLibFi/Skosmos/releases) UI: Tag version "v2.x", target branch is the v2.x-maintenance branch you just created, the title is "Skosmos 2.x", enter the release notes, and press Publish
-10. Announce the release on [skosmos-users](https://groups.google.com/forum/#!forum/skosmos-users): copy the text from the GitHub release page into a new post
-11. Upgrade the production install (finto.fi) to the new release, using the same process as for staging in step 5: log on to finto-web-kk, cd to /var/www/finto.fi (make sure to also migrate new configuration directives, custom CSS changes, headers and footers etc.). Do not checkout to the master branch!
-12. At your own dev environment: Switch your working directory back to the master branch: `git checkout master`
-13. At your own dev environment: Create an empty commit to detach master from the maintenance branch: `git commit --allow-empty -m "mark the start of 2.6 development"`
-14. Push the commit to GitHub: `git push`
-15. Add a tag to mark the beginning of a new development cycle: `git tag -a v2.6-dev`
-16. Push the new tag to GitHub: `git push --tags`
-17. Adjust milestones: mark the completed milestone as closed and create a new one for the next cycle
+4. Create a new maintenance branch and switch to it: `git checkout -b v2.14-maintenance && git push origin v2.14-maintenance`
+5. Test that the maintenance branch works in staging (log on to finto-web-kk, cd to /var/www/staging.finto.fi): `git pull && git checkout v2.14-maintenance && php composer.phar self-update && php composer.phar update && apachectl restart` and go to staging.finto.fi to see that the new release of Skosmos is running okay
+6. Commit additional patches to the maintenance branch if necessary
+7. Update the [[Upgrading]] page and check other wiki documentation possibly affected by the release, e.g. [[InstallTutorial]]
+8. When everything is fine, make a release from the maintenance branch using the [GitHub Releases](https://github.com/NatLibFi/Skosmos/releases) UI: Tag version "v2.x", target branch is the v2.x-maintenance branch you just created, the title is "Skosmos 2.x", enter the release notes, and press Publish
+9. Announce the release on [skosmos-users](https://groups.google.com/forum/#!forum/skosmos-users): copy the text from the GitHub release page into a new post
+10. Upgrade the production install (finto.fi) to the new release, using the same process as for staging in step 5: log on to finto-web-kk, cd to /var/www/finto.fi (make sure to also migrate new configuration directives, custom CSS changes, headers and footers etc.). Do not checkout to the master branch!
+11. At your own dev environment: Switch your working directory back to the master branch: `git checkout master`
+12. At your own dev environment: Create an empty commit to detach master from the maintenance branch: `git commit --allow-empty -m "mark the start of 2.15 development"`
+13. Push the commit to GitHub: `git push`
+14. Add a tag to mark the beginning of a new development cycle: `git tag v2.15-dev`
+15. Push the new tag to GitHub: `git push --tags`
+16. Adjust milestones: mark the completed milestone as closed and create a new one for the next cycle
 
 # Backporting fixes to the maintenance branch
 
