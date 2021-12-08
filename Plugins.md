@@ -108,9 +108,9 @@ The third way to activate plugins is to use the `skosmos:useParamPlugin` propert
 
 This way it is possible to pass parameters to a plugin. The plugin is identified by `skosmos:usePlugin` determined for the `:messageWidget` resource. Each parameter is identified by `schema:propertyID`. It is up to the plugin to interperet these parameters. An example of this can be seen [here](https://github.com/NatLibFi/Skosmos-widget-message).
 
-### Plugin order
+### Plugin list
 
-The fourth way to activate plugins is `skosmos:vocabularyPlugins` property, which also defines the order in which the plugins are initialized. `skosmos:vocabularyPlugins` has a list of names of global and vocabulary specific plugins or references to plugin resources e. g. parameterized plugins.
+The fourth way to activate plugins is `skosmos:vocabularyPlugins` property. `skosmos:vocabularyPlugins` can have a list of names of global and vocabulary specific plugins or references to plugin resources e. g. parameterized plugins.
 
 ```turtle
 :ysa a skosmos:Vocabulary, void:Dataset ;
@@ -125,7 +125,7 @@ The fourth way to activate plugins is `skosmos:vocabularyPlugins` property, whic
 :messageWidget  a skosmos:ParameterizedPlugin ;
 ```
 
-If a plugin name or resource is listed in `skosmos:vocabularyPlugins`, `skosmos:usePlugin` is not needed in configuration. If `skosmos:usePlugin` property is used however, the plugins defined with it are executed unordered after plugins defined with `skosmos:vocabularyPlugins`.
+If a vocabulary-specific plugin name or resource is listed in `skosmos:vocabularyPlugins`, `skosmos:usePlugin` is not needed in configuration. `skosmos:vocabularyPlugins` could be used to order the execution and rendering of vocabulary-specific and global plugins in future (see issue [#1148](https://github.com/NatLibFi/Skosmos/issues/1148)).
 
 ## Backup and Log monitoring
 
