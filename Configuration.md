@@ -85,7 +85,7 @@ skosmos:externalProperty | optional | A property URI or an array of property URI
 skosmos:hierarchyProperty | optional | A property URI or an array of property URIs used for visualizing concept hierarchies |  |
 skosmos:indexShowClass | optional | A property URI or an array of property URIs used to show in the alphabetical index and in the label statistics for the vocabulary page |  |
 skosmos:propertyLabelOverride | optional | Option for overriding the header labels displayed for concept properties in Skosmos concept info page. The object value is a blankNodePropertyList in the following format: `[ skosmos:property <property uri to be overridden> ; rdfs:label "Label override for this property"@UiLang ; rdfs:comment "New tooltip text"@UiLang ]` Can be used for overriding either the header label, or the tooltip text, or both. (New in 2.13) |  |
-skosmos:sparqlDialect | optional | 'JenaText' or 'Generic' implementation used in the fuseki sparql endpoint |  |
+skosmos:sparqlDialect | optional | 'JenaText' or 'Generic' implementation used in the fuseki sparql endpoint | `Generic` |
 skosmos:useModifiedDate | optional | Boolean whether to use Last-Modified header information and send HTTP 304 responses for the browser for subsequent requests |  |
 
 In addition to vocabularies, the `config.ttl` file also contains a classification for the vocabularies expressed as SKOS. The categorization is used to group the vocabularies shown in the front page. Currently, only a flat list of categories is supported. Each category should be a skos:Concept and should have a `skos:prefLabel` property in all the UI languages configued for Skosmos.
