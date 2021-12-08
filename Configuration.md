@@ -45,8 +45,8 @@ Each vocabulary is expressed as a skosmos:Vocabulary instance (subclass of void:
 
 | Property | Required? | Description | Default value if not set |
 | -------- | --------- | ----------- | ------------------------ |
-dc:subject | required | Category of vocabulary (see below) | (unset) a vocabulary not shown in the vocabulary list on the front page and the title of the vocabulary not shown in the header bar of the vocabulary |
-dc:title | required | Title of vocabulary (in different languages) | false |
+dc:subject | required | Category of vocabulary (see below) | (unset) a vocabulary not shown in the vocabulary list on the front page |
+dc:title | required | Title of vocabulary (in different languages) | (unset) a vocabulary not shown in the vocabulary list on the front page and the title of the vocabulary not shown in the header bar of the vocabulary |
 skosmos:language | required | Language(s) that the vocabulary supports. |  |
 void:sparqlEndpoint | required | URI of the SPARQL endpoint containing this vocabulary |  |
 void:uriSpace | required | The URI namespace for vocabulary objects. |  |
