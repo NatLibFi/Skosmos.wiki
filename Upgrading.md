@@ -23,7 +23,7 @@ The normal upgrade procedure is:
 ## From Skosmos 2.12 to 2.13
 
 * You can now do theming in Skosmos by overriding CSS custom properties ("CSS variables") that define the colors used in the user interface. Take a look at the colors defined at the top of the [styles.css](https://github.com/NatLibFi/Skosmos/blob/master/resource/css/styles.css) file and PR #1226 where this feature was implemented.
-* If your vocabulary uses dct:modified timestamps and uses deprecated concepts, it is now possible to configure these separetely with properties `skosmos:showChangeList "true"` and `skosmos:showDeprecatedChanges "true"`. The former generates a tab in the vocabulary sidebar with a list of latest concepts. The latter shows also deprecated concepts in this list, with a redirect to the replacing concept if such is present in the same vocabulary. The option of showing the deprecated concepts will double the loading time of the change list tab.
+* If your vocabulary uses dct:modified timestamps and uses deprecated concepts, it is now possible to configure these separately with properties `skosmos:showChangeList "true"` and `skosmos:showDeprecatedChanges "true"`. The former generates a tab in the vocabulary sidebar with a list of latest concepts. The latter shows also deprecated concepts in this list, with a redirect to the replacing concept if such is present in the same vocabulary. The option of showing the deprecated concepts will double the loading time of the change list tab.
 
 ## From Skosmos 2.11 to 2.12
 
