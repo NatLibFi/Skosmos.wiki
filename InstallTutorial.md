@@ -1,4 +1,4 @@
-In this tutorial we will install Skosmos on a fresh Ubuntu 20.04 Server machine. The goal is to get Skosmos 2.12 running together with an Apache Jena Fuseki 4.2.0 triple store on the same machine and serving two example vocabularies that are available as SKOS files: [STW Thesaurus](http://zbw.eu/stw/) and [UNESCO Thesaurus](http://skos.um.es/unescothes/).
+In this tutorial we will install Skosmos on a fresh Ubuntu 20.04 Server machine. The goal is to get Skosmos 2.13 running together with an Apache Jena Fuseki 4.2.0 triple store on the same machine and serving two example vocabularies that are available as SKOS files: [STW Thesaurus](http://zbw.eu/stw/) and [UNESCO Thesaurus](http://skos.um.es/unescothes/).
 
 A fresh Ubuntu 20.04.03 Server (amd64) virtual machine with 8GB RAM and a 20GB virtual hard disk (VDI) was created for this purpose, with up to date system packages. None of the package sets (LAMP server etc) were installed during the OS install. Instead we will install the necessary packages in the steps below.
 
@@ -371,10 +371,10 @@ To be able to clone Skosmos we'll also need to install the git client:
 $ sudo apt install git
 ```
 
-Then we can clone the Skosmos 2.12 code from GitHub into `/srv/Skosmos`:
+Then we can clone the Skosmos 2.13 code from GitHub into `/srv/Skosmos`:
 
 ```sh
-$ git clone -b v2.12-maintenance https://github.com/NatLibFi/Skosmos.git /srv/Skosmos
+$ git clone -b v2.13-maintenance https://github.com/NatLibFi/Skosmos.git /srv/Skosmos
 ```
 After git has finished cloning the repository enter it and download and install Composer for managing the library dependencies.
 
