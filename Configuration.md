@@ -60,7 +60,7 @@ skosmos:feedbackRecipient | optional | If you want to direct the vocabulary spec
 skosmos:fullAlphabeticalIndex | optional | If the vocabulary is relatively small (eg. 100 concepts) you can show the alphabetical index with all the concepts instead of showing only the concepts of one letter at a time. | false |
 skosmos:groupClass | optional | Class of resources to display as concept groups. Typical values are skos:Collection or isothes:ConceptGroup. | null |
 skosmos:hasMultiLingualProperty | optional | Property to be displayed with all language labels available. Typical values are skos:scopeNote and skos:definition. (New in 1.2) | false |
-skosmos:loadExternalResources | optional | Set to false if you do not want Skosmos to query the mapping concept URIs for labels if they haven't been found at the configured SPARQL endpoint. (New in 0.7) |  |
+skosmos:loadExternalResources | optional | Set to false if you do not want Skosmos to query the mapping concept URIs for labels if they haven't been found at the configured SPARQL endpoint. (New in 0.7) | true |
 skosmos:mainConceptScheme | optional | URI of the main skos:ConceptScheme instance of this vocabulary. Should be specified if the vocabulary contains multiple skos:ConceptScheme instances. |  |
 skosmos:marcSourceCode | optional | Enables you to set the MARC source code(s) for each language e.g. "yso/fin"@fi or "ysa" (New in 2.2) |  |
 skosmos:propertyOrder | optional | Set the order of properties on the concept and search result pages. See [[Setting the property order]] for details. (New in 2.7) |  |
