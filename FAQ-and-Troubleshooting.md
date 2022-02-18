@@ -26,6 +26,19 @@ See [[Translation]]
 
 It's a play-on-words, a combination of SKOS and "cosmos" (space), because it's a software for exploring conceptual spaces.
 
+## I have custom RDF properties in my SKOS data. How can I make Skosmos show them?
+
+Skosmos needs a human-readable label for properties. For SKOS properties like `skos:broader` and `skos:altLabel` as well as commonly used vocabularies such as Dublin Core, these labels are defined in the [[Translation]] files. 
+
+If you have special non-SKOS properties in your data, you need to include the labels for them in the vocabulary data. This is done using the `rdfs:label` property and the value(s) should be literals with a language code, corresponding to the UI languages you are using. This is an example for how to define an English language label for the Darwin Core property `dwc:scientificName`:
+
+```
+dwc:scientificName a rdfs:Property;
+    rdfs:label "scientific name"@en .
+```
+
+Often it is enough to simply include the ontology defining the properties into your vocabulary data. See [[Data model]] for more details on which properties Skosmos supports without any additional configuration or label properties.
+
 ## Why is the URI on the concept page not a link?
 
 The URI is intended for display and for copying and pasting to some other system. A click will select the whole URI, then you can use Ctrl-C to copy it.
