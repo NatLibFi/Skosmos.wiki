@@ -39,6 +39,10 @@ dwc:scientificName a rdfs:Property;
 
 Often it is enough to simply include the ontology defining the properties into your vocabulary data. See [[Data model]] for more details on which properties Skosmos supports without any additional configuration or label properties.
 
+## Does Skosmos support SKOS XL?
+
+Yes, partly. Skosmos can show additional information about labels, expressed using SKOS XL, in a tooltip. But you still need to include SKOS Core label properties (`skos:prefLabel`, `skos:altLabel`, `skos:hiddenLabel`). So if you only have SKOS XL labels in your data, you will need to "dumb down" the labels to SKOS Core as well.
+
 ## Why is the URI on the concept page not a link?
 
 The URI is intended for display and for copying and pasting to some other system. A click will select the whole URI, then you can use Ctrl-C to copy it.
