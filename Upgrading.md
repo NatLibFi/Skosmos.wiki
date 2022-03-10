@@ -24,6 +24,7 @@ The normal upgrade procedure is:
 
 * There have been changes to the configuration of [[Plugins]]. In particular, the order in which plugins are configured determines the order of plugin initialization and order of callbacks.
 * Skosmos has been tested to work with Fuseki 4.4.0 and unit tests are now using that version. We recommend upgrading Fuseki to a recent release, in which the log4j security issues have been addressed.
+* It is now possible to run Skosmos with PHP 8.0 as well as older versions 7.2, 7.3 and 7.4.
 
 ## From Skosmos 2.12 to 2.13
 
