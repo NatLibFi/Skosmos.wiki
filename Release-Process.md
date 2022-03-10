@@ -1,6 +1,6 @@
 Steps to perform around a release:
 
-1. Make sure everything is done on the master branch, all issues for the current milestone are closed, performance has not regressed, all issues and PRs that have been closed during the development phase have been tagged with the release milestone, documentation is up to date etc. so we are ready for release
+1. Make sure everything is done on the master branch, all issues for the current milestone are closed, performance has not regressed, all issues and PRs that have been closed during the development phase have been tagged with the release milestone, there are no closed issues or PRs in the Next Tasks milestone, documentation is up to date etc. so we are ready for release
 2. In your own Skosmos git repo, make sure you are up to date and on the master branch: `git checkout master && git pull`
 3. Make sure package dependencies are up to date and installable without any breakage: `php composer.phar self-update && php composer.phar update`
 4. Create a new maintenance branch and switch to it: `git checkout -b v2.14-maintenance && git push origin v2.14-maintenance`
