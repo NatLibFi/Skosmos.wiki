@@ -20,6 +20,11 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 2.13 to 2.14
+
+* There have been changes to the configuration of [[Plugins]]. In particular, the order in which plugins are configured determines the order of plugin initialization and order of callbacks.
+* Skosmos has been tested to work with Fuseki 4.4.0 and unit tests are now using that version. We recommend upgrading Fuseki to a recent release, in which the log4j security issues have been addressed.
+
 ## From Skosmos 2.12 to 2.13
 
 * You can now do theming in Skosmos by overriding CSS custom properties ("CSS variables") that define the colors used in the user interface. Take a look at the colors defined at the top of the [styles.css](https://github.com/NatLibFi/Skosmos/blob/master/resource/css/styles.css) file and PR #1226 where this feature was implemented.
