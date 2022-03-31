@@ -50,8 +50,7 @@ dc:title | required | Title of vocabulary (in different languages) | (unset) a v
 skosmos:language | required | Language(s) that the vocabulary supports. | (array) as default returns default language of the vocabulary (skosmos:defaultLanguage) |
 void:sparqlEndpoint | required | URI of the SPARQL endpoint containing this vocabulary | null |
 void:uriSpace | required | The URI namespace for vocabulary objects. | null |
-skosmos:alphabeticalListQualifier | optional | Enables you to prepend preferred labels in alphabetical listing with qualifier | null |
-valuesdetermined by the qualifier, e.g., skos:notation or skos:broader. Useful in classification systems. Note that qualifiers with single values are supported as you will get duplicate rows otherwise. (New in 2.4) |  |
+skosmos:alphabeticalListQualifier | optional | Enables you to prepend preferred labels in alphabetical listing with qualifier values determined by the qualifier, e.g., skos:notation or skos:broader. Useful in classification systems. Note that qualifiers with single values are supported as you will get duplicate rows otherwise. (New in 2.4)| null |
 skosmos:arrayClass | optional | Class of resources to display as arrays (subdivisions) of sibling concepts. Typical values are skos:Collection or isothes:ThesaurusArray. | null |
 skosmos:defaultLanguage | optional | Default language of the vocabulary. If the vocabulary supports multiple languages, this property is required. | false (if false, it returns a language from the skosmos:language property). Either skosmos:defaultLanguage or skosmos:language property must be set |
 skosmos:explicitLanguageTags | optional | Set to true if you want Skosmos to always show language tags next to concept labels, even if they are in the current UI language. (New in 0.7) | false |
