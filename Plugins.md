@@ -119,7 +119,7 @@ The fourth way to activate plugins is `skosmos:vocabularyPlugins` property. `sko
         "YSA - General Finnish thesaurus"@en ;
     # ...
     void:sparqlEndpoint <http://api.dev.finto.fi/sparql> ;
-    skosmos:vocabularyPlugins ("plugin2", :messageWidget, "plugin1) ;
+    skosmos:vocabularyPlugins ( "plugin2" :messageWidget "plugin1" ) ;
     skosmos:sparqlGraph <http://www.yso.fi/onto/ysa/>
 
 :messageWidget  a skosmos:ParameterizedPlugin ;
