@@ -8,3 +8,9 @@ In both cases the configuration mirrors the setup used in the [[InstallTutorial]
 See the `README.md` and other files in the [./dockerfiles/](https://github.com/NatLibFi/Skosmos/tree/master/dockerfiles) directory of Skosmos for more about using Skosmos with Fuseki in Docker.
 
 This page had more information about Skosmos under Docker before, but that information is mostly outdated because of improvements made in Skosmos 2.10. If you like you can still consult the [previous version](https://github.com/NatLibFi/Skosmos/wiki/Install-Skosmos-with-Fuseki-in-Docker/f7eabdf28f62d4a77774dd2e03385a6aab39216c) for reference.
+
+## Troubleshooting
+
+1. Check the logs when running `docker compose` or `docker build`. Anything like error messages, or containers exiting instead of running may indicate the problem.
+2. If you are using `docker compose`, it is a good idea to run `docker compose ps` after starting your services, to confirm everything is running as expected.
+3. Check `docker stats` to see if your CPU or memory are limiting the images, also check `htop` in case of performance issues.
