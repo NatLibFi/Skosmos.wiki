@@ -49,7 +49,7 @@ dc:subject | optional | Category of vocabulary (see below) | If not set, the voc
 dc:title | required | Title of vocabulary (in different languages) | (unset) |
 skosmos:language | required | Language(s) that the vocabulary supports. | (array) |
 void:sparqlEndpoint | optional | URI of the SPARQL endpoint containing this vocabulary | If not set, the global default SPARQL endpoint will be used. |
-void:uriSpace | required | The URI namespace for vocabulary objects. | null |
+void:uriSpace | required | The URI namespace for vocabulary objects. | (unset) |
 skosmos:alphabeticalListQualifier | optional | Enables you to prepend preferred labels in alphabetical listing with qualifier values determined by the qualifier, e.g., `skos:notation` or `skos:broader`. Useful in classification systems. Note that qualifiers with single values are supported as you will get duplicate rows otherwise. (New in 2.4)| (unset) |
 skosmos:arrayClass | optional | Class of resources to display as arrays (subdivisions) of sibling concepts. Typical values are skos:Collection or isothes:ThesaurusArray. | (unset) |
 skosmos:defaultLanguage | optional | Default language of the vocabulary. If the vocabulary supports multiple languages, this property is required. | If not set, the default language is the same as the value of `skosmos:language`. |
