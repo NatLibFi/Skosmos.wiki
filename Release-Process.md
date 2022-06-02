@@ -6,7 +6,7 @@ Steps to perform around a release:
 1. Create a new maintenance branch and switch to it: `git checkout -b v2.15-maintenance && git push origin v2.15-maintenance`
 1. Test that the maintenance branch works in staging (log on to finto-web-kk, cd to /var/www/staging.finto.fi): `git pull && git checkout v2.15-maintenance && php composer.phar self-update && php composer.phar update && apachectl restart` and go to staging.finto.fi to see that the new release of Skosmos is running okay
 1. Commit additional patches to the maintenance branch if necessary
-1. Update the Skosmos version number in `composer.json` to match the upcoming release (i.e. remove the `-dev` prefix) and commit this to the maintenance branch
+1. Update the Skosmos version number in `composer.json` to match the upcoming release (i.e. remove the `-dev` suffix) and commit this to the maintenance branch
 1. Update the [[Upgrading]] page and check other wiki documentation possibly affected by the release, e.g. [[InstallTutorial]]
 1. When everything is fine, make a release from the maintenance branch using the [GitHub Releases](https://github.com/NatLibFi/Skosmos/releases) UI: Tag version "v2.15", target branch is the v2.15-maintenance branch you just created, the title is "Skosmos 2.15", enter the release notes, and press Publish
 1. Announce the release on [skosmos-users](https://groups.google.com/forum/#!forum/skosmos-users): copy the text from the GitHub release page into a new post
