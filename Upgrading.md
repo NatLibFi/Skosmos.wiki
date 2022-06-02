@@ -20,6 +20,11 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 2.14 to 2.15
+
+* This release upgrades Bootstrap from version 3 to version 5. There are a lot of changes to HTML templates and CSS rules. Customized Skosmos instances will have to be adjusted accordingly.
+* This release drops support for PHP 7.2. The code in this release should still work on PHP 7.2 but we cannot offer any guarantees going forward.
+
 ## From Skosmos 2.13 to 2.14
 
 * There have been changes to the configuration of [[Plugins]]. In particular, the order in which plugins are configured determines the order of plugin initialization and order of callbacks.
