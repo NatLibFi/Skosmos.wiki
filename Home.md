@@ -33,6 +33,7 @@ Skosmos is a web-based tool providing services for accessing controlled vocabula
 * [[Roadmap]]
 * [[Branches and Tags]]
 * [[Release Process]]
+* [Contributing](https://github.com/NatLibFi/Skosmos/blob/master/CONTRIBUTING.md) to the development of Skosmos
 * [[Translation]] - how to translate Skosmos to your own language or fix existing translations
 * [[Unit and integration tests]] - how to run the test suite
 * [[Continuous Integration services]]
