@@ -2,6 +2,20 @@ Skosmos is developed using an agile process, which means that plans for future r
 
 This page lists a number of high level goals. Actual development items are represented as GitHub issues and their development is planned and tracked through sprint-specific GitHub Project boards.
 
+# Roadmap for 2022
+
+**Sprint 1/4 (spring 2022) development focus:**
+* Loose ends and bug fixes
+
+**Sprint 2/4 (spring 2022) development focus:**
+* Misc updates and bug fixes
+
+**Sprint 3/4 (autumn 2022) development focus:**
+* Frontend updates (significant upgrade to Bootstrap 5 and minor updates to third-party JS libraries)
+
+**Sprint 4/4 (autumn 2022) development focus:**
+*[Finto.fi server update]
+
 # Roadmap for 2021
 
 **Sprint 1/4 (spring 2021) development focus:**
