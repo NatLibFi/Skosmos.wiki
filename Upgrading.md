@@ -7,7 +7,7 @@ The normal upgrade procedure is:
 * make a backup of your current installation, especially config.ttl (or config.inc and vocabularies.ttl for <2.0)
 * upgrade your code to the new version, either:
   * download a new version and replace the files, or
-  * switch to the new version branch using e.g. `git checkout v2.13-maintenance`
+  * switch to the new version branch using e.g. `git checkout v2.16-maintenance`
 * migrate (copy) config.ttl to your new installation if necessary, or create a new one (see [[Configuration]])
 * update Composer just in case: `php composer.phar self-update`
 * update dependencies: `php composer.phar update --no-dev`
@@ -19,6 +19,10 @@ The normal upgrade procedure is:
 * see version-specific notes below for more
 
 # Version specific notes
+
+## From Skosmos 2.15 to 2.16
+
+* There are some CSS changes as well as a major upgrade of the jQuery library. Any CSS customizations and JavaScript plugins/widgets may need to be updated.
 
 ## From Skosmos 2.14 to 2.15
 
