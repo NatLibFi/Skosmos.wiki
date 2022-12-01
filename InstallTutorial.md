@@ -1,6 +1,4 @@
-In this tutorial we will install Skosmos on a fresh Ubuntu 20.04 Server machine. The goal is to get Skosmos 2.16 running together with an Apache Jena Fuseki 4.2.0 triple store on the same machine and serving two example vocabularies that are available as SKOS files: [STW Thesaurus](http://zbw.eu/stw/) and [UNESCO Thesaurus](http://skos.um.es/unescothes/).
-
-A fresh Ubuntu 20.04.03 Server (amd64) virtual machine with 8GB RAM and a 20GB virtual hard disk (VDI) was created for this purpose, with up to date system packages. None of the package sets (LAMP server etc) were installed during the OS install. Instead we will install the necessary packages in the steps below.
+In this tutorial we will install Skosmos on a Ubuntu or Rocky Linux Server machine. The goal is to get Skosmos 2.16 running together with an Apache Jena Fuseki 4.6.1 triple store on the same machine and serving two example vocabularies that are available as SKOS files: [STW Thesaurus](http://zbw.eu/stw/) and [UNESCO Thesaurus](http://skos.um.es/unescothes/).
 
 # SSH access to virtual host
 
@@ -31,8 +29,10 @@ If you get another version such as 1.8.0, it means you still have an older Java 
 ```sh
 # show the available Java versions
 $ sudo update-java-alternatives -l
-# set the version to use
+# set the version to use in Ubuntu
 $ sudo update-java-alternatives --set java-1.11.0-openjdk-amd64
+# set the version to use in Rocky Linux
+$ sudo update-java-alternatives –-set jre-11-openjdk
 ```
 
 ## Install Fuseki
@@ -41,10 +41,10 @@ Fuseki is distributed in a tar.gz archive containing everything. We will downloa
 
 ```sh
 $ cd ~
-$ wget https://dlcdn.apache.org/jena/binaries/apache-jena-fuseki-4.2.0.tar.gz
+$ wget https://dlcdn.apache.org/jena/binaries/apache-jena-fuseki-4.6.1.tar.gz
 $ cd /opt
-$ sudo tar xzf ~/apache-jena-fuseki-4.2.0.tar.gz
-$ sudo ln -s apache-jena-fuseki-4.2.0 fuseki
+$ sudo tar xzf ~/apache-jena-fuseki-4.6.1.tar.gz
+$ sudo ln -s apache-jena-fuseki-4.6.1 fuseki
 ```
 Now check that Fuseki starts up:
 
