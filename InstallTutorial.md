@@ -41,7 +41,7 @@ Fuseki is distributed in a tar.gz archive containing everything. We will downloa
 
 ```sh
 $ cd ~
-$ wget https://dlcdn.apache.org/jena/binaries/apache-jena-fuseki-4.6.1.tar.gz
+$ wget https://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-4.6.1.tar.gz
 $ cd /opt
 $ sudo tar xzf ~/apache-jena-fuseki-4.6.1.tar.gz
 $ sudo ln -s apache-jena-fuseki-4.6.1 fuseki
