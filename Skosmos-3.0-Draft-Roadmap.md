@@ -1,15 +1,16 @@
-# Introduction
+,# Introduction
 
+The current major version of Skosmos, 2.0, was released in August 2018. The current visual design was created with the help of Hahmo Design studio in 2014, in time for the Skosmos 0.4 release. The frontend and backend architecture is even older, dating from the early days around 2011-2012, when the codebase was created at the SeCo research group and was called ONKI Light. In more than 10 years, the application has grown and gained new functionalities as well as accumulated tehcnical debt. We believe it is time for an architectural refresh especially on the frontend side. The visual design is also starting to look a bit dated, it is limiting the implementation of new features and better accessibility, and it does not work very well on mobile devices, so a redesign is sorely needed.
 
-# Skosmos 2.x architecture pros and cons
+# Current architecture pros and cons
 
-Skosmos 2.x (and previous versions) follow a quite traditional server-side Model-View-Controller architecture for web applications. The Model classes (in PHP) rely on data from the triple store (usually Fuseki). Most HTML code is generated on the server side using Twig templates, but some dynamic functionality has been implemented on the frontend side with JavaScript libraries including jQuery, jsTree and Typeahead.js. Skosmos is clearly not a single page application, but there are some partial updates; for example, when clicking on concepts from the alphabetical index or the concept hierarchy, only the main area contents (with concept information) are changed instead of performing a full page load.
+Skosmos currently follow a quite traditional server-side Model-View-Controller architecture for web applications. The Model classes (in PHP) rely on data from the triple store (usually Fuseki). Most HTML code is generated on the server side using Twig templates, but some dynamic functionality has been implemented on the frontend side with JavaScript libraries including jQuery, jsTree and Typeahead.js. Skosmos is clearly not a single page application, but there are some partial updates; for example, when clicking on concepts from the alphabetical index or the concept hierarchy, only the main area contents (with concept information) are changed instead of performing a full page load.
 
 There are several benefits in this approach:
 
-* Server side HTML generation is quite well understood and relatively simple to understand. The Twig templates can call Model methods directly. Page generation is generally fast nowadays, after many performance refinements.
+* Server side HTML generation is a well established paradigm and relatively simple to understand. The Twig templates can call Model methods directly. Page generation is generally fast nowadays, after many performance refinements.
 * State handling is simple. There is no server side state, for example in sessions. All client side state that needs to persist across page reloads (mainly language choices) is kept in cookies, but these are only used by JS frontend code. The HTML code for a particular URL is always the same (unless the vocabulary data has changed), which simplifies caching a lot and makes it efficient.
-* As the main information on Skosmos HTML pages is generated on the server side, it is readily available for web robots such as search engine bots. There is no need to interpret JavaScript to get access to the most important content. This also brings good accessibility for non-traditional browsers, including text-based browsers such as Lynx and w3m.
+* As the main information on Skosmos HTML pages is generated on the server side, it is readily available for non-browser agents such as search engine bots. There is no need to interpret JavaScript to get access to the most important content. This also brings good accessibility for non-traditional browsers, including text-based browsers such as Lynx and w3m.
 
 We would like to keep these benefits. However, there are obvious downsides that we want to address as well:
 
