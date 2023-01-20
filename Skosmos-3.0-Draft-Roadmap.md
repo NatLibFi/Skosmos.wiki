@@ -18,7 +18,7 @@ We would like to keep these benefits. However, there are obvious downsides that 
 * Many JS libraries we use are old and unmaintained. We have upgraded or replaced some of them, but there is still major tech debt in the JS area. In particular, the Typeahead.js library needs to be replaced, but the whole jQuery style approach is questionable.
 * The Twig templates have also grown organically. Their structure is not ideal and there is some duplication, for example the sidebar navigation. The naming conventions of the hierarchical use of the twig templates are such, that it's not clear which template is included in which.
 * The HTML and CSS code has become more complex over the years. CSS files just keep growing and it's likely that many rules have become unnecessary, but we don't know which ones!
-* Customization of the Skosmos instance has been handled via .inc -templates, plugins, and used-defined CSS. Currently, some of the user-defined JS code has been in foorer.inc. There should be another dedicated way for including custom JS code.
+* Customization of the Skosmos instance has been handled via .inc -templates, plugins, and used-defined CSS. Currently, some of the user-defined JS code has been in footer.inc. There should be another, dedicated way for including custom JS code.
 
 # New approach for Skosmos 3.0
 
