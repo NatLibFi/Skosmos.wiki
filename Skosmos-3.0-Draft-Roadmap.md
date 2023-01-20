@@ -1,6 +1,22 @@
 # Introduction
 
+
 # Skosmos 2.x architecture pros and cons
+
+Skosmos 2.x (and previous versions) follow a quite traditional server-side Model-View-Controller architecture for web applications. The Model classes (in PHP) rely on data from the triple store (usually Fuseki). Most HTML code is generated on the server side using Twig templates, but some dynamic functionality has been implemented on the frontend side with JavaScript libraries including jQuery, jsTree and Typeahead.js. Skosmos is clearly not a single page application, but there are some partial updates; for example, when clicking on concepts from the alphabetical index or the concept hierarchy, only the main area contents (with concept information) are changed instead of performing a full page load.
+
+There are several benefits in this approach:
+
+* Server side HTML generation is quite well understood and relatively simple to understand. The Twig templates can call Model methods directly. Page generation is generally fast nowadays, after many performance refinements.
+* State handling is simple. There is no server side state, for example in sessions. All client side state that needs to persist across page reloads (mainly language choices) is kept in cookies, but these are only used by JS frontend code. The HTML code for a particular URL is always the same (unless the vocabulary data has changed), which simplifies caching a lot and makes it efficient.
+* As the main information on Skosmos HTML pages is generated on the server side, it is readily available for web robots such as search engine bots. There is no need to interpret JavaScript to get access to the most important content. This also brings good accessibility for non-traditional browsers, including text-based browsers such as Lynx and w3m.
+
+We would like to keep these benefits. However, there are obvious downsides that we want to address as well:
+
+* The JS code is quite messy and relies too much on DOM surgery performed via jQuery calls. There is no principled way (for example defined UI components) of performing partial page updates, which has often caused bugs.
+* Many JS libraries we use are old and unmaintained. We have upgraded or replaced some of them, but there is still major tech debt in the JS area. In particular, the Typeahead.js library needs to be replaced, but the whole jQuery style approach is questionable.
+* The Twig templates have also grown organically. Their structure is not ideal and there is some duplication, for example the sidebar navigation.
+* The HTML and CSS code has become more complex over the years. CSS files just keep growing and it's likely that many rules have become unnecessary, but we don't know which ones!
 
 # New approach for Skosmos 3.0
 
