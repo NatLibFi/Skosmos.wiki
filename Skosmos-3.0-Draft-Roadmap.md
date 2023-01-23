@@ -20,8 +20,24 @@ We would like to keep these benefits. However, there are obvious downsides that 
 * The HTML and CSS code has become more complex over the years. CSS files just keep growing and it's likely that many rules have become unnecessary, but we don't know which ones!
 * Customization of the Skosmos instance has been handled via .inc -templates, plugins, and used-defined CSS. Currently, some of the user-defined JS code has been in footer.inc. There should be another, dedicated way for including custom JS code.
 
-# New approach for Skosmos 3.0
+# New approach
+
+The main goals for Skosmos 3.0 are:
+
+1. Rebuild the frontend implementation practically from scratch, but keeping most HTML code generation on the server side. There should be new Twig templates, a new JS framework (see below) and a new visual HTML+CSS layout. As part of this:
+  - organize the Twig templates so that it is easier to see what is shared, what is inherited etc.
+  - redesign the HTML and CSS, based on a new look (designed by Hahmo), with modern, mobile friendly code (but not a separate mobile UI)
+  - organize the JS code in a sensible way, avoiding global variables (probably there should be a SKOSMOS object/namespace instead)
+  - make it possible to override parts of the JS code without resorting to the footer.inc trick currently used in Finto.fi
+2. Keep the PHP backend mostly intact. Only change what has to be done to support the new frontend and to stay up to date with new PHP versions and libraries.
+3. Adapt all Skosmos plugins as well as Finto customizations to support the new frontend.
 
 # Technical choices: libraries and dependencies
+
+On the backend side, we will still use PHP 8.x (dropping 7.x support) and Twig templates.
+
+The frontend will be rebuilt. We will still use Bootstrap CSS for layout. Partial page updates will be handled by a JavaScript framework (not jQuery); for this purpose, AlpineJS is currently the most promising candidate, while Vue.js is another option.
+
+To handle REST API calls, we will most likely use Axios. Internationalization on the UI side may require a separate JS library such as i18next or FormatJS. For UI components such as the hierarchy view and concept mappings, other libraries such as Handlebars may be needed.
 
 # Implementation roadmap
