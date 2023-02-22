@@ -5,10 +5,10 @@ This page lists a number of high level goals. Actual development items are repre
 # Roadmap for 2023
 
 **Sprint 1/5 (January 2023) development focus:**
-* Finto.fi server update
+* [Finto.fi server update]
 
 **Sprint 2/5 (March 2023) development focus:**
-* Finto.fi server update
+* [Finto.fi server update]
 
 **Sprint 3/5 (April-May 2023) development focus:**
 * Skosmos 3.0 
