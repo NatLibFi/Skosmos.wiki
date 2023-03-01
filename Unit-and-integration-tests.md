@@ -9,7 +9,7 @@ You need to install the development dependencies using Composer. Run `composer i
 
 ## Starting up Fuseki
 
-The tests need a Fuseki running in the background. Downloading and starting it has been automated:
+The tests need a Fuseki running in the background. Downloading and starting it has been automated (requires ruby to be installed):
 
     cd tests
     . init_fuseki.sh
