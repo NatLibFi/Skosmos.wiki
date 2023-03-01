@@ -1,4 +1,4 @@
-Besides changing Skosmos configuration, and modifying the code directly, another option to extend and customize Skosmos is through **plugins**.
+Besides changing Skosmos configuration, and modifying the code directly, another option to extend and customize Skosmos is through **plugins** written in JavaScript.
 
 ## Creating Plugins
 
