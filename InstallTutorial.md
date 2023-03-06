@@ -14,6 +14,8 @@ After these operations I can ssh in to the virtual machine from my host using `s
 
 # Install Apache Jena Fuseki
 
+The following installation is also bundled in [an inofficial Debian package](https://github.com/gbv/fuseki.deb).
+
 ## Install Java 11
 
 First we will need a Java 11 environment (JRE is enough for Fuseki but you can also use a JDK).
@@ -73,7 +75,7 @@ The default Fuseki file system layout is mainly aimed at standalone installs. Ho
 * log files go under `/var/log/fuseki`
 * configuration files go under `/etc/fuseki`
 
-This needs a bit of manual setting up (unfortunately there's no Debian/Ubuntu package that would do this for us) but it's worth the effort in the long run.
+This needs a bit of manual setting up but it's worth the effort in the long run.
 
 ```sh
 # create the database directories
