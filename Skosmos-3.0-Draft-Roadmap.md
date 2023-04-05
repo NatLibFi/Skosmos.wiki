@@ -36,8 +36,8 @@ The main goals for Skosmos 3.0 are:
 
 On the backend side, we will still use PHP 8.x (dropping 7.x support) and Twig templates.
 
-The frontend will be rebuilt. We will still use Bootstrap CSS for layout. Partial page updates will be handled by a JavaScript framework (not jQuery); for this purpose, AlpineJS is currently the most promising candidate, while Vue.js is another option.
+The frontend will be rebuilt. We will still use Bootstrap CSS for layout. Partial page updates will be handled by Vue.js JavaScript framework (version 3), replacing  jQuery.
 
-To handle REST API calls, we will most likely use Axios. Internationalization on the UI side may require a separate JS library such as i18next or FormatJS. For UI components such as the hierarchy view and concept mappings, other libraries such as Handlebars may be needed.
+To handle REST API calls, we will most likely use Axios. Internationalization on the UI side may require a separate JS library such as i18next or FormatJS. For UI components such as the hierarchy view and concept mappings, other libraries may be needed.
 
 # Implementation roadmap
