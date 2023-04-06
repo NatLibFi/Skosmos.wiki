@@ -39,7 +39,7 @@ The global gonfiguration settings, usually set at the top of the `config.ttl` fi
 
 ## Namespace prefixes
 
-Skosmos uses the `config.ttl` namespace prefixes when serializing RDF data. Some of the prefixes come from [easyrdf](https://github.com/easyrdf/easyrdf/blob/main/lib/RdfNamespace.php#L56) and some are hard-coded in Skosmos. You can add more prefixes in the `config.ttl` if you want them to be used. Finally, namespace prefixes are also generated from the local names of the URI of each vocabulary resource defined in `config.ttl`. The only exception is downloading whole vocabularies as RDF data when a download link is configured - in these cases, the prefixes and RDF data come directly from the vocabulary file determined by the `void:dataDump` property.
+Skosmos uses the `config.ttl` namespace prefixes when serializing RDF data. Some of the prefixes come from [easyrdf](https://github.com/easyrdf/easyrdf/blob/main/lib/RdfNamespace.php#L56) and some are hard-coded in Skosmos. You can add more prefixes in the `config.ttl` if you want them to be used. Finally, namespace prefixes are also generated from the local names of the URI of each vocabulary resource defined in `config.ttl`. _The only exception_ is downloading whole vocabularies as RDF data when a download link is configured - in these cases, the prefixes and RDF data come directly from the vocabulary file determined by the `void:dataDump` property.
 
 Namespaces are read in a specific order where the first occurrence of a NS declaration stays in effect:
 1. Prefixes that come from easyrdf
