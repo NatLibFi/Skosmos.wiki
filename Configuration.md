@@ -37,6 +37,10 @@ The global gonfiguration settings, usually set at the top of the `config.ttl` fi
 | skosmos:uiHoneypotTime | optional | Customize the minimum time that needs to pass before the feedback form is submitted. Default value of 5 seconds should be fast enough for real users. | 5 |
 | skosmos:globalPlugins | optional | List of global [[Plugins]] to enable | `()` |
 
+## Namespace prefixes
+
+Skosmos uses the `config.ttl` namespace prefixes when serializing RDF data. Some of the prefixes come from [easyrdf](https://github.com/easyrdf/easyrdf/blob/main/lib/RdfNamespace.php#L56) and some are hard-coded in Skosmos. You can add more prefixes in the `config.ttl` if you want them to be used. The only exception is downloading whole vocabularies as RDF data when a download link if configured - in these cases, the prefixes and RDF data come directly from the vocabulary file determined by the `void:dataDump` property.
+
 # Vocabulary-specific configuration
 
 The remainder of the `config.ttl` file lists all the vocabularies. It also contains a small SKOS classification that defines the categories shown on the front page of Skosmos.
