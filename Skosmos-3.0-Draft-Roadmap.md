@@ -41,3 +41,29 @@ The frontend will be rebuilt. We will still use Bootstrap CSS for layout. Partia
 To handle REST API calls, we will most likely use Axios. Internationalization on the UI side may require a separate JS library such as i18next or FormatJS. For UI components such as the hierarchy view and concept mappings, other libraries may be needed.
 
 # Implementation roadmap
+
+## Page Types
+
+### Skosmos page types are:
+- Landing Page
+- Global Search Results
+- Vocabulary Home
+- Vocabulary Search Results
+- Concept Page
+- Error Page
+- About Page
+
+### Page Structure:
+- base-template.twig
+  - <page-type>.twig (e.g. vocab-home.twig)
+     - .inc files
+ 
+### Page Templates:
+The following diagrams have been drawn in [app.diagrams.net](https://app.diagrams.net/#Uhttps%3A%2F%2Fuser-images.githubusercontent.com%2F578627%2F232830419-d62fc3dd-cde4-477f-81d3-ddb664143566.svg):
+
+<img src="https://user-images.githubusercontent.com/578627/232830419-d62fc3dd-cde4-477f-81d3-ddb664143566.svg" width="40%"></img>
+<img src="https://user-images.githubusercontent.com/578627/232830444-3d9ec9f0-f757-47e5-8120-17092850c58f.svg" width="40%"></img>
+<img src="https://user-images.githubusercontent.com/578627/232830461-5d3c703d-3b71-4365-8446-fec570f51fce.svg" width="40%"></img>
+<img src="https://user-images.githubusercontent.com/578627/232830505-6893a244-d074-40d4-802b-947aee2a905a.svg" width="40%"></img>
+<img src="https://user-images.githubusercontent.com/578627/232830526-3823e4e1-a8c8-4930-8e72-1896146ef8e1.svg" width="40%"></img>
+
