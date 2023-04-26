@@ -34,9 +34,9 @@ The main goals for Skosmos 3.0 are:
 
 # Technical choices: libraries and dependencies
 
-On the backend side, we will still use PHP 8.x (dropping 7.x support) and Twig templates.
+On the backend side, we will still use PHP 8.x (dropping 7.x support) and Twig templates. Backend (PHP) dependencies will be managed by Composer. We will use [PHP-CS-Fixer](https://github.com/PHP-CS-Fixer/PHP-CS-Fixer) to manage PHP code style.
 
-The frontend will be rebuilt. We will still use Bootstrap CSS for layout. Partial page updates will be handled by Vue.js JavaScript framework (version 3), replacing  jQuery.
+The frontend will be rebuilt. We will still use Bootstrap CSS for layout. Partial page updates will be handled by Vue.js JavaScript framework (version 3), replacing  jQuery. Frontend (JS, CSS etc.) dependencies will be managed using `npm`. We will use [StandardJS](https://standardjs.com/) to manage JavaScript code linting and style.
 
 To handle REST API calls, we will most likely use Axios. Internationalization on the UI side may require a separate JS library such as i18next or FormatJS. For UI components such as the hierarchy view and concept mappings, other libraries may be needed.
 
