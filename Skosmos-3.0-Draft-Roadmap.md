@@ -59,11 +59,19 @@ To handle REST API calls, we will most likely use Axios. Internationalization on
      - .inc files
  
 ### Page Templates:
-The following diagrams have been drawn in [app.diagrams.net](https://app.diagrams.net/#Uhttps%3A%2F%2Fuser-images.githubusercontent.com%2F578627%2F232830419-d62fc3dd-cde4-477f-81d3-ddb664143566.svg):
 
-<img src="https://user-images.githubusercontent.com/578627/232830419-d62fc3dd-cde4-477f-81d3-ddb664143566.svg" width="40%"></img>
-<img src="https://user-images.githubusercontent.com/578627/232830444-3d9ec9f0-f757-47e5-8120-17092850c58f.svg" width="40%"></img>
-<img src="https://user-images.githubusercontent.com/578627/232830461-5d3c703d-3b71-4365-8446-fec570f51fce.svg" width="40%"></img>
-<img src="https://user-images.githubusercontent.com/578627/232830505-6893a244-d074-40d4-802b-947aee2a905a.svg" width="40%"></img>
-<img src="https://user-images.githubusercontent.com/578627/232830526-3823e4e1-a8c8-4930-8e72-1896146ef8e1.svg" width="40%"></img>
+#### Links to editable files in app.diagrams.net
+* [Landing](https://app.diagrams.net/#Uhttps://user-images.githubusercontent.com/578627/240568157-344bd98d-057f-41e9-9259-a2d58387ef28.svg)
+* [Global Search](https://app.diagrams.net/#Uhttps://github.com/NatLibFi/Skosmos/assets/578627/1c326c67-5fe5-411f-94cf-4891050a90d0.svg)
+* [Vocab Search](https://app.diagrams.net/#Uhttps://github.com/NatLibFi/Skosmos/assets/578627/c82986f0-c50d-4316-9281-6ec84afb943a.svg)
+* [Concept](https://app.diagrams.net/#Uhttps://github.com/NatLibFi/Skosmos/assets/578627/d25835ed-259e-4e05-8311-4d29ebd34cd8.svg)
+* [Vocab Home](https://app.diagrams.net/#Uhttps://github.com/NatLibFi/Skosmos/assets/578627/95c98df7-2f17-4383-b631-9121f9f5e5de.svg)
+
+![landing](https://github.com/NatLibFi/Skosmos/assets/578627/344bd98d-057f-41e9-9259-a2d58387ef28)
+![global-search](https://github.com/NatLibFi/Skosmos/assets/578627/1c326c67-5fe5-411f-94cf-4891050a90d0)
+
+![vocab-search](https://github.com/NatLibFi/Skosmos/assets/578627/c82986f0-c50d-4316-9281-6ec84afb943a)
+![concept](https://github.com/NatLibFi/Skosmos/assets/578627/d25835ed-259e-4e05-8311-4d29ebd34cd8)
+
+![vocab-home](https://github.com/NatLibFi/Skosmos/assets/578627/95c98df7-2f17-4383-b631-9121f9f5e5de)
 
