@@ -12,8 +12,8 @@ You need to have a recent version of Node.js installed. Then install the npm dep
 
 To run all tests from the console, run:
 
-   npx cypress run
+    npx cypress run
 
 # Developing tests using the Cypress UI
 
-   npx cypress open
+    npx cypress open
