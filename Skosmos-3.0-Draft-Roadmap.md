@@ -62,7 +62,7 @@ To handle REST API calls, we will most likely use Axios. Internationalization on
 
 #### Links to editable files in app.diagrams.net
 * [Landing](https://app.diagrams.net/#Uhttps://user-images.githubusercontent.com/578627/240568157-344bd98d-057f-41e9-9259-a2d58387ef28.svg)
-* [Global Search](https://app.diagrams.net/#Uhttps://github.com/NatLibFi/Skosmos/assets/578627/1c326c67-5fe5-411f-94cf-4891050a90d0.svg)
+* [Global Search](https://app.diagrams.net/#Uhttps://user-images.githubusercontent.com/578627/240568244-1c326c67-5fe5-411f-94cf-4891050a90d0.svg)
 * [Vocab Search](https://app.diagrams.net/#Uhttps://github.com/NatLibFi/Skosmos/assets/578627/c82986f0-c50d-4316-9281-6ec84afb943a.svg)
 * [Concept](https://app.diagrams.net/#Uhttps://github.com/NatLibFi/Skosmos/assets/578627/d25835ed-259e-4e05-8311-4d29ebd34cd8.svg)
 * [Vocab Home](https://app.diagrams.net/#Uhttps://github.com/NatLibFi/Skosmos/assets/578627/95c98df7-2f17-4383-b631-9121f9f5e5de.svg)
