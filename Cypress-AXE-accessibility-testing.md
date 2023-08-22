@@ -42,13 +42,13 @@ Ensure the functionality of tests in both the Cypress AXE GUI and the command li
 # Help
 
 For assistance in creating tests, you can explore the following resources:
-[https://github.com/component-driven/cypress-axe](https://github.com/component-driven/cypress-axe)
-[https://timdeschryver.dev/blog/setting-up-cypress-with-axe-for-accessibility#automating-a-whole-website](https://timdeschryver.dev/blog/setting-up-cypress-with-axe-for-accessibility#automating-a-whole-website)
+- [https://github.com/component-driven/cypress-axe](https://github.com/component-driven/cypress-axe)
+- [https://timdeschryver.dev/blog/setting-up-cypress-with-axe-for-accessibility#automating-a-whole-website](https://timdeschryver.dev/blog/setting-up-cypress-with-axe-for-accessibility#automating-a-whole-website)
 
 # Links
 
-[https://www.cypress.io/](https://www.cypress.io/)
-[https://github.com/component-driven/cypress-axe](https://github.com/component-driven/cypress-axe)
+- [https://www.cypress.io/](https://www.cypress.io/)
+- [https://github.com/component-driven/cypress-axe](https://github.com/component-driven/cypress-axe)
 
 # Used Development Dependencies:
 
