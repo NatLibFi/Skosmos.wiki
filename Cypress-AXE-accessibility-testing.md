@@ -35,7 +35,7 @@ Cypress AXE is an integration of the AXE accessibility testing library with the 
 
 You can take inspiration from the previous tests done in Skosmos. The current categorization of usability tests is based on Skosmos templates, and it is advisable to follow this approach as closely as feasible. In practice, it is better to expand existing tests, but if needed and sensible, new tests can also be created.
 
-Keep accessibility tests separate from Cypress tests, meaning they should be placed in the directory cypress/e2e/accessibility-tests or in a subdirectory named appropriately.
+Keep accessibility tests separate from Cypress tests, meaning they should be placed in the directory [cypress/e2e/accessibility-tests](https://github.com/NatLibFi/Skosmos/tree/skosmos-3/cypress/e2e/accessibility-tests) or in a subdirectory named appropriately.
 
 Ensure the functionality of tests in both the Cypress AXE GUI and the command line. In both cases, verify that the test works when running all tests as well as when running tests individually.
 
