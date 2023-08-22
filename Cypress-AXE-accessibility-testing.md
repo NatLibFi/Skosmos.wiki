@@ -6,7 +6,7 @@ Cypress AXE is an integration of the AXE accessibility testing library with the 
 
 (Assuming that Skosmos is installed correctly and its dependencies are up to date)
 
-- npm install
+- `npm install`
 - In the file [cypress.config.js](https://github.com/NatLibFi/Skosmos/blob/skosmos-3/cypress.config.js) located in the root of Skosmos, set the baseUrl to match the Skosmos configuration you are using.
 
 # Running Tests:
@@ -15,18 +15,18 @@ Cypress AXE is an integration of the AXE accessibility testing library with the 
 
 ### GUI tests in the testing browser (launched from the command line):
 
-- Run: npm run test-accessibility-gui-all
+- Run: `npm run test-accessibility-gui-all`
 - In the opened window, select E2E Testing
 - Select the browser
-- In the opened testing browser, open Inspector (Chrome & Firefox: ctrl-shift-I)
+- In the opened testing browser, open Inspector (Chrome & Firefox: `ctrl-shift-I`)
 - Click on the desired test from the list and observe the console, where a table of test results will appear
 - Click on the notifications in the TEST BODY section of the Specs to see in the console the list of any issues and pay close attention to the Description field.
 - Close the testing browser
-- In the command line: ctrl-c
+- In the command line: `ctrl-c`
 
 ### Tests in command line:
 
-- To run all tests, execute: npm run test-accessibility-cli-all
+- To run all tests, execute: `npm run test-accessibility-cli-all`
 - Monitor the output, where you will see a table of potential issues for each test
 - If you want to run an individual test, look for the script name to run in the package.json file (located at the root of Skosmos)
 - Example run for an individual test: npm run test-accessibility-cli-landing
