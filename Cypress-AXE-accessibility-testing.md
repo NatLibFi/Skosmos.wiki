@@ -1,6 +1,6 @@
 # Introduction
 
-Cypress AXE is an integration of the AXE accessibility testing library with the [Cypress testing framework](https://www.cypress.io/ https://github.com/component-driven/cypress-axe Cypress testing framework) to perform automated accessibility testing of web applications. The tests can be run both from the command line and through the Cypress AXE GUI.
+Cypress AXE is an integration of the AXE accessibility testing library with the [Cypress testing framework ](https://www.cypress.io/ https://github.com/component-driven/cypress-axe Cypress testing framework) to perform automated accessibility testing of web applications. The tests can be run both from the command line and through the Cypress AXE GUI.
 
 # Installation
 
