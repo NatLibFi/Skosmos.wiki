@@ -29,7 +29,7 @@ Cypress AXE is an integration of the AXE accessibility testing library with the 
 - To run all tests, execute: `npm run test-accessibility-cli-all`
 - Monitor the output, where you will see a table of potential issues for each test
 - If you want to run an individual test, look for the script name to run in the [package.json](https://github.com/NatLibFi/Skosmos/blob/skosmos-3/package.json) file (located at the root of Skosmos)
-- Example run for an individual test: npm run test-accessibility-cli-landing
+- Example run for an individual test: `npm run test-accessibility-cli-landing`
 
 # Editing or Creating Tests:
 
