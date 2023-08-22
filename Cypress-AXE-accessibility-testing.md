@@ -52,6 +52,6 @@ For assistance in creating tests, you can explore the following resources:
 
 # Used Development Dependencies:
 
-axe-core
-cypress
-cypress-axe
+- axe-core
+- cypress
+- cypress-axe
