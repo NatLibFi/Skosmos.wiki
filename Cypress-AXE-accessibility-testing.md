@@ -1,13 +1,13 @@
 # Introduction
 
-Cypress AXE is an integration of the AXE accessibility testing library with the Cypress testing framework to perform automated accessibility testing of web applications. The tests can be run both from the command line and through the Cypress AXE GUI.
+Cypress AXE is an integration of the AXE accessibility testing library with the [Cypress testing framework](https://www.cypress.io/ https://github.com/component-driven/cypress-axe Cypress testing framework) to perform automated accessibility testing of web applications. The tests can be run both from the command line and through the Cypress AXE GUI.
 
 # Installation
 
 (Assuming that Skosmos is installed correctly and its dependencies are up to date)
 
 - npm install
-- In the file cypress.config.js located in the root of Skosmos, set the baseUrl to match the Skosmos configuration you are using.
+- In the file [cypress.config.js](https://github.com/NatLibFi/Skosmos/blob/skosmos-3/cypress.config.js) located in the root of Skosmos, set the baseUrl to match the Skosmos configuration you are using.
 
 # Running Tests:
 
@@ -42,13 +42,13 @@ Ensure the functionality of tests in both the Cypress AXE GUI and the command li
 # Help
 
 For assistance in creating tests, you can explore the following resources:
-https://github.com/component-driven/cypress-axe
-https://timdeschryver.dev/blog/setting-up-cypress-with-axe-for-accessibility#automating-a-whole-website
+[https://github.com/component-driven/cypress-axe](https://github.com/component-driven/cypress-axe)
+[https://timdeschryver.dev/blog/setting-up-cypress-with-axe-for-accessibility#automating-a-whole-website](https://timdeschryver.dev/blog/setting-up-cypress-with-axe-for-accessibility#automating-a-whole-website)
 
 # Links
 
-https://www.cypress.io/
-https://github.com/component-driven/cypress-axe
+[https://www.cypress.io/](https://www.cypress.io/)
+[https://github.com/component-driven/cypress-axe](https://github.com/component-driven/cypress-axe)
 
 # Used Development Dependencies:
 
