@@ -24,7 +24,7 @@ The Fuseki process will stay running until you kill it manually.
 
 ### Skosmos 3.x
 
-This requires that you have an up to date version of Docker tools installed, including `docker compose`.
+This requires that you have an up to date version of Docker tools installed, including `docker compose`. Note that the Docker version available from the Ubuntu 22.04 repositories as the `docker.io` package is too old. For documentation on how to install a more current Docker version from the official Docker repositories can be found in [Docker documentation](https://docs.docker.com/engine/install/ubuntu/).
 
     cd tests
     ./init_containers.sh
