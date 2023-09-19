@@ -8,6 +8,10 @@ You need to have a recent version of Node.js installed. Then install the npm dep
 
     npm install
 
+# Starting up Skosmos and Fuseki containers
+
+Before you run Cypress tests, you need to ensure that Skosmos and Fuseki containers are running. See [[Unit and integration tests]] for details on starting up the containers.
+
 # Running Cypress tests
 
 To run all tests from the console, run:
