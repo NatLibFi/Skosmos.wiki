@@ -9,12 +9,27 @@ You need to install the development dependencies using Composer. Run `composer i
 
 ## Starting up Fuseki
 
-The tests need a Fuseki running in the background. Downloading and starting it has been automated (requires ruby to be installed):
+The unit tests need a Fuseki running in the background. Downloading and starting it has been automated.
+
+The process differs a bit depending on whether you are using Skosmos 2 or the upcoming Skosmos 3 development version.
+
+### Skosmos 2.x
+
+This requires rŔuby to be installed:
 
     cd tests
     . init_fuseki.sh
 
 The Fuseki process will stay running until you kill it manually.
+
+### Skosmos 3.x
+
+This requires that you have an up to date version of Docker tools installed, including `docker compose`.
+
+    cd tests
+    ./init_containers.sh
+
+This starts up three containers (Fuseki, Skosmos and Varnish) via `docker compose`. Only the Fuseki container is needed for PHPUnit tests, but Cypress tests need the other containers as well.
 
 ## Running the tests
 
@@ -28,4 +43,4 @@ You can also run just a specific set of tests:
 
 ## Good to know
 
-It has been noticed that disabling the `xdebug` feature (if set up) speeds up the local testing process.
+It has been noticed that disabling the `xdebug` feature of PHP (if set up) speeds up the local testing process.
