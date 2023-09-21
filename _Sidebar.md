@@ -24,6 +24,7 @@
   - [[Release Process]]
   - [[Continuous Integration Services]]
   - [[Unit and Integration Tests]]
+  - [[Cypress UI tests]]
   - [[Translation]]
 * Support
   - [[FAQ and Troubleshooting]]
