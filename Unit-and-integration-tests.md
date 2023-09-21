@@ -31,6 +31,10 @@ This requires that you have an up to date version of Docker tools installed, inc
 
 This starts up three containers (Fuseki, Skosmos and Varnish) via `docker compose`. Only the Fuseki container is needed for PHPUnit tests, but Cypress tests need the other containers as well.
 
+You can follow logs from the containers using `docker compose logs -f`.
+
+To shut down the containers, go to `tests` directory and run `docker compose down`.
+
 ## Running the tests
 
 Under the root directory, run:
