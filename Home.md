@@ -35,5 +35,6 @@ Skosmos is a web-based tool providing services for accessing controlled vocabula
 * [[Release Process]]
 * [Contributing](https://github.com/NatLibFi/Skosmos/blob/master/CONTRIBUTING.md) to the development of Skosmos
 * [[Translation]] - how to translate Skosmos to your own language or fix existing translations
-* [[Unit and integration tests]] - how to run the test suite
+* [[Unit and integration tests]] - how to run the unit tests
+* [[Cypress UI tests]] - how to run the Cypress end-to-end and accessibility tests
 * [[Continuous Integration services]]
