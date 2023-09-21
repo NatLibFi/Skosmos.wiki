@@ -18,6 +18,10 @@ To run all tests from the console, run:
 
     npx cypress run
 
+To run only a specific test file:
+
+    npx cypress run --spec tests/cypress/template/feedback.cy.js
+
 # Developing tests using the Cypress UI
 
     npx cypress open
