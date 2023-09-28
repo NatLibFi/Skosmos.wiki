@@ -285,7 +285,7 @@ If everything went well this will create a jena-text Lucene index under `/var/li
 
 With the database and text index now ready, we can load the vocabulary data. Again this can be done either using the Fuseki web interface, or via the command line.
 
-First we need to download the example datasets, i.e. [STW Thesaurus](http://zbw.eu/stw/version/latest/download/stw.ttl.zip) and [UNESCO Thesaurus](http://skos.um.es/unescothes/unescothes.ttl) (these links are to Turtle downloads though Fuseki accepts also other RDF syntaxes). The STW Thesaurus additionally needs to be uncompressed: `unzip stw.ttl.zip` - you may need to install the `unzip` tool first using the command `sudo apt install unzip` .
+First we need to download the example datasets, i.e. [STW Thesaurus](https://zbw.eu/stw/version/latest/download/stw.ttl.zip) and [UNESCO Thesaurus](https://skos.um.es/unescothes/unescothes.ttl) (these links are to Turtle downloads though Fuseki accepts also other RDF syntaxes). The STW Thesaurus additionally needs to be uncompressed: `unzip stw.ttl.zip` - you may need to install the `unzip` tool first using the command `sudo apt install unzip` .
 
 ### A. Loading data using the Fuseki web interface
 
