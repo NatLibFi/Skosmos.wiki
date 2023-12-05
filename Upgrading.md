@@ -20,6 +20,10 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 2.16 to 2.17
+
+* Nothing out of ordinary, following the normal upgrading procedure is enough.
+
 ## From Skosmos 2.15 to 2.16
 
 * There are some CSS changes as well as a major upgrade of the jQuery library. Any CSS customizations and JavaScript plugins/widgets may need to be updated.
