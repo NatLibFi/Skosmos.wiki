@@ -41,7 +41,7 @@ The normal upgrade procedure is:
 
 ## From Skosmos 2.12 to 2.13
 
-* You can now do theming in Skosmos by overriding CSS custom properties ("CSS variables") that define the colors used in the user interface. Take a look at the colors defined at the top of the [styles.css](https://github.com/NatLibFi/Skosmos/blob/master/resource/css/styles.css) file and PR #1226 where this feature was implemented.
+* You can now do theming in Skosmos by overriding CSS custom properties ("CSS variables") that define the colors used in the user interface. Take a look at the colors defined at the top of the [styles.css](https://github.com/NatLibFi/Skosmos/blob/skosmos-2/resource/css/styles.css) file and PR #1226 where this feature was implemented.
 * If your vocabulary uses dct:modified timestamps and uses deprecated concepts, it is now possible to configure these separately with properties `skosmos:showChangeList "true"` and `skosmos:showDeprecatedChanges "true"`. The former generates a tab in the vocabulary sidebar with a list of latest concepts. The latter shows also deprecated concepts in this list, with a redirect to the replacing concept if such is present in the same vocabulary. The option of showing the deprecated concepts will double the loading time of the change list tab.
 * It is now possible to configure property labels and tooltips for the concept page, with `skosmos:propertyLabelOverride` configuration option. Refer to [Configuration page](https://github.com/NatLibFi/Skosmos/wiki/Configuration) for further information.
 
@@ -124,7 +124,7 @@ In the Skosmos version 2.8, several major changes have been made in the HTML str
 
 ## From Skosmos 1.6 to 1.7
 
-* There is a new setting SPARQL_TIMEOUT in config.inc that you may wish to set in config.inc (see [config.inc.dist](https://github.com/NatLibFi/Skosmos/blob/master/config.inc.dist#L8) for an example). If not set, it defaults to 20 seconds. In previous versions, SPARQL requests always timed out at 10 seconds (see #509)
+* There is a new setting SPARQL_TIMEOUT in config.inc that you may wish to set in config.inc (see [config.inc.dist](https://github.com/NatLibFi/Skosmos/blob/main/config.inc.dist#L8) for an example). If not set, it defaults to 20 seconds. In previous versions, SPARQL requests always timed out at 10 seconds (see #509)
 * The DEFAULT_SEARCH_LIMIT setting in config.inc has been removed and replaced by a new setting SEARCH_RESULTS_SIZE, which sets the number of items to load at a time on the search results page. It defaults to 20 if not set. The old setting was badly named and had a default value of 100, which caused poor performance for long search results.
 
 ## From Skosmos 1.5 to 1.6
@@ -138,7 +138,7 @@ In the Skosmos version 2.8, several major changes have been made in the HTML str
 ## From Skosmos 1.3 to 1.4
 
 * Skosmos 1.4 requires Jena Fuseki 1.3.0 or 2.3.0 if you use the JenaText index (NOTE: Fuseki 1.3.1 and 2.3.1 have a [bug](https://issues.apache.org/jira/browse/JENA-1093) which affects Skosmos so they are not recommended). With this version of Fuseki we make use of the new features in Jena 3 to provide even faster text search and alphabetical index. You will also need to change the Fuseki configuration and rebuild the text index. See the [[InstallFusekiJenaText]] page for details about the new text index configuration (you will need to add `text:storeValues`, `text:uidField` and `text:langField` settings). Note that these versions of Jena Fuseki require a Java 8 environment, so you may need to upgrade that first.
-* Skosmos now includes a default favicon ![Skosmos favicon](https://raw.githubusercontent.com/NatLibFi/Skosmos/master/favicon.ico). If you don't like it, you can create your own favicon and name it `custom-favicon.ico` in the root folder of Skosmos, then it will be used instead of the default favicon. If you already have a `favicon.ico` file, then you should rename it before upgrading.
+* Skosmos now includes a default favicon ![Skosmos favicon](https://raw.githubusercontent.com/NatLibFi/Skosmos/main/favicon.ico). If you don't like it, you can create your own favicon and name it `custom-favicon.ico` in the root folder of Skosmos, then it will be used instead of the default favicon. If you already have a `favicon.ico` file, then you should rename it before upgrading.
 
 ## From Skosmos 1.2 to 1.3
 * nothing special
