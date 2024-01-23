@@ -43,7 +43,7 @@ Skosmos uses the `config.ttl` namespace prefixes when serializing RDF data. Some
 
 Namespaces are read in a specific order where the first occurrence of a NS declaration stays in effect:
 1. Prefixes that come from easyrdf
-1. Prefixes hard-coded in Skosmos [GlobalConfig](https://github.com/NatLibFi/Skosmos/blob/main/model/GlobalConfig.php)
+1. Prefixes hard-coded in Skosmos [GlobalConfig](https://github.com/NatLibFi/Skosmos/blob/main/src/model/GlobalConfig.php)
 1. Prefixes set in `config.ttl`
 1. Prefixes generated from the local names of each vocabulary resource
 
