@@ -1,8 +1,8 @@
 Steps to perform around a release:
 
 1. Update to the latest translations from Transifex. If there are any changes, create a PR with the changes, merge it and add it to the Release Notes.
-1. Make sure everything is done on the master branch, all issues for the current milestone are closed, performance has not regressed, all issues and PRs that have been closed during the development phase have been tagged with the release milestone, there are no closed issues or PRs in the Next Tasks milestone, documentation is up to date etc. so we are ready for release
-1. In your own Skosmos git repo, make sure you are up to date and on the master branch: `git checkout master && git pull`
+1. Make sure everything is done on the skosmos-2 branch, all issues for the current milestone are closed, performance has not regressed, all issues and PRs that have been closed during the development phase have been tagged with the release milestone, there are no closed issues or PRs in the Next Tasks milestone, documentation is up to date etc. so we are ready for release
+1. In your own Skosmos git repo, make sure you are up to date and on the skosmos-2 branch: `git checkout skosmos-2 && git pull`
 1. Make sure package dependencies are up to date and installable without any breakage: `php composer.phar self-update && php composer.phar update`
 1. Create a new maintenance branch and switch to it: `git checkout -b v2.17-maintenance && git push origin v2.17-maintenance`
 1. Test that the maintenance branch works in staging (log on to finto-web-kk, cd to /var/www/staging.finto.fi): `git pull && git checkout v2.17-maintenance && php composer.phar self-update && php composer.phar update && apachectl restart` and go to staging.finto.fi to see that the new release of Skosmos is running okay
@@ -11,9 +11,9 @@ Steps to perform around a release:
 1. Update the [[Upgrading]] page and check other wiki documentation possibly affected by the release, e.g. [[InstallTutorial]]
 1. When everything is fine, make a release from the maintenance branch using the [GitHub Releases](https://github.com/NatLibFi/Skosmos/releases) UI: Tag version "v2.17", target branch is the v2.17-maintenance branch you just created, the title is "Skosmos 2.17", enter the release notes, and press Publish
 1. Announce the release on [skosmos-users](https://groups.google.com/forum/#!forum/skosmos-users): copy the text from the GitHub release page into a new post
-1. Upgrade the production install (finto.fi) to the new release, using the same process as for staging in step 6: log on to finto-web-kk, cd to /var/www/finto.fi (make sure to also migrate new configuration directives, custom CSS changes, headers and footers etc.). Do not checkout to the master branch!
-1. In your own dev environment: Switch your working directory back to the master branch: `git checkout master`
-1. In your own dev environment: Update the Skosmos version number in `composer.json` to the next expected version (with `-dev` suffix) and commit to the master branch branch: `git commit -a -m "mark the start of 2.18 development"`
+1. Upgrade the production install (finto.fi) to the new release, using the same process as for staging in step 6: log on to finto-web-kk, cd to /var/www/finto.fi (make sure to also migrate new configuration directives, custom CSS changes, headers and footers etc.). Do not checkout to the skosmos-2 branch!
+1. In your own dev environment: Switch your working directory back to the skosmos-2 branch: `git checkout skosmos-2`
+1. In your own dev environment: Update the Skosmos version number in `composer.json` to the next expected version (with `-dev` suffix) and commit to the skosmos-2 branch: `git commit -a -m "mark the start of 2.18 development"`
 1. Push the commit to GitHub: `git push`
 1. Add a tag to mark the beginning of a new development cycle: `git tag v2.18-dev`
 1. Push the new tag to GitHub: `git push --tags`
