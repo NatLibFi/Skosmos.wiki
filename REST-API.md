@@ -1,6 +1,6 @@
 # This information has moved!
 
-**This API documentation has been replaced** by the [Swagger description](https://github.com/NatLibFi/Skosmos/blob/master/swagger.json) in Skosmos 1.6 and [interactive API documentation](http://api.finto.fi/doc/) generated from the Swagger description using the swagger-ui tool. The below specification is for historical purposes only.
+**This API documentation has been replaced** by the [Swagger description](https://github.com/NatLibFi/Skosmos/blob/main/swagger.json) in Skosmos 1.6 and [interactive API documentation](http://api.finto.fi/doc/) generated from the Swagger description using the swagger-ui tool. The below specification is for historical purposes only.
 
 ---
 
