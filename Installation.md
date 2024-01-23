@@ -28,10 +28,10 @@ You will need to either get the most recent code from Github, or download the co
 
 Clone the code from Github:
 
-**Development version (master branch):**
+**Skosmos 3 development version (main branch):**
   * `git clone https://github.com/NatLibFi/Skosmos.git skosmos`
 
-**Current stable version (maintenance branch):**
+**Current stable version (Skosmos 2 maintenance branch):**
   * `git clone -b v1.6-maintenance https://github.com/NatLibFi/Skosmos.git skosmos`
 
 ## 1.2 Download tarball/zip
