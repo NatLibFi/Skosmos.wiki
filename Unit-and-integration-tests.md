@@ -1,5 +1,5 @@
 As part of the continuous integration workflow,
-Skosmos codebase comes with a set of unit and integration tests under the `tests/` directory that exercise most of the code and try to ensure that things keep working. The tests are executed in the GitHub Actions CI environment after every commit. See the [ci.yml](https://github.com/NatLibFi/Skosmos/blob/master/.github/workflows/ci.yml) configuration for details on how the CI has been set up.
+Skosmos codebase comes with a set of unit and integration tests under the `tests/` directory that exercise most of the code and try to ensure that things keep working. The tests are executed in the GitHub Actions CI environment after every commit. See the [ci.yml](https://github.com/NatLibFi/Skosmos/blob/main/.github/workflows/ci.yml) configuration for details on how the CI has been set up.
 
 # Running the tests locally
 
