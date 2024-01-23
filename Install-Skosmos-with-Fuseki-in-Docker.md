@@ -5,7 +5,7 @@ It is possible to run Skosmos within a Docker container. We provide the Dockerfi
 
 In both cases the configuration mirrors the setup used in the [[InstallTutorial]]: there are two example vocabularies (STW Thesaurus and UNESCO Thesaurus) that you can browse. This is not intended for production use, but rather as a starting point for experimentation and further configuration.
 
-See the `README.md` and other files in the [./dockerfiles/](https://github.com/NatLibFi/Skosmos/tree/master/dockerfiles) directory of Skosmos for more about using Skosmos with Fuseki in Docker.
+See the `README.md` and other files in the [./dockerfiles/](https://github.com/NatLibFi/Skosmos/tree/main/dockerfiles) directory of Skosmos for more about using Skosmos with Fuseki in Docker.
 
 This page had more information about Skosmos under Docker before, but that information is mostly outdated because of improvements made in Skosmos 2.10. If you like you can still consult the [previous version](https://github.com/NatLibFi/Skosmos/wiki/Install-Skosmos-with-Fuseki-in-Docker/f7eabdf28f62d4a77774dd2e03385a6aab39216c) for reference.
 
