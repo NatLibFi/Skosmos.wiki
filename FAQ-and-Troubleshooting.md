@@ -33,9 +33,11 @@ Skosmos needs a human-readable label for properties. For SKOS properties like `s
 If you have special non-SKOS properties in your data, you need to include the labels for them in the vocabulary data. This is done using the `rdfs:label` property and the value(s) should be literals with a language code, corresponding to the UI languages you are using. This is an example for how to define an English language label for the Darwin Core property `dwc:scientificName`:
 
 ```
-dwc:scientificName a rdfs:Property;
+dwc:scientificName a rdf:Property;
     rdfs:label "scientific name"@en .
 ```
+
+(The type `rdf:Property` in the above is not important to Skosmos; it could also be e.g. `owl:ObjectProperty` or `owl:DatatypeProperty` or it could even be omitted.)
 
 Often it is enough to simply include the ontology defining the properties into your vocabulary data. See [[Data model]] for more details on which properties Skosmos supports without any additional configuration or label properties.
 
