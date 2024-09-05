@@ -5,7 +5,7 @@ Steps to perform around a release:
 1. In your own Skosmos git repo, make sure you are up to date and on the skosmos-2 branch: `git checkout skosmos-2 && git pull`
 1. Make sure package dependencies are up to date and installable without any breakage: `php composer.phar self-update && php composer.phar update`
 1. Create a new maintenance branch and switch to it: `git checkout -b v2.19-maintenance && git push origin v2.19-maintenance`
-1. Test that the maintenance branch works in staging (log on to finto-web-kk, cd to /var/www/staging.finto.fi): `git pull && git checkout v2.17-maintenance && php composer.phar self-update && php composer.phar update && apachectl restart` and go to staging.finto.fi to see that the new release of Skosmos is running okay
+1. Test that the maintenance branch works in staging (log on to finto-web-kk, cd to /var/www/staging.finto.fi): `git pull && git checkout v2.19-maintenance && php composer.phar self-update && php composer.phar update && apachectl restart` and go to staging.finto.fi to see that the new release of Skosmos is running okay
 1. Commit additional patches to the maintenance branch if necessary
 1. Update the Skosmos version number in `composer.json` to match the upcoming release (i.e. remove the `-dev` suffix) and commit this to the maintenance branch (`git commit -a -m "set version 2.19 for release"`) and push to GitHub
 1. Update the [[Upgrading]] page and check other wiki documentation possibly affected by the release, e.g. [[InstallTutorial]]
