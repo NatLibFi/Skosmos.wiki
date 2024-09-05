@@ -1,4 +1,4 @@
-In this tutorial we will install Skosmos on a Ubuntu or Rocky Linux Server machine. The goal is to get Skosmos 2.16 running together with an Apache Jena Fuseki 4.6.1 triple store on the same machine and serving two example vocabularies that are available as SKOS files: [STW Thesaurus](http://zbw.eu/stw/) and [UNESCO Thesaurus](http://skos.um.es/unescothes/).
+In this tutorial we will install Skosmos on a Ubuntu or Rocky Linux Server machine. The goal is to get Skosmos 2.18 running together with an Apache Jena Fuseki 4.6.1 triple store on the same machine and serving two example vocabularies that are available as SKOS files: [STW Thesaurus](http://zbw.eu/stw/) and [UNESCO Thesaurus](http://skos.um.es/unescothes/).
 
 # SSH access to virtual host
 
@@ -373,10 +373,10 @@ To be able to clone Skosmos we'll also need to install the git client:
 $ sudo apt install git
 ```
 
-Then we can clone the Skosmos 2.16 code from GitHub into `/srv/Skosmos`:
+Then we can clone the Skosmos 2.18 code from GitHub into `/srv/Skosmos`:
 
 ```sh
-$ git clone -b v2.16-maintenance https://github.com/NatLibFi/Skosmos.git /srv/Skosmos
+$ git clone -b v2.18-maintenance https://github.com/NatLibFi/Skosmos.git /srv/Skosmos
 ```
 After git has finished cloning the repository enter it and download and install Composer for managing the library dependencies.
 
