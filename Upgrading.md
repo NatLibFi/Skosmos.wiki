@@ -7,7 +7,7 @@ The normal upgrade procedure is:
 * make a backup of your current installation, especially config.ttl (or config.inc and vocabularies.ttl for <2.0)
 * upgrade your code to the new version, either:
   * download a new version and replace the files, or
-  * switch to the new version branch using e.g. `git checkout v2.16-maintenance`
+  * switch to the new version branch using e.g. `git checkout v2.18-maintenance`
 * migrate (copy) config.ttl to your new installation if necessary, or create a new one (see [[Configuration]])
 * update Composer just in case: `php composer.phar self-update`
 * update dependencies: `php composer.phar update --no-dev`
@@ -19,6 +19,12 @@ The normal upgrade procedure is:
 * see version-specific notes below for more
 
 # Version specific notes
+
+## From Skosmos 2.17 to 2.18
+
+* The support for PHP 7.x was dropped in this release. Skosmos 2.18 runs on PHP 8.0 and 8.1.
+* Support for SEO and social media sharing metadata
+* The fallback mechanism for vocabulary titles has changed. If you don't have vocabulary titles in all of your UI languages, you should add a fallback titles without a language code. Previously, a title in any other language could be used as a fallback.
 
 ## From Skosmos 2.16 to 2.17
 
