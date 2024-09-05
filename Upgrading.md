@@ -23,8 +23,8 @@ The normal upgrade procedure is:
 ## From Skosmos 2.17 to 2.18
 
 * The support for PHP 7.x was dropped in this release. Skosmos 2.18 runs on PHP 8.0 and 8.1.
-* Support for SEO and social media sharing metadata
 * The fallback mechanism for vocabulary titles has changed. If you don't have vocabulary titles in all of your UI languages, you should add a fallback titles without a language code. Previously, a title in any other language could be used as a fallback.
+* This release brings better support for SEO and social media sharing metadata in generated HTML pages. Some of this is automatic, but extended description texts for specific page types and for individual vocabularies can be provided in global and vocabulary-specific [[Configuration]].
 
 ## From Skosmos 2.16 to 2.17
 
