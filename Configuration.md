@@ -20,6 +20,10 @@ The global gonfiguration settings, usually set at the top of the `config.ttl` fi
 | skosmos:sparqlTimeout | optional | SPARQL request timeout in seconds. | 20 |
 | skosmos:httpTimeout | optional | External HTTP request timeout in seconds. | 5 |
 | skosmos:serviceName | optional | The service name displayed in the page titles. | "Skosmos" |
+| skosmos:serviceNameLong | optional | Long version of the service name displayed in the title of the landing page. May be given in different languages using language tags. If not set, `skosmos:serviceName` will be used as a fallback. New in 2.18. | (unset) |
+| skosmos:serviceDescription | optional | Description of the service included in the HTML metadata of the landing page, used for social media sharing and SEO. May be given in different languages using language tags. New in 2.18. | (unset) |
+| skosmos:aboutDescription | optional | Description of the about page included in the HTML metadata, used for social media sharing and SEO. May be given in different languages using language tags. New in 2.18. | (unset) |
+| skosmos:feedbackDescription | optional | Description of the feedback page included in the HTML metadata, used for social media sharing and SEO. May be given in different languages using language tags. New in 2.18. | (unset) |
 | skosmos:baseHref | optional | Base URL of the installation, when running behind a [[ReverseProxy]] | (unset) |
 | skosmos:languages | optional | List of available user interface languages. | `( [ rdfs:label "en"; rdf:value "en_GB.utf8" ] )` |
 | skosmos:searchResultSize | optional | The number of search results to display per page | 20 |
@@ -57,6 +61,7 @@ Each vocabulary is expressed as a skosmos:Vocabulary instance (subclass of void:
 | -------- | --------- | ----------- | ------------------------ |
 dc:subject | optional | Category of vocabulary (see below) | If not set, the vocabulary is not shown in the vocabulary list on the front page |
 dc:title | required | Title of vocabulary (in different languages) | (unset) |
+dc:description | optional | Descrioption of vocabulary (in different languages), used in HTML metadata on the vocabulary home page. | (unset) |
 skosmos:language | required | Language(s) that the vocabulary supports. | (array) |
 void:sparqlEndpoint | optional | URI of the SPARQL endpoint containing this vocabulary | If not set, the global default SPARQL endpoint will be used. |
 void:uriSpace | required | The URI namespace for vocabulary objects. | (unset) |
