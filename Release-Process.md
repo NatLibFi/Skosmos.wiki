@@ -22,10 +22,10 @@ Steps to perform around a release:
 
 # Backporting fixes to the maintenance branch
 
-1. Make sure you're up to date and switch to the maintenance branch: `git pull && git checkout v1.2-maintenance`
-1. Go through the list of commits on the master branch and cherry-pick the ones you want to have: `git cherry-pick -x 7bd1a30a629992fd5c400b0d05e785cdb24f43aa`
+1. Make sure you're up to date and switch to the maintenance branch: `git pull && git checkout v2.18-maintenance`
+1. Go through the list of commits on the main/skosmos-2 branch and cherry-pick the ones you want to have: `git cherry-pick -x 7bd1a30a629992fd5c400b0d05e785cdb24f43aa`
 1. Push your changes to GitHub: `git push`
-1. Test that the maintenance branch works in staging: `git pull && git checkout v1.2-maintenance && php composer.phar self-update && php composer.phar update --no-dev && apachectl restart`
+1. Test that the maintenance branch works in staging: `git pull && git checkout v2.18-maintenance && php composer.phar self-update && php composer.phar update --no-dev && apachectl restart`
 1. Commit additional patches to the maintenance branch if necessary
 1. Upgrade the production installs to the new release
 1. When you have a suitable set of fixes, make a maintenance release using the GitHub UI
