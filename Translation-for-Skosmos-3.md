@@ -21,12 +21,30 @@ When the code changes, the translations need to keep up. The way to ensure this 
 
 ## When new messages are needed
 
-1. Make a change in the code that adds a new translated message into the twig templates
-2. Check that it can be extracted: `bin/console translation:extract --dump-messages en` (should be shown in the list) or `bin/console debug:translation en` (should show it as missing)
-3. Extract the message(s) and add them to the English language translation file: `bin/console translation:extract --force en --format json --prefix ""`
-4. Push the translation file to Lokalise: `bin/console translation:push lokalise --domains messages --locales en --force`
-5. In the Lokalise UI, look up the message and add translations in other languages
-6. Pull the translations back to the codebase: `bin/console translation:pull lokalise --domains messages --format json`
+### 1. Make a change in the code that adds a new translated message into the twig templates
+### 2. Check that it can be extracted: 
+
+    bin/console translation:extract --dump-messages en
+
+(should be shown in the list) or
+
+    bin/console debug:translation en
+
+(should show it as missing)
+
+### 3. Extract the message(s) and add them to the English language translation file: 
+
+    bin/console translation:extract --force en --format json --prefix ""
+
+### 4. Push the translation file to Lokalise:
+
+    bin/console translation:push lokalise --domains messages --locales en --force
+
+### 5. In the Lokalise UI, look up the message and add translations in other languages
+
+### 6. Pull the translations back to the codebase: 
+
+    bin/console translation:pull lokalise --domains messages --format json
 
 ## Removing obsolete messages
 
