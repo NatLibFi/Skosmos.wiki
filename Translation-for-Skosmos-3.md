@@ -1,7 +1,7 @@
 Translation of the Skosmos 3 user interface is handled using the following infrastructure:
-* In the Skosmos PHP backend, translations are managed using Symfony Translate
-* In the frontend code, Vue i18n is used (WIP)
-* To manage the translations to different languages, we use the Lokalise platform
+* In the Skosmos PHP backend, translations are managed using [Symfony Translation](https://symfony.com/doc/6.4/translation.html).
+* In the frontend code, Vue i18n is used (WIP, see [#1523](https://github.com/NatLibFi/Skosmos/issues/1523))
+* To manage the translations to different languages, we use the [Lokalise](https://lokalise.com/) platform.
 
 The base/default language for all messages is English, so messages in the Skosmos codebase (e.g. Twig templates and Vue templates) are in English. Translations to all other languages are maintained using Lokalise.
 
