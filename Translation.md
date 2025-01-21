@@ -1,3 +1,18 @@
+# New!
+_In progress .._
+
+The entire page will be rewritten at some point during the Skosmos 3 development, as almost all translation functionalities will change. Among other updates, we will use the Lokalise service for managing translations in collaboration with the international community as well as Symfony Console for extracting translation keys and pushing them to Lokalise.
+
+## How to use Symfony Console translation functions
+
+Before extacting translation keys, it is a good idea to test which new translation keys are being extracted:
+`php bin/console translation:extract en --prefix="" --dump-messages -vvv`
+
+Once you have confirmed the translation keys are correct, extract the keys (extracts from Twig templates and Vue components):
+`php bin/console translation:extract en --prefix="" --force --format=json`
+
+
+# Old!
 How to translate Skosmos to a new language, or to edit existing translations
 
 Translations for Skosmos user interface strings are managed in two different ways, for different languages:
