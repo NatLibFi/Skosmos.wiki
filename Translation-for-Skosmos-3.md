@@ -21,6 +21,14 @@ Open the Skosmos-3 project. You can edit the message translations under the Edit
 
 See the [onboarding guide](https://docs.lokalise.com/en/articles/2967175-onboarding-guide-for-translators) for more assistance and tips.
 
+## Enabling push access
+
+If you have write access to the English language (i.e. you are a core Skosmos developer), and need to perform push operations (see below), you will have to add a Lokalise authorization token for Symfony Translations. To generate the token, click on your profile image in Lokalise (bottom left corner), select "Profile settings", change to the "API tokens" tab and click on "Generate a token". Select the "read and write access" token type. Copy the generated token and save it in into a file called `.env.local` with the root directory of your Skosmos development installation (the `.env` file already contains a token with read-only access) in a format like this:
+
+    LOKALISE_DSN=lokalise://8890111966276e3b27f4e6.81990707:XXXXXXXX@default
+
+where XXXXXXXX is the token.
+
 # Translating Skosmos to a new language
 
 ## Adding a new project language
