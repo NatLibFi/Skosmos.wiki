@@ -3,26 +3,54 @@ Translation of the Skosmos 3 user interface is handled using the following infra
 * In the frontend code, Vue i18n is used (WIP, see [#1523](https://github.com/NatLibFi/Skosmos/issues/1523))
 * To manage the translations to different languages, we use the [Lokalise](https://lokalise.com/) platform.
 
-The base/default language for all messages is English, so messages in the Skosmos codebase (e.g. Twig templates and Vue templates) are in English. Translations to all other languages are maintained using Lokalise.
+The base/default language for all messages is English, so messages in the Skosmos codebase (e.g. Twig templates and Vue templates) are generally in English (with a few exceptions that are English-derived IDs). Translations to all other languages are maintained using Lokalise.
 
-In the Skosmos application code, translations are saved in JSON files under `resource/translations`. The files are named `messages.XX.json`, where XX is the BCP47 language code.
+In the Skosmos application code, translations are saved in JSON files under `resource/translations`. The files are named `messages.XX.json`, where XX is the BCP47 language code. These files are not intended to be edited manually; instead, the translation commands in the Symfony command line console should be used to manage them.
 
-# Editing existing translations
+# How to use Lokalise
 
-TBW. Use Lokalise.
+## Getting access
+
+In order to start using Lokalise to manage translations, you need to be added as a Contributor to the [Skosmos-3 project](https://app.lokalise.com/project/8890111966276e3b27f4e6.81990707/). Ask for an invite!
+
+Contributors can have different access levels and specific rights for particular languages. A typical translation contributor will have read access to all languages and write access to one or two selected languages that they help maintain.
+
+## Editing existing translations on Lokalise
+
+Open the Skosmos-3 project. You can edit the message translations under the Editor tab. It's possible to select either Bilingual or Multilingual view. The recommended way is to select Bilingual view with English in the left column and the target language in the right column.
+
+See the [onboarding guide](https://docs.lokalise.com/en/articles/2967175-onboarding-guide-for-translators) for more assistance and tips.
 
 # Translating Skosmos to a new language
 
-TBW. Use Lokalise.
+## Adding a new project language
+
+The first step in translating Skosmos to a new language is to add that language into the project on Lokalise. Adding a language requires administrative permissions and is done like this: in the Editor tab, change to Multilingual view, open the dropdown list of languages and select the last option "Add language". Choose the language(s) to be added and click Add.
+
+If you're a regular contributor, you will need to ask an administrator to add the language and to give you write permissions to that language.
+
+## Translating to the new language
+
+When you have permissions to edit translations, just add all the translations necessary for your language.
+
+## Adding the new language to the Skosmos codebase
+
+When the translation is complete (or nearly so), you can pull the translations from Lokalise into your local Skosmos installation:
+
+    bin/console translation:pull lokalise --domains messages --format json --force --locales XX
+
+where `XX` is the language code for your language.
+
+To test the new translations in Skosmos, you have to enable the new language in the Skosmos configuration. See the `skosmos:languages` setting under [[Configuration]].
 
 # Maintaining translations when the code changes
 
-When the code changes, the translations need to keep up. The way to ensure this is to extract the messages from the codebase and synchronize the changes to Lokalise, then pull back the translations from Lokalise to the codebase.
+When the Skosmos code changes, the translations need to keep up. The way to ensure this is to extract the messages from the codebase and synchronize the changes to Lokalise, then pull back the translations from Lokalise to the codebase.
 
 ## When new messages are needed
 
 ### 1. Make a change in the code that adds a new translated message into the twig templates
-### 2. Check that it can be extracted: 
+### 2. Check that it can be extracted from the code: 
 
     bin/console translation:extract --dump-messages en
 
@@ -55,7 +83,5 @@ Therefore, it is better to manually remove from the local file any key-value pai
 This command shows unused messages:
 
     bin/console debug:translation en
-
-However, currently it can only see messages used in Twig templates, not elsewhere in the code. So the "unused" status cannot be relied upon.
 
 TBW: how to remove unneeded messages from the translation files and from Lokalise
