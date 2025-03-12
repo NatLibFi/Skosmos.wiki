@@ -1,6 +1,6 @@
 Translation of the Skosmos 3 user interface is handled using the following infrastructure:
 * In the Skosmos PHP backend, translations are managed using [Symfony Translation](https://symfony.com/doc/6.4/translation.html).
-* In the frontend code, Vue i18n is used (WIP, see [#1523](https://github.com/NatLibFi/Skosmos/issues/1523))
+* In the frontend JS code, a custom built translation service is used
 * To manage the translations to different languages, we use the [Lokalise](https://lokalise.com/) platform.
 
 The base/default language for all messages is English, so messages in the Skosmos codebase (e.g. Twig templates and Vue templates) are generally in English (with a few exceptions that are English-derived IDs). Translations to all other languages are maintained using Lokalise.
@@ -20,14 +20,6 @@ Contributors can have different access levels and specific rights for particular
 Open the Skosmos-3 project. You can edit the message translations under the Editor tab. It's possible to select either Bilingual or Multilingual view. The recommended way is to select Bilingual view with English in the left column and the target language in the right column.
 
 See the [onboarding guide](https://docs.lokalise.com/en/articles/2967175-onboarding-guide-for-translators) for more assistance and tips.
-
-## Enabling push access
-
-If you have write access to the English language (i.e. you are a core Skosmos developer), and need to perform push operations (see below), you will have to add a Lokalise authorization token for Symfony Translations. To generate the token, click on your profile image in Lokalise (bottom left corner), select "Profile settings", change to the "API tokens" tab and click on "Generate a token". Select the "read and write access" token type. Copy the generated token and save it in into a file called `.env.local` with the root directory of your Skosmos development installation (the `.env` file already contains a token with read-only access) in a format like this:
-
-    LOKALISE_DSN=lokalise://8890111966276e3b27f4e6.81990707:XXXXXXXX@default
-
-where XXXXXXXX is the token.
 
 # Translating Skosmos to a new language
 
@@ -58,6 +50,14 @@ To test the new translations in Skosmos, you have to enable the new language in 
 **Target audience: Skosmos developers**
 
 When the Skosmos code changes, the translations need to keep up. The way to ensure this is to extract the messages from the codebase and synchronize the changes to Lokalise, then pull back the translations from Lokalise to the codebase.
+
+## Enabling Lokalise push access
+
+If you have write access to the English language (i.e. you are a core Skosmos developer), and need to perform push operations (see below), you will have to add a Lokalise authorization token for Symfony Translations. To generate the token, click on your profile image in Lokalise (bottom left corner), select "Profile settings", change to the "API tokens" tab and click on "Generate a token". Select the "read and write access" token type. Copy the generated token and save it in into a file called `.env.local` with the root directory of your Skosmos development installation (the `.env` file already contains a token with read-only access) in a format like this:
+
+    LOKALISE_DSN=lokalise://8890111966276e3b27f4e6.81990707:XXXXXXXX@default
+
+where XXXXXXXX is the token.
 
 ## How to mark messages to be translated in the Skosmos codebase
 
@@ -133,4 +133,8 @@ This command shows unused messages:
 
     bin/console debug:translation en
 
-TBW: how to remove unneeded messages from the translation files and from Lokalise
+Obsolete messages need to be removed manually both from Lokalise and from the `messages.en.json` file:
+
+1. To remove a message from Lokalise, use the UI functionality (hover over the key to show action icons, click on the Delete icon). This will remove both the (English language) key as well as all its translations to all languages.
+
+2. To remove a message from `messages.en.json`, simply edit the file and drop the line(s), making sure not to break the JSON syntax.
