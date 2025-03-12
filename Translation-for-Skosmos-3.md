@@ -31,6 +31,8 @@ where XXXXXXXX is the token.
 
 # Translating Skosmos to a new language
 
+**Target audience: users who want to use Skosmos in their own language**
+
 ## Adding a new project language
 
 The first step in translating Skosmos to a new language is to add that language into the project on Lokalise. Adding a language requires administrative permissions and is done like this: in the Editor tab, change to Multilingual view, open the dropdown list of languages and select the last option "Add language". Choose the language(s) to be added and click Add.
@@ -53,11 +55,40 @@ To test the new translations in Skosmos, you have to enable the new language in 
 
 # Maintaining translations when the code changes
 
+**Target audience: Skosmos developers**
+
 When the Skosmos code changes, the translations need to keep up. The way to ensure this is to extract the messages from the codebase and synchronize the changes to Lokalise, then pull back the translations from Lokalise to the codebase.
+
+## How to mark messages to be translated in the Skosmos codebase
+
+### Twig templates
+
+Use the `trans` filter to translate the message, e.g. `{{ "Hello world!" | trans }}`
+
+### Vue components
+
+1. Add a declaration that `$t` is a global function, e.g. `/* global Vue, $t */`
+2. Put the Vue component initialization inside a function body, so it can be initialized only after the translation service is ready
+3. Create a `computed` method for each message that needs to be translated, returning `$t("message to translate")`
+4. Use the computed method values within the Vue component
+5. Add a `waitForTranslationServiceXXX` method that calls the component initialization function (step 2) after the translation service is ready
+
+### Plain JavaScript
+
+TBW
+
+### Special case: messages from variables
+
+Sometimes the message isn't a literal string in the template, but comes from another source as a variable value. For example in Twig templates, a variable can also be used with the `trans` filter, e.g.: `{{ error_message | trans }}`
+
+To make sure that these messages are also translated, they can be added to the `extra-msgids.twig` template. This is a special Twig template that is never rendered by Skosmos, but the messages inside will be extracted just like those from other Twig templates, so that they are kept in the translation files.
 
 ## When new messages are needed
 
 ### 1. Make a change in the code that adds a new translated message into the twig templates
+
+Edit a Twig template or Vue component and add a message that needs to be translated.
+
 ### 2. Check that it can be extracted from the code: 
 
     bin/console translation:extract --dump-messages en
@@ -68,11 +99,21 @@ When the Skosmos code changes, the translations need to keep up. The way to ensu
 
 (should show it as missing)
 
+If you can't find the new message in the output of the above commands, make sure that you have marked the message as requiring translation (see above section) and try again.
+
 ### 3. Extract the message(s) and add them to the English language translation file: 
+
+Run this command:
 
     bin/console translation:extract --force en --format json --prefix ""
 
+This will add the new messages into the English language translation file `messages.en.json`, which is used as the basis for translation into other languages.
+
+Check using e.g. `git diff` that the messages that you expected were added into the file.
+
 ### 4. Push the translation file to Lokalise:
+
+Run this command:
 
     bin/console translation:push lokalise --domains messages --locales en --force
 
