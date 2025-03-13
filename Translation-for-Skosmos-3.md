@@ -39,7 +39,7 @@ When you have permissions to edit translations, just add all the translations ne
 
 When the translation is complete (or nearly so), you can pull the translations from Lokalise into your local Skosmos installation:
 
-    bin/console translation:pull lokalise --domains messages --format json --force --locales XX
+    bin/pull-translations XX
 
 where `XX` is the language code for your language.
 
@@ -91,10 +91,6 @@ Edit a Twig template or Vue component and add a message that needs to be transla
 
 ### 2. Check that it can be extracted from the code: 
 
-    bin/console translation:extract --dump-messages en
-
-(should be shown in the list) or
-
     bin/console debug:translation en
 
 (should show it as missing)
@@ -105,7 +101,7 @@ If you can't find the new message in the output of the above commands, make sure
 
 Run this command:
 
-    bin/console translation:extract --force en --format json --prefix ""
+    bin/extract-translations
 
 This will add the new messages into the English language translation file `messages.en.json`, which is used as the basis for translation into other languages.
 
@@ -115,13 +111,13 @@ Check using e.g. `git diff` that the messages that you expected were added into 
 
 Run this command:
 
-    bin/console translation:push lokalise --domains messages --locales en --force
+    bin/push-translations
 
 ### 5. In the Lokalise UI, look up the message and add translations in other languages
 
 ### 6. Pull the translations back to the codebase: 
 
-    bin/console translation:pull lokalise --domains messages --format json
+    bin/pull-translations
 
 Note! It is possible that a key-value pair removed in Lokalise does not get deleted from the local English (default) language file as a result of the `pull` command. In that case the `--force` option could be used to remove the key-value pair, but it would delete all the pairs where both the key and value are the same (e.g. 'Error': 'Error').
 
