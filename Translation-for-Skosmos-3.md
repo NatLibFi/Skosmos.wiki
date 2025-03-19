@@ -109,19 +109,27 @@ Check using e.g. `git diff` that the messages that you expected were added into 
 
 ### 4. Push the translation file to Lokalise:
 
+When your code change is getting ready for PR review, you should push the message files with the new translations to Lokalise.
+
 Run this command:
 
     bin/push-translations
 
 ### 5. In the Lokalise UI, look up the message and add translations in other languages
 
+Skosmos core developers are responsible for translations to Finnish, Swedish and English. English translations are usually not needed because the message itself is already in English in most cases.
+
+Add translations to these languages in the Lokalise UI.
+
 ### 6. Pull the translations back to the codebase: 
+
+Run this command to pull the translations back to the Skosmos codebase:
 
     bin/pull-translations
 
-Note! It is possible that a key-value pair removed in Lokalise does not get deleted from the local English (default) language file as a result of the `pull` command. In that case the `--force` option could be used to remove the key-value pair, but it would delete all the pairs where both the key and value are the same (e.g. 'Error': 'Error').
+Check that you got the translations (e.g. using `git diff`) into the message files and include them in the final pull request.
 
-Therefore, it is better to manually remove from the local file any key-value pairs that have been removed in Lokalise. The issue is known and a solution will be sought later.
+Note! It is possible that a key-value pair removed in Lokalise does not get deleted from the local English (default) language file as a result of the `pull` command. In that case the `--force` option could be used to remove the key-value pair, but it would delete all the pairs where both the key and value are the same (e.g. 'Error': 'Error'). Therefore, it is better to manually remove from the local file any key-value pairs that have been removed in Lokalise. The issue is known and a solution will be sought later.
 
 ## Removing obsolete messages
 
