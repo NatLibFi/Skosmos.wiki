@@ -38,13 +38,9 @@ On the backend side, we will still use PHP 8.x (dropping 7.x support) and Twig t
 
 The frontend will be rebuilt. We will still use Bootstrap CSS for layout. Partial page updates will be handled by Vue.js JavaScript framework (version 3), replacing  jQuery. Frontend (JS, CSS etc.) dependencies will be managed using `npm`. We will use [StandardJS](https://standardjs.com/) to manage JavaScript code linting and style.
 
-To handle REST API calls, we will most likely use Axios. Internationalization on the UI side may require a separate JS library such as i18next or FormatJS. For UI components such as the hierarchy view and concept mappings, other libraries may be needed.
+# Page Types
 
-# Implementation roadmap
-
-## Page Types
-
-### Skosmos page types are:
+## Skosmos page types are:
 - Landing Page
 - Global Search Results
 - Vocabulary Home
@@ -53,14 +49,14 @@ To handle REST API calls, we will most likely use Axios. Internationalization on
 - Error Page
 - About Page
 
-### Page Structure:
+## Page Structure:
 - base-template.twig
   - <page-type>.twig (e.g. vocab-home.twig)
      - .inc files
  
-### Page Templates:
+## Page Templates:
 
-#### Links to editable files in app.diagrams.net
+### Links to editable files in app.diagrams.net
 * [Landing](https://app.diagrams.net/#Uhttps://user-images.githubusercontent.com/578627/240568157-344bd98d-057f-41e9-9259-a2d58387ef28.svg)
 * [Global Search](https://app.diagrams.net/#Uhttps://user-images.githubusercontent.com/578627/241897092-83217ea9-aaa5-4cba-832f-7346ce3d3161.svg)
 * [Vocab Search](https://app.diagrams.net/#Uhttps://github.com/NatLibFi/Skosmos/assets/578627/c82986f0-c50d-4316-9281-6ec84afb943a.svg)
