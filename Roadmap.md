@@ -1,6 +1,6 @@
 Skosmos is developed using an agile process, which means that plans for future releases are not set in stone but instead updated as the user needs and requirements evolve. Since January 2020, main development is done in sprints. Each sprint has a set of goals and a backlog of issues that the sprint tries to resolve. If the sprint is succesful, the result is released as a Skosmos release.
 
-This page lists a number of high level goals. Actual development items are represented as GitHub issues and their development is planned and tracked through GitHub Project boards: the [Skosmos 3.0 Backlog](https://github.com/orgs/NatLibFi/projects/40) and the [NatLibFi Skosmos Backlog](https://github.com/orgs/NatLibFi/projects/41).
+This page lists a number of high level goals. Actual development items are represented as GitHub issues and their development is planned and tracked through GitHub Project boards: the [Skosmos 3.0 Backlog](https://github.com/orgs/NatLibFi/projects/40) (for development of Skosmos 3) and the [NatLibFi Skosmos Backlog](https://github.com/orgs/NatLibFi/projects/41) (more general development, including bug fixes for Skosmos 2).
 
 # Roadmap for 2025
 
