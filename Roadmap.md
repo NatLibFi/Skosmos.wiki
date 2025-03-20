@@ -13,6 +13,7 @@ This page lists a number of high level goals. Actual development items are repre
 ## Sprint 2 (March 2025)
 
 * Localization infrastructure completed: all UI elements can now be localized
+* Improved search facilities, layout fixes, misc. functionality improvements
 * First alpha release Skosmos 3.0-alpha.1
 
 ## Sprint 3 (May 2025)
