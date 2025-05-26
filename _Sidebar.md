@@ -17,14 +17,18 @@
   - [[REST API]]
   - [[ServingLinkedData]]
   - [[Vocabularies]]
+* Skosmos 3 development
+  - [[Skosmos 3.0 Architecture]]
+  - [[Cypress UI tests]]
+  - [[Cypress AXE accessibility testing]]
+  - [[Translation for Skosmos 3]]
 * Development
   - [[Roadmap]]
   - [[Backend architecture]] 
   - [[Branches and Tags]]
   - [[Release Process]]
+  - [[Translation]]
   - [[Continuous Integration Services]]
   - [[Unit and Integration Tests]]
-  - [[Cypress UI tests]]
-  - [[Translation]]
 * Support
   - [[FAQ and Troubleshooting]]
