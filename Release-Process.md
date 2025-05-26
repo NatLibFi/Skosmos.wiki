@@ -1,3 +1,5 @@
+Note! This page is for Skosmos 2. For Skosmos 3, see [[Skosmos 3 Release Process]].
+
 Steps to perform around a release:
 
 1. Update to the latest translations from Transifex. If there are any changes, create a PR with the changes, merge it and add it to the Release Notes.
