@@ -1,6 +1,6 @@
 Steps to perform a Skosmos 3 alpha/beta release:
 
-1. Make sure package dependencies are up to date and installable without any breakage: `php composer.phar self-update && php composer.phar update`
+1. Make sure package dependencies are up to date and installable without any breakage: `php composer.phar self-update && php composer.phar update && npm install`
 1. In your own dev environment: Update the Skosmos version number in `composer.json` to match the upcoming release (i.e. remove the `-dev` suffix) and commit this to the `main` branch (`git commit -a -m "set version 3.0-alpha.2 for release"`) and push to GitHub
 1. Make a release from the maintenance branch using the [GitHub Releases](https://github.com/NatLibFi/Skosmos/releases) UI: Tag version "v3.0-alpha.2", target branch is the `main`, the title is "Skosmos 3.0-alpha.2", enter the release notes (you can use the Generate release notes button for a starting point), and press Publish
 1. Announce the release on [skosmos-users](https://groups.google.com/forum/#!forum/skosmos-users): copy the text from the GitHub release page into a new post
