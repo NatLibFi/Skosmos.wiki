@@ -12,9 +12,9 @@ A plugin consists of a folder, with a unique name. The folder name is also used 
 }
 ```
 
-The **js** resources are used to define JavaScript files used in the plugin. They are loaded for every page and are located near the bottom of HTML `<body>` section.
+The **js** resources are used to define JavaScript files used in the plugin. They are loaded for every page and are located near the bottom of HTML `<body>` section, specified in `scripts.inc.twig`.
 
-The **css** resources are used to define CSS stylesheets used in the plugin. They are aslo loaded for each page and are located within the HTML `<head>` section.
+The **css** resources are used to define CSS stylesheets used in the plugin. They are also loaded for each page and are located within the HTML `<head>` section, specified in `base-template.twig`.
 
 The **callback** resources are used to define JavaScript functions that are called for each loaded page.
 
