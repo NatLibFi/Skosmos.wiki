@@ -22,6 +22,7 @@
   - [[Cypress UI tests]]
   - [[Cypress AXE accessibility testing]]
   - [[Translation for Skosmos 3]]
+  - [[Plugins for Skosmos 3]]
 * Development
   - [[Roadmap]]
   - [[Backend architecture]] 
