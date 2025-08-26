@@ -11,7 +11,7 @@ This page had more information about Skosmos under Docker before, but that infor
 
 ## Troubleshooting
 
-1. Check the logs when running `docker-compose` or `docker build`. Anything like error messages, or containers exiting instead of running may indicate the problem.
+1. Check the logs when running `docker-compose` or `docker build`. Anything like error messages, or containers exiting instead of running may indicate the problem..
 2. If you are using `docker-compose`, it is a good idea to run `docker-compose ps` after starting your services to confirm everything is running as expected. For instance, at the time of writing, the Skosmos installation in Docker Compose is expected to create three services (Skosmos, Jena Fuseki, and Varnish cache.)
 3. Check `docker stats` to see if your CPU or memory are limiting the images, also check `top` and/or `htop` in case of performance issues.
 4. If you are re-trying something on your Docker Compose installation (e.g. development), after changing the configuration it might be a good idea to stop and remove volumes, then force recreation and load the data, to start with a clean environment. This can be done with the following commands: `docker-compose down -v` and `docker-compose up --force-recreate`
