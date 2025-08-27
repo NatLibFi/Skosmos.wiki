@@ -15,3 +15,20 @@ This page had more information about Skosmos under Docker before, but that infor
 2. If you are using `docker-compose`, it is a good idea to run `docker-compose ps` after starting your services to confirm everything is running as expected. For instance, at the time of writing, the Skosmos installation in Docker Compose is expected to create three services (Skosmos, Jena Fuseki, and Varnish cache.)
 3. Check `docker stats` to see if your CPU or memory are limiting the images, also check `top` and/or `htop` in case of performance issues.
 4. If you are re-trying something on your Docker Compose installation (e.g. development), after changing the configuration it might be a good idea to stop and remove volumes, then force recreation and load the data, to start with a clean environment. This can be done with the following commands: `docker-compose down -v` and `docker-compose up --force-recreate`
+
+## Using Pre-built Docker Images (Works with Skosmos 3)
+
+You can view the tags associated with Skosmos releases in its [Quay.io repository](https://quay.io/repository/natlibfi/skosmos). For more details about releases and their related tags, see our [Releases page](https://github.com/NatLibFi/Skosmos/releases).
+
+### Tags
+
+Our releases follow semantic versioning and we apply it on Quay.io as follows:
+
+- The `latest` tag always points to the most recent release.  
+- When a patch version changes, a corresponding minor version tag is also created.  
+- For each `nn.nn.nn` release tag, a date-tagged version also exists.  
+
+### Pulling from Quay.io
+
+You can either pull the Docker image separately with ```docker pull quay.io/natlibfi/skosmos:[tag]``` and then run a container from it as you prefer or you can both pull and run it in a single command
+```docker run -d --name skosmos-test -p 8080:80 quay.io/natlibfi/skosmos:[tag]```.
