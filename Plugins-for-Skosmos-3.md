@@ -45,6 +45,10 @@ This will initialize the plugins "*plugin1*", "*plugin2*", and "*plugin3*" for a
 
 The second method to enable plugins is through vocabulary-specific configuration. This is done via the `skosmos:vocabularyPlugins` property. This property is added to each `skosmos:Vocabulary`, zero or multiple times.
 
+#### Changes from Skosmos 2
+
+Vocabulary-level plugin configuration has been simplified in Skosmos 3 compared to Skosmos 2, which had many overlapping mechanisms. The `skosmos:hasParamPlugin` and `skosmos:hasPlugin` configuration settings for vocabularies have been removed in Skosmos 3. Instead, `skosmos:vocabularyPlugins` is the only vocabulary-level configuration property.
+
 ```turtle
 :ysa a skosmos:Vocabulary, void:Dataset ;
     dc:title "YSA - Yleinen suomalainen asiasanasto"@fi,
