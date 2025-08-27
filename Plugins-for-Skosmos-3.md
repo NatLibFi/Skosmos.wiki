@@ -27,7 +27,6 @@ When you install Skosmos, there should be a folder in the root of the applicatio
 For each request, Skosmos loads the content of each **enabled plugin's** `plugin.json`, and utilizes its resources, as explained in the previous section.
 
 Plugins are enabled in the configuration file, `config.ttl`. There are four ways to enable plugins. This is explained in the next section.
-
 ## Enabling Plugins
 
 ### Global Plugins
@@ -44,7 +43,7 @@ This will initialize the plugins "*plugin1*", "*plugin2*", and "*plugin3*" for a
 
 ### Vocabulary-specific Plugins
 
-The second method to enable plugins is through vocabulary-specific configuration. This is done via the `skosmos:usePlugin` property. This property is added to each `skosmos:Vocabulary`, zero or multiple times.
+The second method to enable plugins is through vocabulary-specific configuration. This is done via the `skosmos:vocabularyPlugins` property. This property is added to each `skosmos:Vocabulary`, zero or multiple times.
 
 ```turtle
 :ysa a skosmos:Vocabulary, void:Dataset ;
@@ -53,17 +52,18 @@ The second method to enable plugins is through vocabulary-specific configuration
         "YSA - General Finnish thesaurus"@en ;
     # ...
     void:sparqlEndpoint <http://api.dev.finto.fi/sparql> ;
-    skosmos:usePlugin "plugin1" ;
-    skosmos:usePlugin "plugin2" ;
+    skosmos:vocabularyPlugins ( "plugin1" "plugin2" ) ;
     skosmos:sparqlGraph <http://www.yso.fi/onto/ysa/>
 .
 ```
 
-This will initialize plugins "*plugin1*" and "*plugin2*" for the vocabulary `ysa`. These plugins will appear only on the pages of the vocabularies for which they were enabled via the `skosmos:usePlugin` property.
+This will initialize plugins "*plugin1*" and "*plugin2*" for the vocabulary `ysa`. These plugins will appear only on the pages of the vocabularies for which they were enabled via the `skosmos:vocabularyPlugins` property. 
+
+The `skosmos:vocabularyPlugins` property determines both the enabling and ordering of vocabulary-specific and global plugins. The list can contain either plugin names as plain literals or references to parameterized plugin resources (see below). The order in the list determines the execution and rendering order of the plugins.
 
 ### Parameterized Plugins
 
-The third way to enable plugins is to use the `skosmos:useParamPlugin` property. This can be added to a vocabulary multiple times if needed, which then enables those plugins for the vocabulary and it's concept pages.
+It is possible to include parameterized plugin resources in the `skosmos:vocabularyPlugins` list. These resources must be of type `skosmos:ParameterizedPlugin` and contain a `skosmos:usePlugin` property to identify the plugin, along with `skosmos:parameters` containing the plugin-specific configuration.
 
 ```turtle
 :ysa a skosmos:Vocabulary, void:Dataset ;
@@ -72,7 +72,7 @@ The third way to enable plugins is to use the `skosmos:useParamPlugin` property.
         "YSA - General Finnish thesaurus"@en ;
     # ...
     void:sparqlEndpoint <http://api.dev.finto.fi/sparql> ;
-    skosmos:useParamPlugin :messageWidget ;
+    skosmos:vocabularyPlugins ( "plugin2" :messageWidget "plugin1" ) ;
     skosmos:sparqlGraph <http://www.yso.fi/onto/ysa/>
 .
 
@@ -81,7 +81,7 @@ The third way to enable plugins is to use the `skosmos:useParamPlugin` property.
                 skosmos:parameters [
                         a schema:PropertyValue ;
                         schema:propertyID "msg";
-                        Schema:value "Message in Finnish"@fi, "Message in Swedish"@sv, “Default message without language code”;
+                        Schema:value "Message in Finnish"@fi, "Message in Swedish"@sv, "Default message without language code";
                     ] ,
                     [
                         a schema:PropertyValue ;
@@ -96,25 +96,6 @@ The third way to enable plugins is to use the `skosmos:useParamPlugin` property.
 ```
 
 This way it is possible to pass parameters to a plugin. The plugin is identified by `skosmos:usePlugin` determined for the `:messageWidget` resource. Each parameter is identified by `schema:propertyID`. The parameters are accessible through the global `window.SKOSMOS.pluginParameters` JavaScript object. It is up to the plugin to interpret these parameters. An example of this can be seen [here](https://github.com/NatLibFi/Skosmos-widget-message).
-
-### Plugin order
-
-The fourth way to enable plugins is the `skosmos:vocabularyPlugins` property. `skosmos:vocabularyPlugins` can have a list of names of global and vocabulary specific plugins or references to plugin resources e. g. parameterized plugins. `skosmos:vocabularyPlugins` orders the execution and rendering of vocabulary-specific and global plugins.
-
-```turtle
-:ysa a skosmos:Vocabulary, void:Dataset ;
-    dc:title "YSA - Yleinen suomalainen asiasanasto"@fi,
-        "YSA - Allmän tesaurus på finska"@sv,
-        "YSA - General Finnish thesaurus"@en ;
-    # ...
-    void:sparqlEndpoint <http://api.dev.finto.fi/sparql> ;
-    skosmos:vocabularyPlugins ( "plugin2" :messageWidget "plugin1" ) ;
-    skosmos:sparqlGraph <http://www.yso.fi/onto/ysa/>
-
-:messageWidget  a skosmos:ParameterizedPlugin ;
-```
-
-If a vocabulary-specific plugin name or resource is listed in `skosmos:vocabularyPlugins`, `skosmos:usePlugin` is not needed in configuration.
 
 ## Backup and Log monitoring
 
