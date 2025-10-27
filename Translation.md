@@ -1,5 +1,4 @@
-# New!
-_In progress .._
+# Notice about Skosmos 3
 
 The entire page will be rewritten at some point during the Skosmos 3 development, as almost all translation functionalities will change. Among other updates, we will use the Lokalise service for managing translations in collaboration with the international community as well as Symfony Console for extracting translation keys and pushing them to Lokalise.
 
