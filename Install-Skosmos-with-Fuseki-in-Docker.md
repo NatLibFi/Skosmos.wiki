@@ -26,7 +26,6 @@ Our releases follow semantic versioning and we apply it on Quay.io as follows:
 
 - The `latest` tag always points to the most recent release.  
 - When a patch version changes, a corresponding minor version tag is also created.  
-- For each `nn.nn.nn` release tag, a date-tagged version also exists.  
 
 ### Pulling from Quay.io
 
