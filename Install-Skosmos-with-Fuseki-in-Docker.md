@@ -18,7 +18,7 @@ This page had more information about Skosmos under Docker before, but that infor
 
 ## Using Pre-built Docker Images (Works with Skosmos 3)
 
-You can view the tags associated with Skosmos releases in its [Quay.io repository](https://quay.io/repository/natlibfi/skosmos). For more details about releases and their related tags, see our [Releases page](https://github.com/NatLibFi/Skosmos/releases).
+You can view the tags associated with Skosmos releases in its [Quay.io repository](https://quay.io/repository/natlibfi/skosmos?tab=tags). For more details about releases and their related tags, see our [Releases page](https://github.com/NatLibFi/Skosmos/releases).
 
 ### Tags
 
