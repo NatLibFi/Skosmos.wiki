@@ -16,4 +16,4 @@ Sometimes adding content to the predefined slots is not enough, for example if y
 
 You can override a specific Skosmos template by copying the .twig file from `src/view/` into `custom-templates` and then editing it to suit your needs. Skosmos will prefer the version of the template under `custom-templates`.
 
-**Note!** Doing this will make future Skosmos upgrades more challenging! There may be changes in the original template under `src/view/` that will not be automatically transferred to the customized version under `custom-templates`. You will have to check for this and adapt the customized template according to the changes in the original template.
+**Warning!** Doing this will make future Skosmos upgrades more challenging! In a new version of Skosmos there may be changes in the original templates under `src/view/` that will not be automatically transferred to the customized version under `custom-templates`. You will have to check for this and adapt your customized template according to the changes in the original Skosmos template.
