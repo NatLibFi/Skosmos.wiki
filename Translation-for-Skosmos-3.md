@@ -11,15 +11,40 @@ In the Skosmos application code, translations are saved in JSON files under `res
 
 ## Getting access
 
-In order to start using Lokalise to manage translations, you need to be added as a Contributor to the [Skosmos-3 project](https://app.lokalise.com/project/8890111966276e3b27f4e6.81990707/). Ask for an invite!
+The translation system in Skosmos 3.0 is built on Symfony and it fetches its translations from a centralized localization and translation management platform called [Lokalise](https://lokalise.com/). In order to start using Lokalise to manage translations, you need to be added as a Contributor to the [Skosmos-3 project](https://app.lokalise.com/project/8890111966276e3b27f4e6.81990707/).
 
-Contributors can have different access levels and specific rights for particular languages. A typical translation contributor will have read access to all languages and write access to one or two selected languages that they help maintain.
+Contributors can have different access levels and specific rights for particular languages. A typical translation contributor will have read access (Reviewer) to all languages and write access (Translator) to one or two selected languages that they help maintain.
+
+## How to become a contributor
+
+1. Send an email to: finto-posti@helsinki.fi
+
+Please tell us:
+- your name and email address
+- which role you would like (roles listed below)
+- which language(s) you want to translate
+- website / LinkedIn / or something similar (optional information)
+
+2. We will add you as a contributor to the Skosmos translation project.
+
+3. You will receive an invitation from Lokalise.
+
+4. Accept the invitation and you will get access to the Skosmos project and the right to submit translations.
+
+### Contributor roles:
+Manager
+Developer
+Content creator
+Reviewer (for all)
+Translator (one or two langs per translator)
 
 ## Editing existing translations on Lokalise
 
-Open the Skosmos-3 project. You can edit the message translations under the Editor tab. It's possible to select either Bilingual or Multilingual view. The recommended way is to select Bilingual view with English in the left column and the target language in the right column.
+Open the [Skosmos-3 project](https://app.lokalise.com/project/8890111966276e3b27f4e6.81990707/). You can edit the message translations under the Editor tab. It's possible to select either Bilingual or Multilingual view. The recommended way is to select Bilingual view with English in the left column and the target language in the right column.
 
 See the [onboarding guide](https://docs.lokalise.com/en/articles/2967175-onboarding-guide-for-translators) for more assistance and tips.
+
+If you run into any issues, you can also contact the Finto team by email at [finto-posti@helsinki.fi](mailto:finto-posti@helsinki.fi).
 
 # Translating Skosmos to a new language
 
