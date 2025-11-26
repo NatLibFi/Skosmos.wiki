@@ -32,11 +32,11 @@ Please tell us:
 4. Accept the invitation and you will get access to the Skosmos project and the right to submit translations.
 
 ### Contributor roles:
-Manager
-Developer
-Content creator
-Reviewer (for all)
-Translator (one or two langs per translator)
+- Manager
+- Developer
+- Content creator
+- Reviewer (for all)
+- Translator (one or two langs per translator)
 
 ## Editing existing translations on Lokalise
 
