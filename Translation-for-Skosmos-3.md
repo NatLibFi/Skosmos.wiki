@@ -54,7 +54,7 @@ If you run into any issues, you can also contact the Finto team by email at [fin
 
 The first step in translating Skosmos to a new language is to add that language into the project on Lokalise. Adding a language requires administrative permissions and is done like this: in the Editor tab, change to Multilingual view, open the dropdown list of languages and select the last option "Add language". Choose the language(s) to be added and click Add.
 
-If you're a regular contributor, you will need to ask an administrator to add the language and to give you write permissions to that language.
+If you're a regular contributor, you will need to ask an [administrator](mailto:finto-posti@helsinki.fi) to add the language and to give you write permissions to that language.
 
 ## Translating to the new language
 
