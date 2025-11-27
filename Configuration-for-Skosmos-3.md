@@ -37,7 +37,7 @@ The global gonfiguration settings, usually set at the top of the `config.ttl` fi
 | skosmos:feedbackSender | optional | Email address to set as the sender for the feedback messages. | (unset) |
 | skosmos:feedbackEnvelopeSender | optional | Email address to set as the envelope sender for the feedback messages. | (unset) |
 | skosmos:uiLanguageDropdown | optional | Whether to display the UI language selection as a dropdown. This can be useful if you have more than 3 user interface languages. | `false` |
-| skosmos:uiDevMode | optional | whether to use development build of Vue. This can be useful when developing Skosmos or new plugins. | `false` |
+| skosmos:uiDevMode | optional | Whether to use development build of Vue. This can be useful when developing Skosmos or new plugins. | `false` |
 | skosmos:feedbackHoneypotEnabled | optional | Whether to include a more advanced honeypot in the feedback form. Should help with spam bots. Can be disabled in case of problems. | `true` |
 | skosmos:feedbackHoneypotTime | optional | Customize the minimum time that needs to pass before the feedback form is submitted. Default value of 5 seconds should be fast enough for real users. | 5 |
 | skosmos:globalPlugins | optional | List of global [[Plugins]] to enable | `()` |
