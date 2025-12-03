@@ -16,11 +16,6 @@ Skosmos is a web-based tool providing services for accessing controlled vocabula
 * [[Install Skosmos with Fuseki in Docker]] - using Skosmos within a Docker container
 * [[Install Skosmos using a Vagrant VM]] - using Skosmos within a Vagrant virtual machine
 
-## Somewhat outdated documentation but possibly still useful
-
-* [[Installation]] - old install guide, short but not very specific
-* [[InstallFusekiJenaText]] - setting up Fuseki1; nowadays we recommend Fuseki2, see [[InstallTutorial]]
-
 # About the software
 
 * [[Data Model]] - requirements for vocabulary data (SKOS + some spported extensions)
