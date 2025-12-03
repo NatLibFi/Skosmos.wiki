@@ -9,14 +9,7 @@ See the `README.md` and other files in the [./dockerfiles/](https://github.com/N
 
 This page had more information about Skosmos under Docker before, but that information is mostly outdated because of improvements made in Skosmos 2.10. If you like you can still consult the [previous version](https://github.com/NatLibFi/Skosmos/wiki/Install-Skosmos-with-Fuseki-in-Docker/f7eabdf28f62d4a77774dd2e03385a6aab39216c) for reference.
 
-## Troubleshooting
-
-1. Check the logs when running `docker-compose` or `docker build`. Anything like error messages, or containers exiting instead of running may indicate the problem.
-2. If you are using `docker-compose`, it is a good idea to run `docker-compose ps` after starting your services to confirm everything is running as expected. For instance, at the time of writing, the Skosmos installation in Docker Compose is expected to create three services (Skosmos, Jena Fuseki, and Varnish cache.)
-3. Check `docker stats` to see if your CPU or memory are limiting the images, also check `top` and/or `htop` in case of performance issues.
-4. If you are re-trying something on your Docker Compose installation (e.g. development), after changing the configuration it might be a good idea to stop and remove volumes, then force recreation and load the data, to start with a clean environment. This can be done with the following commands: `docker-compose down -v` and `docker-compose up --force-recreate`
-
-## Using Pre-built Docker Images (Works with Skosmos 3)
+## Using Pre-built Docker Images (Starting from Skosmos 3.0)
 
 You can view the tags associated with Skosmos releases in its [Quay.io repository](https://quay.io/repository/natlibfi/skosmos?tab=tags). For more details about releases and their related tags, see our [Releases page](https://github.com/NatLibFi/Skosmos/releases).
 
@@ -31,3 +24,10 @@ Our releases follow semantic versioning and we apply it on Quay.io as follows:
 
 You can either pull the Docker image separately with ```docker pull quay.io/natlibfi/skosmos:[tag]``` and then run a container from it as you prefer or you can both pull and run it in a single command
 ```docker run -d --name skosmos-test -p 8080:80 quay.io/natlibfi/skosmos:[tag]```.
+
+## Troubleshooting
+
+1. Check the logs when running `docker-compose` or `docker build`. Anything like error messages, or containers exiting instead of running may indicate the problem.
+2. If you are using `docker-compose`, it is a good idea to run `docker-compose ps` after starting your services to confirm everything is running as expected. For instance, at the time of writing, the Skosmos installation in Docker Compose is expected to create three services (Skosmos, Jena Fuseki, and Varnish cache.)
+3. Check `docker stats` to see if your CPU or memory are limiting the images, also check `top` and/or `htop` in case of performance issues.
+4. If you are re-trying something on your Docker Compose installation (e.g. development), after changing the configuration it might be a good idea to stop and remove volumes, then force recreation and load the data, to start with a clean environment. This can be done with the following commands: `docker-compose down -v` and `docker-compose up --force-recreate`
