@@ -1,6 +1,8 @@
 # Introduction
 
-The current major version of Skosmos, 2.0, was released in August 2018. The current visual design was created with the help of Hahmo Design studio in 2014, in time for the Skosmos 0.4 release. The frontend and backend architecture is even older, dating from the early days around 2011-2012, when the codebase was created at the SeCo research group and was called ONKI Light. In more than 10 years, the application has grown and gained new functionalities as well as accumulated technical debt. We believe it is time for an architectural refresh especially on the frontend side. The visual design is also starting to look a bit dated, it is limiting the implementation of new features and better accessibility, and it does not work very well on mobile devices, so a redesign is sorely needed.
+This page documents the design decisions made when Skosmos 3 development was started. It is now mainly a historical document about the design choices and background.
+
+Skosmos 2.0, was released in August 2018. The visual design was created with the help of Hahmo Design studio in 2014, in time for the Skosmos 0.4 release. The frontend and backend architecture is even older, dating from the early days around 2011-2012, when the codebase was created at the SeCo research group and was called ONKI Light. In more than 10 years, the application has grown and gained new functionalities as well as accumulated technical debt. We believe it is time for an architectural refresh especially on the frontend side. The visual design is also starting to look a bit dated, it is limiting the implementation of new features and better accessibility, and it does not work very well on mobile devices, so a redesign is sorely needed.
 
 # Current architecture pros and cons
 
