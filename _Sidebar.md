@@ -19,7 +19,6 @@
   - [[Vocabularies]]
 * Development
   - [[Roadmap]]
-  - [[Backend architecture]] 
   - [[Branches and Tags]]
   - [[Release Process]]
   - [[Translation]]
@@ -27,6 +26,7 @@
   - [[Unit and Integration Tests]]
   - [[Cypress UI tests]]
   - [[Cypress AXE accessibility testing]]
-  - [[Skosmos 3.0 Architecture]]
+  - [[Backend architecture]] 
+  - [[Skosmos 3 Design Decisions]]
 * Support
   - [[FAQ and Troubleshooting]]
