@@ -7,12 +7,13 @@ The normal upgrade procedure is:
 * make a backup of your current installation, especially config.ttl (or config.inc and vocabularies.ttl for <2.0)
 * upgrade your code to the new version, either:
   * download a new version and replace the files, or
-  * switch to the new version branch using e.g. `git checkout v2.18-maintenance`
+  * switch to the new version branch using e.g. `git checkout v3.0-maintenance`
 * migrate (copy) config.ttl to your new installation if necessary, or create a new one (see [[Configuration]])
 * update Composer just in case: `php composer.phar self-update`
 * update dependencies: `php composer.phar update --no-dev`
   * If you want to do your own development, run unit tests, generate documentation etc., you should omit the `--no-dev` option and Composer will install required packages for development as well.
   * if Composer asks for your Github username and password, you may have hit the Github API rate limit - see the [Composer documentation](https://getcomposer.org/doc/articles/troubleshooting.md#api-rate-limit-and-oauth-tokens) for details (either give your username/password or use an OAuth token)
+* (Skip this if you are upgrading to any version of Skosmos 2) Update the Node packages by running `npm install` and if you don’t want to update development dependencies, run `npm install --production` instead.
 * clear Twig template cache (default location: `/tmp/skosmos-template-cache`)
 * restart Apache (this will clear gettext and APC caches - reloading is not enough!)
 * clear your browser cache, as it may contain JavaScript or CSS files from the old version
@@ -31,7 +32,7 @@ The normal upgrade procedure is:
 
 * The support for PHP 7.x was dropped in this release. Skosmos 2.18 runs on PHP 8.0 and 8.1.
 * The fallback mechanism for vocabulary titles has changed. If you don't have vocabulary titles in all of your UI languages, you should add a fallback titles without a language code. Previously, a title in any other language could be used as a fallback.
-* This release brings better support for SEO and social media sharing metadata in generated HTML pages. Some of this is automatic, but extended description texts for specific page types and for individual vocabularies can be provided in global and vocabulary-specific [[Configuration]].
+* This release brings better support for SEO and social media sharing metadata in generated HTML pages. Some of this is automatic, but extended description texts for specific page types and for individual vocabularies can be provided in global and vocabulary-specific [[Configuration-for-Skosmos-2]].
 
 ## From Skosmos 2.16 to 2.17
 
@@ -56,7 +57,7 @@ The normal upgrade procedure is:
 
 * You can now do theming in Skosmos by overriding CSS custom properties ("CSS variables") that define the colors used in the user interface. Take a look at the colors defined at the top of the [styles.css](https://github.com/NatLibFi/Skosmos/blob/skosmos-2/resource/css/styles.css) file and PR #1226 where this feature was implemented.
 * If your vocabulary uses dct:modified timestamps and uses deprecated concepts, it is now possible to configure these separately with properties `skosmos:showChangeList "true"` and `skosmos:showDeprecatedChanges "true"`. The former generates a tab in the vocabulary sidebar with a list of latest concepts. The latter shows also deprecated concepts in this list, with a redirect to the replacing concept if such is present in the same vocabulary. The option of showing the deprecated concepts will double the loading time of the change list tab.
-* It is now possible to configure property labels and tooltips for the concept page, with `skosmos:propertyLabelOverride` configuration option. Refer to [Configuration page](https://github.com/NatLibFi/Skosmos/wiki/Configuration) for further information.
+* It is now possible to configure property labels and tooltips for the concept page, with `skosmos:propertyLabelOverride` configuration option. Refer to [Skosmos 2 configuration page](https://github.com/NatLibFi/Skosmos/wiki/Configuration-for-Skosmos-2) for further information.
 
 ## From Skosmos 2.11 to 2.12
 
@@ -129,7 +130,7 @@ In the Skosmos version 2.8, several major changes have been made in the HTML str
 
 * As of 1.9, installing Skosmos dependencies requires PHP version 5.6 or newer. However, this can be circumvented by removing two development related dependencies from the composer.json file locally before running composer. These are "symfony/dom-crawler" and "mockery/mockery".
 
-* There are two new configurable settings (UI_HONEYPOT_ENABLE and UI_HONEYPOT_TIME) for fine tuning the new feedback form honeypot. The new honeypot should prevent spam more effectively than the old one. More details at the [configuration page of this wiki](https://github.com/NatLibFi/Skosmos/wiki/Configuration).
+* There are two new configurable settings (UI_HONEYPOT_ENABLE and UI_HONEYPOT_TIME) for fine tuning the new feedback form honeypot. The new honeypot should prevent spam more effectively than the old one. More details at the [Skosmos 2 configuration page of this wiki](https://github.com/NatLibFi/Skosmos/wiki/Configuration-for-Skosmos-2).
 
 ## From Skosmos 1.7 to 1.8
 

@@ -21,7 +21,6 @@
   - [[Cypress UI tests]]
   - [[Cypress AXE accessibility testing]]
   - [[Plugins for Skosmos 3]]
-  - [[Configuration for Skosmos 3]]
   - [[Custom templates]]
 * Development
   - [[Roadmap]]
