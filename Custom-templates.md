@@ -12,7 +12,7 @@ Skosmos-generated pages have predefined slots, usually `div` elements, for inser
 
 # Overriding Skosmos templates
 
-Sometimes adding content to the predefined slots is not enough, for example if you want to remove elements from the UI or add content in another location outside the slots. Usually the best way for deeper customization is to use [plugins](Plugins-for-Skosmos-3), but that may not always be feasible.
+Sometimes adding content to the predefined slots is not enough, for example if you want to remove elements from the UI or add content in another location outside the slots. Usually the best way for deeper customization is to use [plugins](Plugins), but that may not always be feasible.
 
 You can override a specific Skosmos template by copying the .twig file from `src/view/` into `custom-templates` and then editing it to suit your needs. Skosmos will prefer the version of the template under `custom-templates`.
 

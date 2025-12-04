@@ -49,7 +49,7 @@ The normal upgrade procedure is:
 
 ## From Skosmos 2.13 to 2.14
 
-* There have been changes to the configuration of [[Plugins]]. In particular, the order in which plugins are configured determines the order of plugin initialization and order of callbacks.
+* There have been changes to the configuration of [[Plugins-for-Skosmos-2]]. In particular, the order in which plugins are configured determines the order of plugin initialization and order of callbacks.
 * Skosmos has been tested to work with Fuseki 4.4.0 and unit tests are now using that version. We recommend upgrading Fuseki to a recent release, in which the log4j security issues have been addressed.
 * It is now possible to run Skosmos with PHP 8.0 as well as older versions 7.2, 7.3 and 7.4.
 
@@ -94,7 +94,7 @@ In the Skosmos version 2.8, several major changes have been made in the HTML str
 
 ## From Skosmos 2.4 to 2.5
 
-* There is now support for parameterized (configurable) plugins. For example, [the message plugin can now be customized with a message](https://github.com/NatLibFi/Skosmos/wiki/Plugins#parameterized-plugins).
+* There is now support for parameterized (configurable) plugins. For example, [the message plugin can now be customized with a message](https://github.com/NatLibFi/Skosmos/wiki/Plugins-for-Skosmos-2#parameterized-plugins).
 
 ## From Skosmos 2.3 to 2.4
 
