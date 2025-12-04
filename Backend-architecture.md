@@ -30,7 +30,7 @@ The Resolver submodule is responsible for connecting to external resolution serv
 
 ## View
 
-The View module consists of Twig templates for generating HTML pages. The main template that generates the overall HTML page structure is called `light.twig`. It is extended by many templates specific to particular page types. There are also common shared template blocks `concept-shared` and `vocab-shared` that other templates include, in subroutine call style.
+The View module consists of Twig templates for generating HTML pages. The main template that generates the overall HTML page structure is called `base-template.twig`. It is extended by many templates specific to particular page types.
 
 ## Controller
 
@@ -42,10 +42,10 @@ The scripts `index.php` and `rest.php` function as entry points into the PHP app
 
 A `.htaccess` file (for Apache) is used to rewrite URLs to these entry point scripts.
 
-# Static resources (CSS, images, JavaScript)
+# Frontend and static resources (CSS, images, JavaScript)
 
-The static resources that are part of the frontend live under the `resources/` directory. In addition, some frontend libraries (e.g. Bootstrap and jQuery) are managed by Composer and stored under the `components` directory.
+The static resources that are part of the frontend live under the `resources/` directory. In addition, some frontend libraries (e.g. Bootstrap and Vue) are managed by `npm`.
 
 # Translation files
 
-The translation files store the language-specific strings visible in the UI in the traditional gettext format. They are stored under `resource/translations/`. The `*.po` files contain the strings in a plain text format that is then compiled to the binary `*.mo` format for actual use. See [[Translation]] for some more details.
+The translation files store the language-specific strings visible in the UI in JSON format. They are stored under `resource/translations/`. The `*.json` files contain the translations for individual languages. See [[Translation]] for some more details.
