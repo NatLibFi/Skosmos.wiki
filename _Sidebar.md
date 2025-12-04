@@ -24,7 +24,6 @@
   - [[Plugins for Skosmos 3]]
   - [[Configuration for Skosmos 3]]
   - [[Custom templates]]
-  - [[Skosmos 3 Release Process]]
 * Development
   - [[Roadmap]]
   - [[Backend architecture]] 
