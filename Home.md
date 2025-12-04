@@ -4,9 +4,7 @@ Skosmos is a web-based tool providing services for accessing controlled vocabula
 
 # What's new
 
-Here you can see the latest major changes to Skosmos at a glance and you can view more detailed descriptions on the [[Upgrading]] page and in the Git [commit history](https://github.com/NatLibFi/Skosmos/commits/main/).
-
-Lorem ipsum dolores ...
+The latest Skosmos releases can be found on the [Releases](https://github.com/NatLibFi/Skosmos/releases) page.
 
 # Installing, configuring and using Skosmos
 
