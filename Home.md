@@ -18,7 +18,6 @@ The latest Skosmos releases can be found on the [Releases](https://github.com/Na
 * [[ReverseProxy]] - hints for running Skosmos behind a HTTP reverse proxy such as Varnish or nginx
 * [[ServingLinkedData]] - how to set up Skosmos to serve vocabulary URI requests with content negotiation and RDF data
 * [[Install Skosmos with Fuseki in Docker]] - using Skosmos within a Docker container
-* [[Install Skosmos using a Vagrant VM]] - using Skosmos within a Vagrant virtual machine
 
 # About the software
 
