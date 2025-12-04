@@ -27,6 +27,7 @@ The normal upgrade procedure is:
 * The configuration file from Skosmos 2 should mostly still work, but there are a few changes, which are described [here](https://github.com/NatLibFi/Skosmos/pull/1804#issue-3359204060)
 * In addition to installing PHP dependencies with Composer, you will also have to install frontend dependencies using `npm install --production`. If you want development dependencies as well (e.g. Cypress), omit the `--production` flag.
 * Any CSS customizations will need to be redone since the HTML structure of Skosmos 3 is completely different.
+* [[Plugins]] may have to be reimplemented for Skosmos 3 because the DOM structure has changed and Skosmos 3 doesn't include jQuery.
 
 ## From Skosmos 2.17 to 2.18
 
