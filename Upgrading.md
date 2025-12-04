@@ -20,6 +20,13 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 2.x to 3.0
+
+* The codebase has changed quite a lot, especially the frontend. You are probably better off making a new installation than trying to upgrade an existing installation.
+* The configuration file from Skosmos 2 should mostly still work, but there are a few changes: (TODO)
+* In addition to installing PHP dependencies with Composer, you will also have to install frontend dependencies using `npm install --production`. If you want development dependencies as well (e.g. Cypress), omit the `--production` flag.
+* Any CSS customizations will need to be redone since the HTML structure of Skosmos 3 is completely different.
+
 ## From Skosmos 2.17 to 2.18
 
 * The support for PHP 7.x was dropped in this release. Skosmos 2.18 runs on PHP 8.0 and 8.1.
