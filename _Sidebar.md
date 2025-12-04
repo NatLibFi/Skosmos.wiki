@@ -5,6 +5,7 @@
   - [[Upgrading]]
 * Configuration
   - [[Configuration]]
+  - [[Custom templates]]
   - [[FusekiTuning]]
   - [[Plugins]]
   - [[ReverseProxy]]
@@ -16,11 +17,6 @@
   - [[REST API]]
   - [[ServingLinkedData]]
   - [[Vocabularies]]
-* Skosmos 3 development
-  - [[Skosmos 3.0 Architecture]]
-  - [[Cypress UI tests]]
-  - [[Cypress AXE accessibility testing]]
-  - [[Custom templates]]
 * Development
   - [[Roadmap]]
   - [[Backend architecture]] 
@@ -29,5 +25,8 @@
   - [[Translation]]
   - [[Continuous Integration Services]]
   - [[Unit and Integration Tests]]
+  - [[Cypress UI tests]]
+  - [[Cypress AXE accessibility testing]]
+  - [[Skosmos 3.0 Architecture]]
 * Support
   - [[FAQ and Troubleshooting]]
