@@ -1,49 +1,37 @@
-Besides changing Skosmos configuration, and modifying the code directly, another option to extend and customize Skosmos is through **plugins** written in JavaScript.
+It is possible to extend and customize Skosmos 3 through **plugins** written in JavaScript. (For Skosmos 2 plugins, see [[Plugins-for-Skosmos-2]].)
 
 ## Creating Plugins
 
-A plugin consists of a folder, with a unique name. The **folder name** is also used as the **plugin name**. Within the folder, there should be a file **`plugin.json`**, which provides information about each plugin's resources. For example:
+A plugin consists of a folder, with a unique name. The folder name is also used as the plugin name. Within the folder, there should be a `plugin.json` file, which provides information about each plugin's resources. For example:
 
 ```json
 {
     "js": ["widget.js"],
     "css": ["stylesheet.css", "anotherfile.css"],
-    "templates": ["template.html", "anothertemplate.html"],
-    "callback": ["my_callback"]
+    "callback": ["myCallback"]
 }
 ```
 
-The **js** resources are used in the Skosmos template file. These JavaScript files are loaded for every page, and are located near the bottom of the page (i.e. near the `</body>` HTML end tag).
+The **js** resources are used to define JavaScript files used in the plugin. They are loaded for every page and are located near the bottom of HTML `<body>` section, specified in `scripts.inc.twig`.
 
-The **css** resources are loaded also for each page by Skosmos template file. The CSS stylesheet files are put within the HTML `<head>` section.
+The **css** resources are used to define CSS stylesheets used in the plugin. They are also loaded for each page and are located within the HTML `<head>` section, specified in `base-template.twig`.
 
-The **templates** resources are loaded for JavaScript, using [Handlebars](https://handlebarsjs.com/), and the syntax looks like:
+The **callback** resources are used to define JavaScript functions that are called for each loaded page.
 
-```javascript
-<script id="{{ id }}" type="text/x-handlebars-template">
-{{ template|raw }}
-</script>
-```
-
-The template ID is automatically generated, based on the plugin name, and on the template file name minus the extension. If your plugin name is "*acrobata*" and the template file name is "*privacy.html*", the template ID will be "*acrobata-privacy*".
-
-This is important when you need to use the template in JavaScript. It is also important to note that the extension is extracted simply by creating a substring of the template file name from the position `0` until the first appearance of the `.` symbol. So if your template file name contains multiple `.` characters, you may have unwanted template ID's.
-
-The **callbacks** resources are a called for each page loaded.
+**Template** resources are no longer supported in Skosmos 3. Any templating is to be done within the JavaScript resources.
 
 ## Installing Plugins
 
-When you install Skosmos, there should be a folder in the root application folder, called "*plugins*". Inside this folder you can put your plugin folders. As explained in the previous section, the folder names are used as plugin names as well.
+When you install Skosmos, there should be a folder in the root of the application, called "*plugins*". Inside this folder you can put your plugin folders. As explained in the previous section, the folder names are used as plugin names as well.
 
-For each request, Skosmos loads the content of each **enabled plugins'** `plugin.json`, and utilises its resources, as explained in the previous section.
+For each request, Skosmos loads the content of each **enabled plugin's** `plugin.json`, and utilizes its resources, as explained in the previous section.
 
-Plugins are enabled in the configuration file, `config.ttl`. There are two ways to activate plugins. This is explained in the next section.
-
-## Activating Plugins
+Plugins are enabled in the configuration file, `config.ttl`. There are four ways to enable plugins. This is explained in the next section.
+## Enabling Plugins
 
 ### Global Plugins
 
-The first way to activate plugins in Skosmos is globally. This is done via the `skosmos:globalPlugins` property in the `config.ttl` configuration file.
+The first method for enabling plugins in Skosmos is through global configuration. This is done via the `skosmos:globalPlugins` property in the `config.ttl` configuration file.
 
 ```turtle
 :config a skosmos:Configuration ;
@@ -55,7 +43,11 @@ This will initialize the plugins "*plugin1*", "*plugin2*", and "*plugin3*" for a
 
 ### Vocabulary-specific Plugins
 
-The second way to activate plugins, is per vocabulary. This is done via the `skosmos:usePlugin` property. This property is not from `skosmos:Configuration`, but added to each `skosmos:Vocabulary`, zero or multiple times.
+The second method to enable plugins is through vocabulary-specific configuration. This is done via the `skosmos:vocabularyPlugins` property. This property is added to each `skosmos:Vocabulary`, zero or multiple times.
+
+#### Changes from Skosmos 2
+
+Vocabulary-level plugin configuration has been simplified in Skosmos 3 compared to Skosmos 2, which had many overlapping mechanisms. The `skosmos:hasParamPlugin` and `skosmos:hasPlugin` configuration settings for vocabularies have been removed in Skosmos 3. Instead, `skosmos:vocabularyPlugins` is the only vocabulary-level configuration property.
 
 ```turtle
 :ysa a skosmos:Vocabulary, void:Dataset ;
@@ -64,17 +56,18 @@ The second way to activate plugins, is per vocabulary. This is done via the `sko
         "YSA - General Finnish thesaurus"@en ;
     # ...
     void:sparqlEndpoint <http://api.dev.finto.fi/sparql> ;
-    skosmos:usePlugin "plugin1" ;
-    skosmos:usePlugin "plugin2" ;
+    skosmos:vocabularyPlugins ( "plugin1" "plugin2" ) ;
     skosmos:sparqlGraph <http://www.yso.fi/onto/ysa/>
 .
 ```
 
-In the example we have the vocabulary `ysa`, being configured in Skosmos to load the plugins `plugin1` and `plugin2`. These plugins will appear only on the pages of the vocabularies where they were enabled via the `skosmos:usePlugin`.
+This will initialize plugins "*plugin1*" and "*plugin2*" for the vocabulary `ysa`. These plugins will appear only on the pages of the vocabularies for which they were enabled via the `skosmos:vocabularyPlugins` property. 
+
+The `skosmos:vocabularyPlugins` property determines both the enabling and ordering of vocabulary-specific and global plugins. The list can contain either plugin names as plain literals or references to parameterized plugin resources (see below). The order in the list determines the execution and rendering order of the plugins.
 
 ### Parameterized Plugins
 
-The third way to activate plugins is to use the `skosmos:useParamPlugin` property. This can be added to a vocabulary multiple times if needed, which then activates those plugins for the vocabulary and it's concept pages.
+It is possible to include parameterized plugin resources in the `skosmos:vocabularyPlugins` list. These resources must be of type `skosmos:ParameterizedPlugin` and contain a `skosmos:usePlugin` property to identify the plugin, along with `skosmos:parameters` containing the plugin-specific configuration.
 
 ```turtle
 :ysa a skosmos:Vocabulary, void:Dataset ;
@@ -83,7 +76,7 @@ The third way to activate plugins is to use the `skosmos:useParamPlugin` propert
         "YSA - General Finnish thesaurus"@en ;
     # ...
     void:sparqlEndpoint <http://api.dev.finto.fi/sparql> ;
-    skosmos:useParamPlugin :messageWidget ;
+    skosmos:vocabularyPlugins ( "plugin2" :messageWidget "plugin1" ) ;
     skosmos:sparqlGraph <http://www.yso.fi/onto/ysa/>
 .
 
@@ -92,7 +85,7 @@ The third way to activate plugins is to use the `skosmos:useParamPlugin` propert
                 skosmos:parameters [
                         a schema:PropertyValue ;
                         schema:propertyID "msg";
-                        Schema:value "Message in Finnish"@fi, "Message in Swedish"@sv, “Default message without language code”;
+                        Schema:value "Message in Finnish"@fi, "Message in Swedish"@sv, "Default message without language code";
                     ] ,
                     [
                         a schema:PropertyValue ;
@@ -106,103 +99,99 @@ The third way to activate plugins is to use the `skosmos:useParamPlugin` propert
                     ] .
 ```
 
-This way it is possible to pass parameters to a plugin. The plugin is identified by `skosmos:usePlugin` determined for the `:messageWidget` resource. Each parameter is identified by `schema:propertyID`. It is up to the plugin to interperet these parameters. An example of this can be seen [here](https://github.com/NatLibFi/Skosmos-widget-message).
-
-### Plugin order
-
-The fourth way to activate plugins is `skosmos:vocabularyPlugins` property. `skosmos:vocabularyPlugins` can have a list of names of global and vocabulary specific plugins or references to plugin resources e. g. parameterized plugins. `skosmos:vocabularyPlugins` orders the execution and rendering of vocabulary-specific and global plugins.
-
-```turtle
-:ysa a skosmos:Vocabulary, void:Dataset ;
-    dc:title "YSA - Yleinen suomalainen asiasanasto"@fi,
-        "YSA - Allmän tesaurus på finska"@sv,
-        "YSA - General Finnish thesaurus"@en ;
-    # ...
-    void:sparqlEndpoint <http://api.dev.finto.fi/sparql> ;
-    skosmos:vocabularyPlugins ( "plugin2" :messageWidget "plugin1" ) ;
-    skosmos:sparqlGraph <http://www.yso.fi/onto/ysa/>
-
-:messageWidget  a skosmos:ParameterizedPlugin ;
-```
-
-If a vocabulary-specific plugin name or resource is listed in `skosmos:vocabularyPlugins`, `skosmos:usePlugin` is not needed in configuration. 
+This way it is possible to pass parameters to a plugin. The plugin is identified by `skosmos:usePlugin` determined for the `:messageWidget` resource. Each parameter is identified by `schema:propertyID`. The parameters are accessible through the global `window.SKOSMOS.pluginParameters` JavaScript object. It is up to the plugin to interpret these parameters. An example of this can be seen [here](https://github.com/NatLibFi/Skosmos-widget-message).
 
 ## Backup and Log monitoring
 
-It is recommended to prepare a backup of your installation before installing plugins (as well as updating, patching, etc), or to use a testbed server. You may also want to enable exceptions logging, as well as log to a file, and monitor both the Skosmos log file, as well as the web application and system logs for any unexpected error.
+It is recommended to prepare a backup of your installation before installing plugins (as well as updating, patching, etc), or to use a testbed server. You may also want to enable exceptions logging, as well as log to a file, and monitor both the Skosmos log file, as well as the web application and system logs for any unexpected errors.
 
 Finally, as some resources load JavaScript and CSS files, comparing the browser console before and after installing a plugin can also be very helpful.
 
-## Example Plugin
+## Example Plugins
 
-In this simple example, we will display a message above the main area Skosmos, between the top menu, and the area where concepts and the hierarchy tree are displayed.
+This section presents two simple examples of adding plugins to Skosmos.
 
-First, create a folder, for example "acrobata" under the `Skosmos/plugins` folder. Also add the `plugin.json` file, with the following content.
+### Vanilla JavaScript plugin
+
+This example plugin is implemented using vanilla JavaScript with no external dependencies. It displays a message below the content in the header of vocabulary home pages. Plugins can be inserted anywhere on the page but Skosmos 3 offers several designated slots for plugins:
+- `#headerbar-top-slot` above the header bar
+- `#headerbar-bottom-slot` below the header bar
+- `#main-content-top-slot` above main content on vocabulary home page and concept page
+- `#main-content-bottom-slot` below main content on vocabulary home page and concept page
+
+First, create a folder with the name "vanilla-js-plugin" under the `Skosmos/plugins` folder. Also add the `plugin.json` file, with the following content:
 
 ```json
 {
-    "js": ["widget.js"],
-    "css": ["stylesheet.css"],
-    "templates": ["template.html"],
-    "callback": ["acrobata_message"]
+  "js": ["widget.js"],
+  "css": ["stylesheet.css"],
+  "callback": ["vanillaJSCallback"]
 }
 ```
 
-Now we will go through each resource file used in this plugin. First the JavaScript file "*widget.js*".
+Now we will go through each resource file used in this plugin. First, the JavaScript file `widget.js`:
 
 ```javascript
-// declaring a namespace for the plugin
-var ACROBATA = ACROBATA || {};
+const VANILLA_JS_PLUGIN = {
+  message: 'Vanilla JS plugin',
+  template: function () {
+    return `<p id="vanilla-js-plugin-message">${ this.message }</p>`
+  },
+  render: function() {
+    // Check if the plugin already exists
+    const existingPlugin = document.getElementById('vanilla-js-plugin')
+    if (existingPlugin) {
+      // Remove the existing plugin
+      existingPlugin.remove()
+    }
 
-ACROBATA = {
-	// variables in this namespace won't conflict with other global variables
-	message_value: "This is an example message.",
+    // Create a new div for the plugin and add the template to it
+    const newPlugin = document.createElement('div')
+    newPlugin.id = 'vanilla-js-plugin'
+    newPlugin.innerHTML = this.template()
 
-	// likewise, functoins here also won't conflict with other existing functions
-	render: function(date) {
-		var source = $("#acrobata-template").html();
-		var template = Handlebars.compile(source);
-		var data = {
-		  message: this.message_value + ". The time is " + date
-		};   
-                $("#content-top").append(template(data));
-                // if you want to place plugin below concept or vocabulary info use this instead:
-                // $('#content-bottom').append(template(data));
-	}
-};
+    // Add the new plugin to the DOM
+    document.getElementById('headerbar-bottom-slot').appendChild(newPlugin)
+  },
+  remove: function() {
+    // Remove the plugin if it exists
+    const existingPlugin = document.getElementById('vanilla-js-plugin')
+    if (existingPlugin) {
+      existingPlugin.remove()
+    }
+  }
+}
 
-$(function() {
-	// call a function in the plugin namespace
-	ACROBATA.render(new Date());
+document.addEventListener('DOMContentLoaded', function() {
+  // Avoid polluting global namespace, or use meaningful and less likely to collide names
+  window.vanillaJSCallback = function(params) {
+    console.log('This is executed for each page, once loaded')
 
-	// avoid polluting global namespace, or use meaningful and less likely to collide names
-	window.acrobata_message = function() {
-		console.log('This is executed for each page, once loaded');
-	};
-});
+    if (params.pageType == 'vocab-home') {
+      // Render plugin on the vocabulary home page
+      VANILLA_JS_PLUGIN.render()
+    } else {
+      // Remove plugin on any other page
+      VANILLA_JS_PLUGIN.remove()
+    }
+  }
+})
 ```
 
-This file contains a few [best practices for JavaScript](https://www.w3.org/wiki/JavaScript_best_practices), such namespaces. But you are free to implement the code as necessary for your environment.
+The code above contains the callback definition near the end, where we define the global `vanillaJSCallback` function. Note that it matches exactly the name of the callback declared in `plugin.json`. It will be executed for each page that is loaded. Skosmos offers the current  `uri`, `prefLabels`, `pageType` and embedded `JsonLd` data as parameters for callback functions.
 
-The code above also contains the callback definition. Right near the end, where we define the global `acrobata_message` function. Note that it matches exactly the name of the callback declared. It will be executed for each page that is loaded.
+The code is used to render a simple template defined in the `template` property of the `VANILLA_JS_PLUGIN` namespace object. You can also include an external templating language as a dependency for more complex applications.
 
-The JavaScript code is also rendering a template, with Handlebars, a JavaScript library for templating. The template file looks as follows.
-
-```html
-<h1 class='acrobata_message'>{{ message }}</h1>
-```
-
-The `{{ message }}` is replaced by the variable `message` passed in the `data` map, when the template is eval'ed. Notice how the template ID is created, as explained in the previous sections.
-
-Finally, the stylesheet file.
+Finally, the stylesheet file:
 
 ```css
 /*
  * Be aware values here may impact other parts of the template. Use
  * good names, that won't affect other plugins or the rest of Skosmos.
+ * We recommend using a common prefix for all ids and class names of a plugin
  */
-.acrobata_message {
-	color: red;
+#vanilla-js-plugin-message {
+  color: blue;
 }
 ```
 
@@ -211,12 +200,108 @@ Putting it all together, the plugin is complete. We just need to enable it. Modi
 ```turtle
 :config a skosmos:Configuration ;
   # ...
-  skosmos:globalPlugins ( "acrobata" ) .
+  skosmos:globalPlugins ( "vanilla-js-plugin" ) .
 ```
 
-Load Skosmos, and you should now have a custom message being displayed, as well as the callback message in the browser console.
+Load Skosmos, and you should now have a custom message being displayed on all vocabulary home pages, as well as the callback message in the browser console.
 
-![plugin-example](https://user-images.githubusercontent.com/304786/41096267-2ffcd33a-6aa8-11e8-83d3-6ec2c8aae76e.png)
+### Vue plugin
+
+Skosmos 3 offers native support for plugins utilizing the Vue JavaScript framework. This example is implemented using Vue 3 and it displays a message in the `#headerbar-bottom-slot` dedicated plugin slot on concept pages.
+
+First, create a folder with the name "vue-plugin" under the `Skosmos/plugins` folder. Also add the `plugin.json` file, with the following content:
+
+```json
+{
+  "js": ["widget.js"],
+  "css": ["stylesheet.css"],
+  "callback": ["vueCallback"]
+}
+```
+
+Now we will go through each resource file used in this plugin. First, the JavaScript file `widget.js`:
+
+```javascript
+const VUE_PLUGIN = {
+  vueApp: null,
+  createVueApp: function() {
+    return Vue.createApp({
+      data() {
+        return {
+          message: 'Vue plugin'
+        }
+      },
+      template: `<p id="vue-plugin-message">{{ message }}</p>`
+    })
+  },
+  render: function() {
+    // Check if a mount point already exists
+    const mountPoint = document.getElementById('vue-plugin')
+    if (mountPoint) {
+      // Unmount the Vue app if it exists
+      if (this.vueApp) {
+        this.vueApp.unmount()
+      }
+      // Remove the old mount point div
+      mountPoint.remove()
+    }
+
+    // Create a new div for the Vue app
+    const newMountPoint = document.createElement('div')
+    newMountPoint.id = 'vue-plugin'
+    document.getElementById('headerbar-bottom-slot').appendChild(newMountPoint)
+
+    // Create a new Vue app instance and mount it to the new mount point
+    this.vueApp = this.createVueApp()
+    this.vueApp.mount('#vue-plugin')
+  },
+  remove: function() {
+    // Unmount and remove the vue app if it exists
+    if (this.vueApp) {
+      this.vueApp.unmount()
+      this.vueApp = null
+    }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Avoid polluting global namespace, or use meaningful and less likely to collide names
+  window.vueCallback = function(params) {
+    if (params.pageType == 'concept') {
+      // Render plugin on the concept page
+      VUE_PLUGIN.render()
+    } else {
+      // Remove plugin on any other page
+      VUE_PLUGIN.remove()
+    }
+  }
+})
+```
+
+The code above contains the callback definition near the end, where we define the global `vueCallback` function. Note that it matches exactly the name of the callback declared in `plugin.json`. It will be executed for each page that is loaded. Skosmos offers the current `uri`, `prefLabels`, `pageType` and embedded `JsonLd` data as parameters for callback functions.
+
+Finally, the stylesheet file:
+
+```css
+/*
+ * Be aware values here may impact other parts of the template. Use
+ * good names, that won't affect other plugins or the rest of Skosmos.
+ * We recommend using a common prefix for all ids and class names of a plugin
+ */
+#vue-plugin-message {
+  color: red;
+}
+```
+
+Putting it all together, the plugin is complete. We just need to enable it. Modify the `config.ttl` file, making sure the `globalPlugins` property loads the plugin.
+
+```turtle
+:config a skosmos:Configuration ;
+  # ...
+  skosmos:globalPlugins ( "vue-plugin" ) .
+```
+
+Load Skosmos, and you should now have a custom message being displayed on all concept pages, as well as the callback message in the browser console.
 
 ## Other plugins
 
