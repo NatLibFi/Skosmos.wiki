@@ -20,7 +20,6 @@
   - [[Skosmos 3.0 Architecture]]
   - [[Cypress UI tests]]
   - [[Cypress AXE accessibility testing]]
-  - [[Translation for Skosmos 3]]
   - [[Plugins for Skosmos 3]]
   - [[Configuration for Skosmos 3]]
   - [[Custom templates]]

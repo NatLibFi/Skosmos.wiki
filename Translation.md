@@ -1,78 +1,169 @@
-# Notice about Skosmos 3
+Translation of the Skosmos 3 user interface is handled using the following infrastructure:
+* In the Skosmos PHP backend, translations are managed using [Symfony Translation](https://symfony.com/doc/6.4/translation.html).
+* In the frontend JS code, a custom built translation service is used
+* To manage the translations to different languages, we use the [Lokalise](https://lokalise.com/) platform.
 
-The entire page will be rewritten at some point during the Skosmos 3 development, as almost all translation functionalities will change. Among other updates, we will use the Lokalise service for managing translations in collaboration with the international community as well as Symfony Console for extracting translation keys and pushing them to Lokalise.
+The base/default language for all messages is English, so messages in the Skosmos codebase (e.g. Twig templates and Vue templates) are generally in English (with a few exceptions that are English-derived IDs). Translations to all other languages are maintained using Lokalise.
 
-See [[Translation for Skosmos 3]] for more details.
+In the Skosmos application code, translations are saved in JSON files under `resource/translations`. The files are named `messages.XX.json`, where XX is the BCP47 language code. These files are not intended to be edited manually; instead, the translation commands in the Symfony command line console should be used to manage them.
 
-## How to use Symfony Console translation functions
+# How to use Lokalise
 
-Before extacting translation keys, it is a good idea to test which new translation keys are being extracted:
-`php bin/console translation:extract en --prefix="" --dump-messages -vvv`
+## Getting access
 
-Once you have confirmed the translation keys are correct, extract the keys (extracts from Twig templates and Vue components):
-`php bin/console translation:extract en --prefix="" --force --format=json`
+The translation system in Skosmos 3.0 is built on Symfony and it fetches its translations from a centralized localization and translation management platform called [Lokalise](https://lokalise.com/). In order to start using Lokalise to manage translations, you need to be added as a Contributor to the [Skosmos-3 project](https://app.lokalise.com/project/8890111966276e3b27f4e6.81990707/).
 
+Contributors can have different access levels and specific rights for particular languages. A typical translation contributor will have read access (Reviewer) to all languages and write access (Translator) to one or two selected languages that they help maintain.
 
-# Old!
-How to translate Skosmos to a new language, or to edit existing translations
+## How to become a contributor
 
-Translations for Skosmos user interface strings are managed in two different ways, for different languages:
+1. Send an email to: finto-posti@helsinki.fi
 
-* "Core" languages maintained by the National Library of Finland (Finnish, Swedish, English), the translations are maintained using Poedit and using it to edit `po` files directly. 
-* Contributed languages (all others), the translations are maintained on the [Transifex](https://www.transifex.com/national-library-of-finland/skosmos/dashboard/) platform.
+Please tell us:
+- your name and email address
+- which role you would like (roles listed below)
+- which language(s) you want to translate
+- website / LinkedIn / or something similar (optional information)
 
-# Translating to a new language
+2. We will add you as a contributor to the Skosmos translation project.
 
-To translate to a new language, you need to:
+3. You will receive an invitation from Lokalise.
 
-1. Register as a user on Transifex
-2. Check the [Skosmos project page](https://www.transifex.com/national-library-of-finland/skosmos/dashboard/) on Transifex to see if your language is already there
-  * if it is, you can request to join the translation team. The request should be immediately accepted.
-  * if not, you can request a new language to be added. This might take a few days.
-3. Once the target language exists and you have been approved as translator, you can start translating messages into your language (click on "Translate" and select the target language and the resource "skosmos_en.po"). 
-  * You can ask for help on the [skosmos-users](https://groups.google.com/forum/#!forum/skosmos-users) mailing list / web forum if necessary.
-  * Be sure the check the translation instructions for each message, these have been provided for some messages that have previously been difficult to translate. In the translation view, the instructions are just above the box where you enter the translation.
-4. Once your translation is ready, ask for it to be integrated into Skosmos (open an issue here on GitHub). If you are a developer, you can try it out for yourself like this:
-  * download the messages from Transifex using the "download for use" link
-  * save the file as resource/translations/skosmos_XX.po where XX is your ISO 639-1 language code
-  * run the `compile-translations` shell script to compile the messages into a `mo` file
-  * add the new language to `config.ttl` so it gets used
-  * make sure that you have the locale for your language installed (check `locale -a` output); if not, you should install it (e.g. "sudo locale-gen xx-XX.utf8")
-  * restart Apache (so the gettext cache gets cleared)
+4. Accept the invitation and you will get access to the Skosmos project and the right to submit translations.
 
-# Translation basics (under the hood)
+### Contributor roles:
+- Manager
+- Developer
+- Content creator
+- Reviewer (for all)
+- Translator (one or two langs per translator)
 
-Translations for user interface elements are implemented using gettext. The translations and locales to use in a particular installation are defined by the LANGUAGES setting in `config.ttl`; see [[Configuration]] for details.
+## Editing existing translations on Lokalise
 
+Open the [Skosmos-3 project](https://app.lokalise.com/project/8890111966276e3b27f4e6.81990707/). You can edit the message translations under the Editor tab. It's possible to select either Bilingual or Multilingual view. The recommended way is to select Bilingual view with English in the left column and the target language in the right column.
 
+See the [onboarding guide](https://docs.lokalise.com/en/articles/2967175-onboarding-guide-for-translators) for more assistance and tips.
 
-## Using Poedit
+If you run into any issues, you can also contact the Finto team by email at [finto-posti@helsinki.fi](mailto:finto-posti@helsinki.fi).
 
-Translations can edited using [Poedit](http://www.poedit.net/).
+# Translating Skosmos to a new language
 
-* Install Poedit in Debian/Ubuntu: `apt-get install poedit`
-* Install [Twig Gettext Extractor](https://github.com/umpirsky/Twig-Gettext-Extractor) to let Poedit parse translatable strings from Twig templates.
-  * Install it using Composer by running this command in the root of the Skosmos code repository: `php composer.phar install`
-* Set up Poedit to use the extractor following the installation instructions on the Twig Gettext Extractor home page, except use `tools/twig-gettext-extractor` as the path because we need to use our customized version of this script due to our custom Twig filters.
+**Target audience: users who want to use Skosmos in their own language**
 
-In Poedit, you can then update the catalog (i.e. extract all translatable strings), edit the translations for each language, and save the results.
+## Adding a new project language
 
-## Adding new strings to translate
+The first step in translating Skosmos to a new language is to add that language into the project on Lokalise. Adding a language requires administrative permissions and is done like this: in the Editor tab, change to Multilingual view, open the dropdown list of languages and select the last option "Add language". Choose the language(s) to be added and click Add.
 
-If the word you want to translate can't be found in the .po files you will need to add `{% trans %}` and `{% endtrans %}` tags to the object to be translated in the twig templates. After that you can add the word to the .po file with its translation.
+If you're a regular contributor, you will need to ask an [administrator](mailto:finto-posti@helsinki.fi) to add the language and to give you write permissions to that language.
 
-## Translatable strings not present in templates or code
+## Translating to the new language
 
-Some strings to be translated do not naturally appear in the Twig templates or PHP code, e.g. SKOS qnames such as `skos:broader`. Such strings are listed in the Twig template extra\_msgids.twig which is not actually used by Skosmos for rendering, only for feeding the extra messages to xgettext/Poedit.
+When you have permissions to edit translations, just add all the translations necessary for your language.
 
-# Updating existing translations
+## Adding the new language to the Skosmos codebase
 
-The translations are located in .po files under resources/translations/
+When the translation is complete (or nearly so), you can pull the translations from Lokalise into your local Skosmos installation:
 
-For example if you want to make changes to the Finnish translation of Skosmos the file you will need to update is `skosmos_fi.po`.
+    bin/pull-translations XX
 
-## Using the updated translations
+where `XX` is the language code for your language.
 
-After you have made the desired changes to the .po file you will need to run the translation script `compile-translations` (known as `trans_script` in older Skosmos versions) located in the same folder e.g., in Ubuntu with command `sh compile-translations`. The script creates the machine readable .mo files and moves them to the corresponding folders. Finally it restarts the local Apache server so you can see your changes immediately without any cached results.
+To test the new translations in Skosmos, you have to enable the new language in the Skosmos configuration. See the `skosmos:languages` setting under [[Configuration]].
 
+# Maintaining translations when the code changes
 
+**Target audience: Skosmos developers**
+
+When the Skosmos code changes, the translations need to keep up. The way to ensure this is to extract the messages from the codebase and synchronize the changes to Lokalise, then pull back the translations from Lokalise to the codebase.
+
+## Enabling Lokalise push access
+
+If you have write access to the English language (i.e. you are a core Skosmos developer), and need to perform push operations (see below), you will have to add a Lokalise authorization token for Symfony Translations. To generate the token, click on your profile image in Lokalise (bottom left corner), select "Profile settings", change to the "API tokens" tab and click on "Generate a token". Select the "read and write access" token type. Copy the generated token and save it in into a file called `.env.local` with the root directory of your Skosmos development installation (the `.env` file already contains a token with read-only access) in a format like this:
+
+    LOKALISE_DSN=lokalise://8890111966276e3b27f4e6.81990707:XXXXXXXX@default
+
+where XXXXXXXX is the token.
+
+## How to mark messages to be translated in the Skosmos codebase
+
+### Twig templates
+
+Use the `trans` filter to translate the message, e.g. `{{ "Hello world!" | trans }}`
+
+### Vue components
+
+1. Add a declaration that `$t` is a global function, e.g. `/* global Vue, $t */`
+2. Put the Vue component initialization inside a function body, so it can be initialized only after the translation service is ready
+3. Create a `computed` method for each message that needs to be translated, returning `$t("message to translate")`
+4. Use the computed method values within the Vue component
+5. Add a `waitForTranslationServiceXXX` method that calls the component initialization function (step 2) after the translation service is ready
+
+### Plain JavaScript
+
+TBW
+
+### Special case: messages from variables
+
+Sometimes the message isn't a literal string in the template, but comes from another source as a variable value. For example in Twig templates, a variable can also be used with the `trans` filter, e.g.: `{{ error_message | trans }}`
+
+To make sure that these messages are also translated, they can be added to the `extra-msgids.twig` template. This is a special Twig template that is never rendered by Skosmos, but the messages inside will be extracted just like those from other Twig templates, so that they are kept in the translation files.
+
+## When new messages are needed
+
+### 1. Make a change in the code that adds a new translated message into the twig templates
+
+Edit a Twig template or Vue component and add a message that needs to be translated.
+
+### 2. Check that it can be extracted from the code: 
+
+    bin/console debug:translation en
+
+(should show it as missing)
+
+If you can't find the new message in the output of the above commands, make sure that you have marked the message as requiring translation (see above section) and try again.
+
+### 3. Extract the message(s) and add them to the English language translation file: 
+
+Run this command:
+
+    bin/extract-translations
+
+This will add the new messages into the English language translation file `messages.en.json`, which is used as the basis for translation into other languages.
+
+Check using e.g. `git diff` that the messages that you expected were added into the file.
+
+### 4. Push the translation file to Lokalise:
+
+When your code change is getting ready for PR review, you should push the message files with the new translations to Lokalise.
+
+Run this command:
+
+    bin/push-translations
+
+### 5. In the Lokalise UI, look up the message and add translations in other languages
+
+Skosmos core developers are responsible for translations to Finnish, Swedish and English. English translations are usually not needed because the message itself is already in English in most cases.
+
+Add translations to these languages in the Lokalise UI.
+
+### 6. Pull the translations back to the codebase: 
+
+Run this command to pull the translations back to the Skosmos codebase:
+
+    bin/pull-translations
+
+Check that you got the translations (e.g. using `git diff`) into the message files and include them in the final pull request.
+
+Note! It is possible that a key-value pair removed in Lokalise does not get deleted from the local English (default) language file as a result of the `pull` command. In that case the `--force` option could be used to remove the key-value pair, but it would delete all the pairs where both the key and value are the same (e.g. 'Error': 'Error'). Therefore, it is better to manually remove from the local file any key-value pairs that have been removed in Lokalise. The issue is known and a solution will be sought later.
+
+## Removing obsolete messages
+
+This command shows unused messages:
+
+    bin/console debug:translation en
+
+Obsolete messages need to be removed manually both from Lokalise and from the `messages.en.json` file:
+
+1. To remove a message from Lokalise, use the UI functionality (hover over the key to show action icons, click on the Delete icon). This will remove both the (English language) key as well as all its translations to all languages.
+
+2. To remove a message from `messages.en.json`, simply edit the file and drop the line(s), making sure not to break the JSON syntax.
