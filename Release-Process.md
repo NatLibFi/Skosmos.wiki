@@ -6,7 +6,7 @@ Steps to perform a Skosmos 3 alpha/beta release:
 1. Wait for GitHub Actions CI tests for the new tag/commit to complete, to make sure nothing is broken. (The build for the tag should pass and push the Docker image to [Quay.io natlibfi/skosmos](https://quay.io/repository/natlibfi/skosmos?tab=tags&tag=latest))
 1. Make a release from the maintenance branch using the [GitHub Releases](https://github.com/NatLibFi/Skosmos/releases) UI: Tag version "v3.0", target branch is `v3.0-maintenance`, the previous release tag is "v3.0-beta.2", the title is "Skosmos 3.0", enter the release notes (you can use the Generate release notes button for a starting point), (set it as pre-release,) and press Publish
 1. Announce the release on [skosmos-users](https://groups.google.com/forum/#!forum/skosmos-users): copy the text from the GitHub release page into a new post
-1. In your own dev environment: Update the Skosmos version number in `composer.json` to the next expected version (with `-dev` suffix) and commit to the `main` branch: `git commit composer.json -m "mark the start of 3.1 development"`
+1. In your own dev environment: Switch back to the "main" branch. Update the Skosmos version number in `composer.json` to the next expected version (with `-dev` suffix) and commit to the `main` branch: `git commit composer.json -m "mark the start of 3.1 development"`
 1. Push the commit to GitHub: `git push`
 1. Add a tag to mark the beginning of a new development cycle: `git tag v3.1-dev`
 1. Push the new tag to GitHub: `git push --tags`
