@@ -1,4 +1,4 @@
-In this tutorial we will install Skosmos on a Ubuntu or Rocky Linux Server machine. The goal is to get Skosmos 2.18 running together with an Apache Jena Fuseki 4.6.1 triple store on the same machine and serving two example vocabularies that are available as SKOS files: [STW Thesaurus](http://zbw.eu/stw/) and [UNESCO Thesaurus](http://skos.um.es/unescothes/).
+In this tutorial we will install Skosmos on a Ubuntu Server machine. The goal is to get Skosmos 3.x running together with an Apache Jena Fuseki triple store on the same machine and serving two example vocabularies that are available as SKOS files: [STW Thesaurus](http://zbw.eu/stw/) and [UNESCO Thesaurus](http://skos.um.es/unescothes/).
 
 # SSH access to virtual host
 
@@ -16,37 +16,27 @@ After these operations I can ssh in to the virtual machine from my host using `s
 
 The following installation is also bundled in [an inofficial Debian package](https://github.com/gbv/fuseki.deb).
 
-## Install Java 11
+## Install Java
 
-First we will need a Java 11 environment (JRE is enough for Fuseki but you can also use a JDK).
+First we will need a Java environment (JRE is enough for Fuseki but you can also use a JDK).
 
 ```sh
 $ sudo apt update
 $ sudo apt install default-jre-headless
 ```
 
-This will install a bunch of packages and take a while. Verify that Java is installed by running `java -version`. It should return information about the Java environment. Check that it's Java 11 i.e. version 11.0.something.
-If you get another version such as 1.8.0, it means you still have an older Java installed. Either remove the older Java packages, or set the Java 11 as the default version:
-
-```sh
-# show the available Java versions
-$ sudo update-java-alternatives -l
-# set the version to use in Ubuntu
-$ sudo update-java-alternatives --set java-1.11.0-openjdk-amd64
-# set the version to use in Rocky Linux
-$ sudo update-java-alternatives –-set jre-11-openjdk
-```
+This will install a bunch of packages and take a while. Verify that Java is installed by running `java -version`. It should return information about the Java environment. Make sure that the Java version is recent enough for Jena Fuseki. Jena 5 requires Java 17 or later; you can check the current requirements on the [Apache Jena download page](https://jena.apache.org/download/).
 
 ## Install Fuseki
 
-Fuseki is distributed in a tar.gz archive containing everything. We will download it from apache.org to the user home directory and unpack it under `/opt`. We will also create a symbolic link (simply called `/opt/fuseki`) to the current version, which will make it easier to upgrade Fuseki in the future by simply changing the symlink to point to the new version.
+Fuseki is distributed in a tar.gz archive containing everything. We will download a recent version (below we use 5.6.0, which was the newest release on 2025-12-10) from apache.org to the user home directory and unpack it under `/opt`. We will also create a symbolic link (simply called `/opt/fuseki`) to the current version, which will make it easier to upgrade Fuseki in the future by simply changing the symlink to point to the new version.
 
 ```sh
 $ cd ~
-$ wget https://archive.apache.org/dist/jena/binaries/apache-jena-fuseki-4.6.1.tar.gz
+$ wget https://dlcdn.apache.org/jena/binaries/apache-jena-fuseki-5.6.0.tar.gz
 $ cd /opt
-$ sudo tar xzf ~/apache-jena-fuseki-4.6.1.tar.gz
-$ sudo ln -s apache-jena-fuseki-4.6.1 fuseki
+$ sudo tar xzf ~/apache-jena-fuseki-*.tar.gz
+$ sudo ln -s apache-jena-fuseki-* fuseki
 ```
 Now check that Fuseki starts up:
 
@@ -122,7 +112,7 @@ RestartSec=15
 WantedBy=multi-user.target
 ```
 
-The JVM_ARGS line with -Xmx parameter sets the maximum amount of memory to consume in the Java Virtual Machine and eventually, Fuseki. The default is often too low. This depends on the amount of data you have, how you load it, and what else the server is doing, but generally, giving Fuseki around half the available RAM seems to be a good starting point. Here we have set it to 4GB. STW Thesaurus and UNESCO Thesaurus are quite small so we could get by with the default amount in this case.
+The `JVM_ARGS` line with `-Xmx` parameter sets the maximum amount of memory to consume in the Java Virtual Machine and eventually, Fuseki. This depends on the amount of data you have, how you load it, and what else the server is doing, but generally, giving Fuseki around half the available RAM seems to be a good starting point. Here we have set it to 4GB.
 
 ### Check that Fuseki starts up using the systemd script
 
@@ -132,7 +122,7 @@ Now we test that we can start Fuseki using the above systemd script and configur
 $ sudo systemctl start fuseki
 ```
 
-If everything worked fine, we can see that the Fuseki was started and running by running command `$ sudo systemctl status fuseki`. If there are problems, you should check the log file `/var/log/fuseki/stderrout.log` or run `$ sudo journalctl -xe` for more details.
+If everything worked fine, we can see that the Fuseki was started and is active (running) by running the command `sudo systemctl status fuseki`. If there are problems, you should check the log file `/var/log/fuseki/stderrout.log` or run `$ sudo journalctl -xe` for more details.
 
 ### Add Fuseki as a system service
 
@@ -142,7 +132,7 @@ With the systemd script working, we can enable running Fuseki as a system servic
 $ sudo systemctl enable fuseki
 ```
 
-This hooks up the necessary symlinks. To make sure, you can verify that it works by rebooting the machine and checking that the Fuseki process exists after booting, for example using the command `ps ax|grep fuseki` which should list the Java process of Fuseki.
+This hooks up the necessary symlinks. To make sure, you can verify that it works by rebooting the machine and checking that the Fuseki process exists after booting, for example using the command `sudo systemctl status fuseki`, or alternatively `ps ax|grep fuseki` which should list the Java process of Fuseki.
 
 # Create and load vocabularies database
 
@@ -154,7 +144,7 @@ There are two ways of creating the Fuseki database: using the web interface, or 
 
 We can open a browser on http://localhost:3030/ to access the Fuseki web user interface. 
 
-Note that if you are running Fuseki within a VirtualBox VM and want to use the browser from the host machine, a port forwarding rule needs to be added to the VirtualBox settings (Network -> Port Forwarding...). The rule is: Name="fuseki", Protocol="TCP", Host Port="3030", Guest Port="3030", other fields can be left blank. Confirm with OK. This can be done also while the VM is running. You will also need to tell Fuseki to allow management operations for non-localhost access by commenting out the line `/$/** = anon` in the security configuration `/etc/fuseki/shiro.ini` and restarting Fuseki. Note that this is potentially dangerous if you open up Fuseki URLs to the world, since anyone will then be able to manage your datasets.
+**Note** that if you are running Fuseki within a VirtualBox VM and want to use the browser from the host machine, a port forwarding rule needs to be added to the VirtualBox settings (Network -> Port Forwarding...). The rule is: Name="fuseki", Protocol="TCP", Host Port="3030", Guest Port="3030", other fields can be left blank. Confirm with OK. This can be done also while the VM is running. You will also need to tell Fuseki to allow management operations for non-localhost access by commenting out the line `/$/** = anon` in the security configuration `/etc/fuseki/shiro.ini` and restarting Fuseki. Note that this is potentially dangerous if you open up Fuseki URLs to the world, since anyone will then be able to manage your datasets.
 
 Use the user interface to create a dataset with these options:
 
