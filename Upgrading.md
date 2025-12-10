@@ -13,7 +13,7 @@ The normal upgrade procedure is:
 * update dependencies: `php composer.phar update --no-dev`
   * If you want to do your own development, run unit tests, generate documentation etc., you should omit the `--no-dev` option and Composer will install required packages for development as well.
   * if Composer asks for your Github username and password, you may have hit the Github API rate limit - see the [Composer documentation](https://getcomposer.org/doc/articles/troubleshooting.md#api-rate-limit-and-oauth-tokens) for details (either give your username/password or use an OAuth token)
-* (Skip this if you are upgrading to any version of Skosmos 2) Update the Node packages by running `npm install` and if you don’t want to update development dependencies, run `npm install --production` instead.
+* (Skip this if you are upgrading to any version of Skosmos 2) Update the Node packages by running `npm install` and if you don’t want to update development dependencies, run `npm install --omit=dev` instead.
 * clear Twig template cache (default location: `/tmp/skosmos-template-cache`)
 * restart Apache (this will clear gettext and APC caches - reloading is not enough!)
 * clear your browser cache, as it may contain JavaScript or CSS files from the old version
@@ -25,7 +25,7 @@ The normal upgrade procedure is:
 
 * The codebase has changed quite a lot, especially the frontend. You are probably better off making a new installation than trying to upgrade an existing installation.
 * The configuration file from Skosmos 2 should mostly still work, but there are a few changes, which are described [here](https://github.com/NatLibFi/Skosmos/pull/1804#issue-3359204060)
-* In addition to installing PHP dependencies with Composer, you will also have to install frontend dependencies using `npm install --production`. If you want development dependencies as well (e.g. Cypress), omit the `--production` flag.
+* In addition to installing PHP dependencies with Composer, you will also have to install frontend dependencies using `npm install --omit=dev`. If you want development dependencies as well (e.g. Cypress), don't use the `--omit=dev` flag.
 * Any CSS customizations will need to be redone since the HTML structure of Skosmos 3 is completely different.
 * [[Plugins]] may have to be reimplemented for Skosmos 3 because the DOM structure has changed and Skosmos 3 doesn't include jQuery.
 
