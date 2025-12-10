@@ -1,5 +1,7 @@
 In this tutorial we will install Skosmos on a Ubuntu Server machine. The goal is to get Skosmos 3.x running together with an Apache Jena Fuseki triple store on the same machine and serving two example vocabularies that are available as SKOS files: [STW Thesaurus](http://zbw.eu/stw/) and [UNESCO Thesaurus](http://skos.um.es/unescothes/).
 
+*Note*: If you would prefer to use Docker instead of a native install of Apache and PHP with Skosmos, see [[Install Skosmos with Fuseki in Docker]].
+
 # SSH access to virtual host
 
 You can skip this if you're not using a VirtualBox (or similar) VM environment. For convenience (e.g. copy/paste working in a terminal window) the SSH server package was installed on the virtual machine:
