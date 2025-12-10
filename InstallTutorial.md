@@ -140,11 +140,11 @@ This hooks up the necessary symlinks. To make sure, you can verify that it works
 
 There are two ways of creating the Fuseki database: using the web interface, or from the command line.
 
-### A. Creating the database using the Fuseki web interface
+### A. Creating the dataset using the Fuseki web interface
 
 We can open a browser on http://localhost:3030/ to access the Fuseki web user interface. 
 
-**Note** that if you are running Fuseki within a VirtualBox VM and want to use the browser from the host machine, a port forwarding rule needs to be added to the VirtualBox settings (Network -> Port Forwarding...). The rule is: Name="fuseki", Protocol="TCP", Host Port="3030", Guest Port="3030", other fields can be left blank. Confirm with OK. This can be done also while the VM is running. You will also need to tell Fuseki to allow management operations for non-localhost access by commenting out the line `/$/** = anon` in the security configuration `/etc/fuseki/shiro.ini` and restarting Fuseki. Note that this is potentially dangerous if you open up Fuseki URLs to the world, since anyone will then be able to manage your datasets.
+**Note** that if you are running Fuseki within a VirtualBox VM and want to use the browser from the host machine, a port forwarding rule needs to be added to the VirtualBox settings (Network -> Port Forwarding...). The rule is: Name="fuseki", Protocol="TCP", Host Port="3030", Guest Port="3030", other fields can be left blank. Confirm with OK. This can be done also while the VM is running. You _may_ also need to tell Fuseki to allow management operations (e.g. creating datasets) for non-localhost access by changing the line `/$/** = localhostFilter` to `/$/** = anon` in the security configuration `/etc/fuseki/shiro.ini` and restarting Fuseki (`sudo systemctl restart fuseki`). Note that this is potentially dangerous if you open up Fuseki URLs to the world, since anyone will then be able to manage your datasets!
 
 Use the user interface to create a dataset with these options:
 
@@ -153,7 +153,9 @@ Use the user interface to create a dataset with these options:
 
 This creates Jena TDB2 database under the directory `/var/lib/fuseki/databases/skosmos` and its configuration file `/etc/fuseki/configuration/skosmos.ttl`.
 
-### B. Creating the database from the command line
+*Note** If you get a "Forbidden" error when trying to create the dataset, you will probably have to edit `shiro.ini`; see note above.
+
+### B. Creating the dataset from the command line
 
 Fuseki2 has an [administration protocol](https://jena.apache.org/documentation/fuseki2/fuseki-server-protocol.html) that we can use to create the dataset using e.g. the `curl` command line tool:
 
@@ -279,31 +281,25 @@ First we need to download the example datasets, i.e. [STW Thesaurus](https://zbw
 
 ### A. Loading data using the Fuseki web interface
 
-Go to the Fuseki web interface again, open the "Dataset" tab and click on "upload files".
+Go to the Fuseki web interface again, open the "datasets" tab and click on "add data".
 
 * For STW Thesaurus, enter the graph name `http://zbw.eu/stw/`, select the file `stw.ttl` and click on "upload now".
 * For UNESCO Thesaurus, enter the graph name `http://skos.um.es/unescothes/`, select the file `unescothes.ttl` and click on "upload now".
 
 The graph names may be arbitrary URIs (here we use the URI namespaces as graph names) but they must match the Skosmos configuration later on.
 
-To be sure that the uploads went well, you can open the "info" tab and click on "count triples in all graphs". It should show that the default graph is empty (0 triples) and the two other graphs should have around 109,000 and 75,000 triples, respectively.
+To be sure that the uploads went well, you can open the "info" tab and click on "count triples in all graphs". It should show that the default graph is empty (0 triples) and the two other graphs should have around 120,000 and 75,000 triples, respectively.
 
 ### B. Loading data using the command line 
 
-Instead of the web interface, we can use the command line tool `s-put` that comes with Fuseki to load data. However, this tool requires a Ruby interpreter, so you may need to install it first:
-
-```
-sudo apt install ruby
-```
-
-Then you can use `s-put` to load data like this:
+Instead of the web interface, we can use the command line tool `curl` to load data. Then you can load the data like this:
 
 ```sh
-/opt/fuseki/bin/s-put http://localhost:3030/skosmos/data http://zbw.eu/stw/ stw.ttl
-/opt/fuseki/bin/s-put http://localhost:3030/skosmos/data http://skos.um.es/unescothes/ unescothes.ttl
+curl -X PUT -H "Content-Type: text/turtle" --data-binary "@stw.ttl" --url-query "graph=http://zbw.eu/stw/" http://localhost:3030/skosmos/data
+curl -X PUT -H "Content-Type: text/turtle" --data-binary "@unescothes.ttl" --url-query "graph=http://skos.um.es/unescothes/" http://localhost:3030/skosmos/data
 ```
 
-If you get no error message, the operations were succesful. You can verify by checking the size of the database:  the command `du -sh /var/lib/fuseki/databases/skosmos/` should show that the database is about 250 MB.
+These commands should show a simple JSON structure with the number of triples loaded to indicate that the operations were succesful. You can verify by checking the size of the database:  the command `du -sh /var/lib/fuseki/databases/skosmos/` should show that the database is about 100 MB.
 
 Congratulations, now your database is ready!
 
