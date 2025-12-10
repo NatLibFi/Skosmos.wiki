@@ -306,16 +306,18 @@ Congratulations, now your database is ready!
 # Install Skosmos and its requirements
 
 ## Install Apache and PHP
-Start by installing Apache and PHP7.
-```sh
-$ sudo apt install apache2 libapache2-mod-php7.4 php7.4 php7.4-xsl php7.4-intl php7.4-mbstring php7.4-curl
-```
-After this you should verify that Apache is running by pointing your web browser at http://localhost/. It should show the Apache default page. If not, one should be able to start it with `sudo service apache2 start` and to set it to start at boot with `sudo systemctl enable apache2`. In case you are using Windows Subsystem for Linux (WSL), you may get `Protocol not available: AH00076: Failed to enable APR_TCP_DEFER_ACCEPT` warning that may render http://localhost/ non-functional. To fix this warning, prepend `/etc/apache2/apache2.conf` with `AcceptFilter http none` and restart Apache. 
- 
-Additionally, before continuing, set (if not already set) the timezone declaration for php:
-Open `/etc/php/7.4/apache2/conf.d/timezone.ini` and add a line like `date.timezone=$YOUR_TIMEZONE` e.g., `date.timezone="Europe/Helsinki"` to the file. Remember to save the file. Now, you will have to restart the apache server for this setting to take effect.
+Start by installing Apache and PHP. Here we use the default PHP version provided by the distribution (PHP 8.3 for Ubuntu 24.04). Also `unzip` is needed for installing Composer dependencies and `npm` (with NodeJS) is needed for installing front-end dependencies. We use the `--no-install-recommends` flag to keep things minimal and avoid installing unnecessary dependencies such as compilers.
 
-Note that if you are running Apache within a VirtualBox VM and want to use the browser from the host machine, a port forwarding rule needs to be added to the VirtualBox settings (Network -> Port Forwarding...). The rule is: Name="apache", Protocol="TCP", Host Port="8000", Guest Port="80", other fields can be left blank. Confirm with OK. This can be done also while the VM is running. Then you can open http://localhost:8000/ from the browser on the host machine.
+```sh
+$ sudo apt install --no-install-recommends apache2 libapache2-mod-php php php-xml php-intl php-mbstring php-curl unzip npm
+```
+After this you should verify that Apache is running by pointing your web browser at http://localhost/. It should show the Apache default page. If not, one should be able to start it with `sudo service apache2 start` and to set it to start at boot with `sudo systemctl enable apache2`. 
+
+**Note**: In case you are using Windows Subsystem for Linux (WSL), you may get `Protocol not available: AH00076: Failed to enable APR_TCP_DEFER_ACCEPT` warning that may render http://localhost/ non-functional. To fix this warning, prepend `/etc/apache2/apache2.conf` with `AcceptFilter http none` and restart Apache.
+ 
+**Note**: if you are running Apache within a VirtualBox VM and want to use the browser from the host machine, a port forwarding rule needs to be added to the VirtualBox settings (Network -> Port Forwarding...). The rule is: Name="apache", Protocol="TCP", Host Port="8000", Guest Port="80", other fields can be left blank. Confirm with OK. This can be done also while the VM is running. Then you can open http://localhost:8000/ from the browser on the host machine.
+
+Before continuing, set (if not already set) the timezone declaration for PHP: Edit `/etc/php/8.3/apache2/conf.d/timezone.ini` and add a line like `date.timezone=$YOUR_TIMEZONE` e.g., `date.timezone="Europe/Helsinki"` to the file and save it. Then restart the apache server for this setting to take effect (`sudo service apache2 restart`).
 
 ## Configure Apache for Skosmos
 
@@ -345,7 +347,7 @@ $ sudo service apache2 restart
 
 ## Install Skosmos
 
-Start by cloning the Skosmos repository to a directory on the machine. We will create the directory `/srv/Skosmos` for this purpose, owned by a regular (non-root) user; in the below command, `whoami` is used so that the directory will end up in the ownership of the user performing the operation.
+Start by cloning the Skosmos repository to a directory on the machine. We will create the directory `/srv/Skosmos` for this purpose, owned by a regular (non-root) user; in the below command, `whoami` is used so that the directory will end up in the ownership of the non-root user performing the operation.
 
 ```sh
 $ cd /srv
@@ -359,27 +361,37 @@ To be able to clone Skosmos we'll also need to install the git client:
 $ sudo apt install git
 ```
 
-Then we can clone the Skosmos 2.18 code from GitHub into `/srv/Skosmos`:
+Then we can clone the Skosmos codebase from GitHub into `/srv/Skosmos`. We will use the maintenance branch for the latest 3.x release; the branch may contain bug fixes that were added after the release was made.
 
 ```sh
-$ git clone -b v2.18-maintenance https://github.com/NatLibFi/Skosmos.git /srv/Skosmos
+$ git clone -b v3.0-maintenance https://github.com/NatLibFi/Skosmos.git /srv/Skosmos
 ```
+
 After git has finished cloning the repository enter it and download and install Composer for managing the library dependencies.
 
 ```sh
 $ cd /srv/Skosmos/
 $ curl -sS https://getcomposer.org/installer | php
 ```
-After you have downloaded and installed Composer you can simply install the dependencies required to run Skosmos. If you wish to to do some software development with your Skosmos installation you should omit the `--no-dev` part. Then you'll be able to run the unit tests and update the gettext translations. Please note that composer.phar is not recommended to be run using root/super user privileges.
+
+After you have downloaded and installed Composer you can simply install the PHP dependencies required to run Skosmos. If you wish to to do some software development with your Skosmos installation you should omit the `--no-dev` part. Then you'll be able to run the unit tests and update the gettext translations. Please note that composer.phar is not recommended to be run using root/super user privileges.
+
 ```sh
 $ php composer.phar install --no-dev
 ```
+
+Then install the front-end dependencies. Here the `--omit=dev` flag is used to avoid installing development-only dependencies such as Cypress:
+
+```sh
+$ npm install --omit=dev
+```
+
+**Note** There may be warnings about "Unsupported engine" for the Cypress package; it requires a newer NodeJS version than what was provided in the system package. But since we're not installing Cypress, this warning can be ignored.
 
 To make Skosmos accessible via Apache, we will add a symlink under `/var/www/html` pointing to the directory `/srv/Skosmos` where it was installed:
 ```sh
 $ sudo ln -s /srv/Skosmos /var/www/html/Skosmos
 ```
-
 
 ## Configure Skosmos
 
@@ -419,15 +431,6 @@ into
     [ rdfs:label "de" ; rdf:value "de_DE.utf8" ]
   ) .
 ```
-
-Your machine may not have English and/or German locales installed, which are necessary for the Skosmos UI translations to work. To generate the locales as well as to ensure that the preliminaries exist, run these commands:
-
-```sh
-sudo apt install gettext
-sudo locale-gen en_GB.utf8
-sudo locale-gen de_DE.utf8
-``` 
-Restart apache in order to have these in effect.
 
 Next we will add vocabulary definitions and configurations for STW and UNESCO Thesaurus so that so Skosmos knows to look for the vocabularies from our Fuseki SPARQL endpoint. Add these blocks of code after the `#Skosmos vocabularies` line in the config.ttl file.
 
@@ -473,105 +476,25 @@ $ sudo apt install apache2-utils
 
 Best practice would be to run the benchmarking tool from another machine, but since we are only interested in relative performance, and `ab` is very lightweight, we can also just run it from the same machine.
 
-For simplicity's sake we will just measure two operations: 1) how long it takes to generate a web page for a single concept - we'll pick the concept "Culture" from the UNESCO Thesaurus - and 2) how long it takes to generate the front page of the STW Thesaurus with the alphabetical index. These commands will load those pages 100 times:
+For simplicity's sake we will just measure two operations: 1) how long it takes to generate a web page for a single concept - we'll pick the concept "Culture" from the UNESCO Thesaurus - and 2) how long it takes to generate (via the REST API) the alphabetical index shown on the front page of the STW Thesaurus. These commands will load those pages 100 times:
 
 ```sh
-$ ab -n 100 http://localhost/Skosmos/unesco/en/page/C00926
-$ ab -n 100 http://localhost/Skosmos/stw/en/index
+$ ab -n 100 'http://localhost/Skosmos/unesco/en/page/C00926'
+$ ab -n 100 'http://localhost/Skosmos/rest/v1/stw/index/A?lang=en&limit=250'
 ```
 
-`ab` will report many figures, but let's just concentrate on the "Requests per second" value. On my example virtual machine, after running this several times, the reported numbers stabilize around 16 and 4, respectively. Not too bad, but could be improved!
+`ab` will report many figures, but let's just concentrate on the "Requests per second" value. On my example virtual machine, after running this several times and noting the largest numbers, they stabilize around 18 and 25, respectively. Not too bad, but could be improved!
 
-## Install APC
+## Install APCu
 
-The first optimization step is to install the APC cache for PHP. Skosmos uses APC for caching the vocabulary configuration file since the Turtle parsing can be quite slow when you have many vocabularies in your configuration file. APC is also used for caching queries made to external resources other than the Fuseki instance. This alone can considerably speed up your Skosmos page load times.
+The first optimization step is to install the APCu cache for PHP. Skosmos uses APCu for caching the vocabulary configuration file since the Turtle parsing can be quite slow when you have many vocabularies in your configuration file. APCu is also used for caching queries made to external resources other than the Fuseki instance. This alone can considerably speed up your Skosmos page load times.
 
 ```sh
 $ sudo apt install php-apcu
 $ sudo service apache2 restart
 ```
 
-Now we can measure the performance again using `ab`. On my machine, the requests per second increased to about 23 and 4.6, i.e. about 15-40% faster, not bad for just installing an additional package. With a larger number of vocabularies (and thus a larger `config.ttl` file), the improvement would have been even larger.
-
-## Install Varnish
-
-Another way to speed up Skosmos is to add a HTTP proxy cache in front of Fuseki. The cache will store answers to recurring SPARQL queries and answer them much faster than Fuseki could. Many of the SPARQL queries that Skosmos performs will be repeated many times, so this will speed up Skosmos. However, it doesn't improve worst case response times.
-
-We will first install the Varnish package. This will install Varnish 6.2:
-```sh
-$ sudo apt install varnish
-```
-
-By default in Ubuntu 20.04, Varnish will listen on TCP port 6081. It will use a non-persistent in-memory cache of 256MB to store HTTP responses. This is fine for the purposes of this example, but can be changed by editing the systemd configuration for Varnish.In particular, the amount of memory allocated to the cache could be increased to improve the cache hit rate if you have lots of vocabulary data. 
-
-Here is an example of how to increase the memory allocation to 1GB. You will first need to create a `varnish.service.d` directory to store configuration overrides:
-
-```sh
-$ sudo mkdir /etc/systemd/system/varnish.service.d/
-```
-
-Then create a file called `varnish-commandline.conf` in that directory, with this content:
-
-```
-# Override the Varnish command line
-
-[Service]
-# Clear existing ExecStart= (required)
-ExecStart=
-# Set a new ExecStart=
-ExecStart=/usr/sbin/varnishd -j unix,user=vcache -F -a :6081 -T localhost:6082 -f /etc/varnish/default.vcl -S /etc/varnish/secret -s malloc,1g
-```
-
-Then activate the new systemd configuration with:
-
-```sh
-$ sudo systemctl daemon-reload
-$ sudo service varnish restart
-```
-
-The Varnish back-end configuration needs to be changed. It must be told to access Fuseki instead of some other web server. Additionally we will ask Varnish to store responses for up to one week (instead of the default 2 minutes) in a compressed form, which will allow many more responses to be stored in the cache, at the cost of some CPU time for compressing and uncompressing. Edit the `/etc/varnish/default.vcl` to look like this:
-
-```
-vcl 4.0;
-
-backend default {
-    .host = "127.0.0.1";
-    .port = "3030";
-}
-
-sub vcl_backend_response {
-    # store for a long time (1 week)
-    set beresp.ttl = 1w;
-    # always gzip before storing, to save space in the cache
-    set beresp.do_gzip = true;
-}
-```
-
-Then restart Varnish:
-
-```sh
-sudo service varnish restart
-```
-
-Note that since the cache is non-persistent, you can always clear the cache simply by restarting Varnish, for example if you update your vocabulary data.
-
-Now we need to tell Skosmos to access the Fuseki SPARQL endpoint via Varnish instead of directly. To do this, we will change references to 3030 (the Fuseki port) to 6081 (the Varnish port).
-
-In `config.ttl`:
-
-For `# Skosmos main configuration`:
-```
-:config a skosmos:Configuration ;
-    skosmos:sparqlEndpoint <http://localhost:6081/skosmos/sparql> ;
-```
-
-For both `stw` and `unesco`:
-
-```
-    void:sparqlEndpoint <http://localhost:6081/skosmos/sparql> ;
-```
-
-Now we can measure performance again using `ab`. This time the result is about 24 requests per second for the concept page and 4.6 requests per second for the STW index page. For the index page, the speedup is about 4% over just using APC. The total improvement in execution times was 50% for the index page and 15% for the concept page. Not bad!
+Now we can measure the performance again using `ab`. On my machine, the requests per second increased to about 25 and 28, i.e. about 10% faster, not bad for just installing an additional package. With a larger number of vocabularies (and thus a larger `config.ttl` file), the improvement would have been even larger.
 
 # Conclusion
 
