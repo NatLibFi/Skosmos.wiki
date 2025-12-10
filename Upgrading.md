@@ -23,7 +23,8 @@ The normal upgrade procedure is:
 
 ## From Skosmos 2.x to 3.0
 
-* The codebase has changed quite a lot, especially the frontend. You are probably better off making a new installation than trying to upgrade an existing installation.
+* The codebase has changed quite a lot, especially the frontend. You are probably better off making a new installation than trying to upgrade an existing installation. See the [[InstallTutorial]] for details on how to install Skosmos 3.
+* For running Skosmos 3.0, you will need PHP 8.1, 8.2, 8.3 or 8.4.
 * The configuration file from Skosmos 2 should mostly still work, but there are a few changes, which are described [here](https://github.com/NatLibFi/Skosmos/pull/1804#issue-3359204060)
 * In addition to installing PHP dependencies with Composer, you will also have to install frontend dependencies using `npm install --omit=dev`. If you want development dependencies as well (e.g. Cypress), don't use the `--omit=dev` flag.
 * Any CSS customizations will need to be redone since the HTML structure of Skosmos 3 is completely different.
