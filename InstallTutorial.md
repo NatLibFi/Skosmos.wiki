@@ -62,7 +62,6 @@ The default Fuseki file system layout is mainly aimed at standalone installs. Ho
 
 * Fuseki code (the server distribution) goes into `/opt/fuseki`, as above (actually a symlink)
 * databases go under `/var/lib/fuseki`
-* log files go under `/var/log/fuseki`
 * configuration files go under `/etc/fuseki`
 
 This needs a bit of manual setting up but it's worth the effort in the long run.
@@ -73,20 +72,14 @@ $ cd /var/lib
 $ sudo mkdir -p fuseki/{backups,databases,system,system_files}
 $ sudo chown -R fuseki fuseki
 
-# create the log directories
-$ cd /var/log
-$ sudo mkdir fuseki
-$ sudo chown fuseki fuseki
-
 # create the configuration directories
 $ cd /etc
 $ sudo mkdir fuseki
 $ sudo chown fuseki fuseki
 
-# finally create symlinks for databases and logs within the configuration directory
+# create symlinks within the configuration directory where Fuseki expects them
 $ cd /etc/fuseki
 $ sudo ln -s /var/lib/fuseki/* .
-$ sudo ln -s /var/log/fuseki logs
 ```
 
 ## Make Fuseki start automatically at boot
@@ -122,7 +115,7 @@ Now we test that we can start Fuseki using the above systemd script and configur
 $ sudo systemctl start fuseki
 ```
 
-If everything worked fine, we can see that the Fuseki was started and is active (running) by running the command `sudo systemctl status fuseki`. If there are problems, you should check the log file `/var/log/fuseki/stderrout.log` or run `$ sudo journalctl -xe` for more details.
+If everything worked fine, we can see that the Fuseki was started and is active (running) by running the command `sudo systemctl status fuseki`. If there are problems, you should check the systemd log for the fuseki service using the command `sudo journalctl -u fuseki`, or run `sudo journalctl -xe` for more general details.
 
 ### Add Fuseki as a system service
 
