@@ -1,7 +1,8 @@
 Steps to perform a Skosmos 3 release:
 
-1. Make sure package dependencies are up to date and installable without any breakage: `php composer.phar self-update && php composer.phar update && npm install`
-1. In your own dev environment: Make sure you have the latest `main` branch. Update the Skosmos version number in `composer.json` to match the upcoming release (i.e. remove the `-dev` suffix) and commit this to the `main` branch (`git commit composer.json -m "set version 3.1 for release"`), create a new tag (`git tag v3.1`) and push both the commit and the tag to GitHub (`git push; git push --tags`)
+1. Check that we are ready for release: no open issues or PRs in the Milestone, all the recently closed issues/PR:s have been tagged with the Milestone (unless there is a good reason not to). 
+1. In your own dev environment: Make sure you have the latest `main` branch.  Make sure package dependencies are up to date and installable without any breakage: `php composer.phar self-update && php composer.phar update && npm install`
+1. Update the Skosmos version number in `composer.json` to match the upcoming release (i.e. remove the `-dev` suffix) and commit this to the `main` branch (`git commit composer.json -m "set version 3.1 for release"`), create a new tag (`git tag v3.1`) and push both the commit and the tag to GitHub (`git push; git push --tags`)
 1. Wait for GitHub Actions CI tests for the new tag/commit to complete, to make sure nothing is broken. Make sure that the build for the tag passes and pushes the Docker image to [Quay.io natlibfi/skosmos](https://quay.io/repository/natlibfi/skosmos?tab=tags&tag=latest).
 1. Create a new branch "v3.1-maintenance" and push it to GitHub
 1. Make a release using the [GitHub Releases](https://github.com/NatLibFi/Skosmos/releases) UI: Use the tag "v3.1", the previous release tag is "v3.0", the title is "Skosmos 3.1", enter the release notes (you can use the Generate release notes button for a starting point), and press Publish
