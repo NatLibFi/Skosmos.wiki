@@ -2,9 +2,9 @@ Skosmos is developed using an agile process, which means that plans for future r
 
 This page lists a number of high level goals. Actual development items are represented as GitHub issues and their development is planned and tracked through GitHub Project boards: the [Skosmos 3.0 Backlog](https://github.com/orgs/NatLibFi/projects/40) (for development of Skosmos 3) and the [NatLibFi Skosmos Backlog](https://github.com/orgs/NatLibFi/projects/41) (more general development, including bug fixes for Skosmos 2).
 
-# Roadmap for 2026 (DRAFT)
+# Roadmap for 2026
 
-Please note that during 2026, we will focus on getting our own use case, finto.fi, running on Skosmos 3.X. The work towards this goal can also benefit other users, of course, and we will continue to work for and with the community.
+Please note that during 2026, we will focus on getting our own installation of Skosmos, [Finto.fi](https://finto.fi), running on Skosmos 3.X. The work towards this goal can also benefit other users, of course, and we will continue to work for and with the wider Skosmos user community.
 
 ## Sprint 1 (January 2026)
 
@@ -12,14 +12,22 @@ Please note that during 2026, we will focus on getting our own use case, finto.f
   * Prepare the layout of finto.fi 
   * Plan an accessibility audit of finto.fi
   * Start to re-implement plugins/widgets for finto.fi 
+  * continue development of Skosmos 3 features (e.g. search facilities)
+* release Skosmos 3.1
 
 ## Sprint 2 (March 2026)
 
-* 
+* further work on Finto.fi layout and plugins
+* accessibility improvements
+* new features
+* release Skosmos 3.2
 
-## Sprint 3 (May 2026)
+## Sprint 3 (April 2026)
 
-* 
+* further work on Finto.fi layout and plugins
+* release Skosmos 3.3
+* possibly update Finto.fi to this version of Skosmos, if everything seems ready enough
 
+## Further sprints
 
-
+We will continue with further sprints in 2026, to be scheduled.
