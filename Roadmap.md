@@ -4,7 +4,7 @@ This page lists a number of high level goals. Actual development items are repre
 
 # Roadmap for 2026 (DRAFT)
 
-Please note that during 2026, we will focus on getting our own use case, finto.fi, running on Skosmos 3.X. The work towards this goal can also benefit other users, of course, and we will continue to work for and with the community
+Please note that during 2026, we will focus on getting our own use case, finto.fi, running on Skosmos 3.X. The work towards this goal can also benefit other users, of course, and we will continue to work for and with the community.
 
 ## Sprint 1 (January 2026)
 
