@@ -9,9 +9,9 @@ Please note that during 2026, we will focus on getting our own use case, finto.f
 ## Sprint 1 (January 2026)
 
 * We will start with the implementation of Skosmos 3 
- ** Prepare the layout of finto.fi 
- ** Plan an accessibility audit of finto.fi
- ** Start to re-implement plugins/widgets for finto.fi 
+  * Prepare the layout of finto.fi 
+  * Plan an accessibility audit of finto.fi
+  * Start to re-implement plugins/widgets for finto.fi 
 
 ## Sprint 2 (March 2026)
 
