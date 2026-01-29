@@ -1,10 +1,12 @@
-Skosmos is developed using an agile process, which means that plans for future releases are not set in stone but instead updated as the user needs and requirements evolve. Since January 2020, main development is done in sprints. Each sprint has a set of goals and a backlog of issues that the sprint tries to resolve. If the sprint is succesful, the result is released as a Skosmos release.
+Skosmos is developed using an agile process, which means that plans for future releases are not set in stone but instead updated as the user needs and requirements evolve. Since January 2020, main development is done in sprints. Each sprint has a set of goals and a backlog of issues that the sprint tries to resolve. If the sprint is successful, the result is released as a Skosmos release.
+
+Skosmos development is a part of basic operation of the National Library of Finland, which guarantees continuity for development and maintenance (see [service description](https://www.kansalliskirjasto.fi/en/services/skosmos)).
 
 This page lists a number of high level goals. Actual development items are represented as GitHub issues and their development is planned and tracked through GitHub Project boards: the [Skosmos 3.0 Backlog](https://github.com/orgs/NatLibFi/projects/40) (for development of Skosmos 3) and the [NatLibFi Skosmos Backlog](https://github.com/orgs/NatLibFi/projects/41) (more general development, including bug fixes for Skosmos 2).
 
 # Roadmap for 2026
 
-Please note that during 2026, we will focus on getting our own installation of Skosmos, [Finto.fi](https://finto.fi), running on Skosmos 3.X. The work towards this goal can also benefit other users, of course, and we will continue to work for and with the wider Skosmos user community.
+Please note that during 2026, we will focus on getting our own installation of Skosmos, [Finto.fi](https://finto.fi), running on Skosmos 3.X. The work towards this goal can also benefit other users, of course, and we will continue to work for and with the wider Skosmos user community. 
 
 ## Sprint 1 (January 2026)
 
