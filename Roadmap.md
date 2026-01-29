@@ -8,10 +8,10 @@ Please note that during 2026, we will focus on getting our own installation of S
 
 ## Sprint 1 (January 2026)
 
-* We will start with the implementation of Skosmos 3 into finto.fi
-  * Prepare the layout of finto.fi 
-  * Plan an accessibility audit of finto.fi
-  * Start to re-implement plugins/widgets for finto.fi 
+* We will start with the implementation of Skosmos 3 into Finto.fi
+  * Prepare the layout of Finto.fi 
+  * Plan an accessibility audit of Finto.fi
+  * Start to re-implement plugins/widgets for Finto.fi 
   * continue development of Skosmos 3 features (e.g. search facilities)
 * release Skosmos 3.1
 
