@@ -21,6 +21,10 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 3.0 to 3.1
+
+* Due to the [changes in CSS variables for colors](https://github.com/NatLibFi/Skosmos/pull/1913), custom stylesheets may need to be adjusted.
+
 ## From Skosmos 2.x to 3.0
 
 * The codebase has changed quite a lot, especially the frontend. You are probably better off making a new installation than trying to upgrade an existing installation. See the [[InstallTutorial]] for details on how to install Skosmos 3.
