@@ -6,6 +6,8 @@ Steps to perform a Skosmos 3 release:
 1. Wait for GitHub Actions CI tests for the new tag/commit to complete, to make sure nothing is broken. Make sure that the build for the tag passes and pushes the Docker image to [Quay.io natlibfi/skosmos](https://quay.io/repository/natlibfi/skosmos?tab=tags&tag=latest). If CI jobs fail due to transient issues, restart them until they pass.
 1. Create a new branch "v3.2-maintenance" and push it to GitHub
 1. Make a release using the [GitHub Releases](https://github.com/NatLibFi/Skosmos/releases) UI: Use the tag "v3.2", the previous release tag is "v3.1", the title is "Skosmos 3.2", enter the release notes (you can use the Generate release notes button for a starting point), and press Publish
+1. Update the Upgrading page with information about how to upgrade to the new release
+1. Update the InstallTutorial git clone command to checkout the new release branch
 1. Announce the release on [skosmos-users](https://groups.google.com/forum/#!forum/skosmos-users): copy the text from the GitHub release page into a new post
 1. In your own dev environment: Switch back to the "main" branch. Update the Skosmos version number in `composer.json` to the next expected version (with `-dev` suffix) and commit to the `main` branch: `git commit composer.json -m "mark the start of 3.3 development"`
 1. Push the commit to GitHub: `git push`
