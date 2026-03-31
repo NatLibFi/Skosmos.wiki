@@ -25,7 +25,7 @@ The global gonfiguration settings, usually set at the top of the `config.ttl` fi
 | skosmos:aboutDescription | optional | Description of the about page included in the HTML metadata, used for social media sharing and SEO. May be given in different languages using language tags. | (unset) |
 | skosmos:feedbackDescription | optional | Description of the feedback page included in the HTML metadata, used for social media sharing and SEO. May be given in different languages using language tags. | (unset) |
 | skosmos:baseHref | optional | Base URL of the installation, when running behind a [[ReverseProxy]] | (unset) |
-| skosmos:languages | optional | List of available user interface languages. | `( [ rdfs:label "en"; rdf:value "en_GB.utf8" ] )` |
+| skosmos:languages | optional | List of available user interface languages. | Skosmos 3.2+: `( [ rdfs:label "en"; rdf:value "en-GB" ] )` <br> Older: `( [ rdfs:label "en"; rdf:value "en_GB.utf8" ] )` |
 | skosmos:searchResultSize | optional | The number of search results to display per page | 20 |
 | skosmos:transitiveLimit | optional | How many items (maximum) to retrieve in transitive property queries. | 1000 |
 | skosmos:logCaughtExceptions | optional | Whether or not to log caught exceptions to the PHP error_log (usually Apache error.log). | `false` |
