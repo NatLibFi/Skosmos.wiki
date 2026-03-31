@@ -21,6 +21,10 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 3.1 to 3.2
+
+* The `skosmos:language` configuration in `config.ttl` has been changed: The `rdf:value` should now be a [IETF BCP47 language tag](https://en.wikipedia.org/wiki/IETF_language_tag) such as `en-GB` or `fi-FI`. However, normal POSIX style locale names (e.g. `en_US.utf8`) will continue to work; they will be converted to the corresponding BCP47 tag (e.g. `en-US`) on the fly.
+
 ## From Skosmos 3.0 to 3.1
 
 * Due to the [changes in CSS variables for colors](https://github.com/NatLibFi/Skosmos/pull/1913), custom stylesheets may need to be adjusted.
