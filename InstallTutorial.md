@@ -420,10 +420,10 @@ into
 ```
 
 ```
-// interface languages available, and the corresponding system locales (you may remove Finnish and Swedish)
+// interface languages available, and the corresponding BCP47 locales (you may remove Finnish and Swedish)
 :config skosmos:languages (
-    [ rdfs:label "en" ; rdf:value "en_GB.utf8" ]
-    [ rdfs:label "de" ; rdf:value "de_DE.utf8" ]
+    [ rdfs:label "en" ; rdf:value "en-GB" ]
+    [ rdfs:label "de" ; rdf:value "de-DE" ]
   ) .
 ```
 
