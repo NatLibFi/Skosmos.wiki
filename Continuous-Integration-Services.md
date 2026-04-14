@@ -10,14 +10,8 @@ _**New as of 2020-02**_ This service measures the coverage of unit and integrati
 ## Scrutinizer
 This service rates all new pushes/PRs and gives a numeric interpretation on the changes. It can also be used to track down possible bugs and introduced issues, whether they be informational, best practice violations or duplicated code, few to mention.
 
-## Codacy
-This service is aimed at automating code reviews. It reviews all code changes and reports found issues in the pull request chat log. Additionally, there exists a consolidated UI for inspecting the found issues.
-
-## Code Climate
+## Qlty
 This service gives a rough estimate on the maintainability of the codebase as well as reports the test coverage. Additionally, code issues can be looked upon in a faceted search, which is handy as there is a built-in support for multiple coding language (for Skosmos, this currently means css, js and php). Please see [.codeclimate.yml](https://github.com/NatLibFi/Skosmos/blob/main/.codeclimate.yml) for our configuration file.
-
-## Insight
-This service analyzes the codebase for quality control measures. As it is completely PHP focused software, it may provide very detailed information on the issues it encounters. However, one must constantly follow its output as it only keeps the last 5 analyzes.
 
 ## Sonarcloud
 _**New as of 2019-11**_ This service provides yet another view on the codebase and code quality control. As the pinpoints and power of services differ, this service may provide new insight and point to unfound code issues. Please see  	[.sonarcloud.properties](https://github.com/NatLibFi/Skosmos/blob/main/.sonarcloud.properties) for our configuration file.
