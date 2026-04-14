@@ -35,4 +35,4 @@ The latest Skosmos releases can be found on the [Releases](https://github.com/Na
 * [[Translation]] - how to translate Skosmos to your own language or fix existing translations
 * [[Unit and integration tests]] - how to run the unit tests
 * [[Cypress UI tests]] - how to run the Cypress end-to-end and accessibility tests
-* [[Continuous Integration services]]
+* [[Tools used in Skosmos development]]
