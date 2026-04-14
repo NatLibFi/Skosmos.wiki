@@ -12,6 +12,6 @@ This service rates all new pushes/PRs and gives a numeric interpretation on the 
 This service provides a view of the quality of the codebase and analyzes PRs.
 
 ## Qlty
-This service gives a rough estimate on the maintainability of the codebase.
+This service gives an estimate on the maintainability of the codebase.
 
 
