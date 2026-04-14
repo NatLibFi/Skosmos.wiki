@@ -22,7 +22,7 @@
   - [[Branches and Tags]]
   - [[Release Process]]
   - [[Translation]]
-  - [[Continuous Integration Services]]
+  - [[Tools used in Skosmos development]]
   - [[Unit and Integration Tests]]
   - [[Cypress UI tests]]
   - [[Cypress AXE accessibility testing]]
