@@ -9,7 +9,7 @@ This service measures the coverage of unit and integration tests.
 This service rates all new pushes/PRs and gives a numeric interpretation on the changes.
 
 ## Sonarcloud
-This service provides yet another view on the codebase and code quality control. 
+This service provides a view of the codebase and code quality control. 
 
 ## Qlty
 This service gives a rough estimate on the maintainability of the codebase.
