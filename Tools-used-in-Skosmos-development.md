@@ -3,8 +3,12 @@ We use many tools and services to support Skosmos development. The most up-to-da
 Here's a listing of tools we use:
 
 <table style="border-collapse: collapse; width: 100%;">
+  <colgroup>
+    <col width="200">
+    <col>
+  </colgroup>
   <tr style="min-width:400px;">
-    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;"><img height="60" alt="gh-actions" src="https://github.com/user-attachments/assets/afb97251-acf7-4c83-a0dc-86f439acc8e3" /></td>
+    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word "><img height="50" alt="gh-actions" src="https://github.com/user-attachments/assets/afb97251-acf7-4c83-a0dc-86f439acc8e3" /></td>
     <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">
 [GitHub Actions](https://github.com/features/actions) automates workflows for building, testing and validating code, helping streamline development processes (including running Cypress and PHPUnit tests).</td>
   </tr>
@@ -15,8 +19,8 @@ Here's a listing of tools we use:
     <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">[Quay.io](https://quay.io/) is a container registry that allows a developer team to store, manage and securely distribute container images (releases).</td>
   </tr>
   <tr>
-    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">
-<img height="50" src="https://github.com/user-attachments/assets/820b2e90-061c-40c3-8f6c-b3ddd2a2ee6c" >
+    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word; ">
+<img src="https://github.com/user-attachments/assets/820b2e90-061c-40c3-8f6c-b3ddd2a2ee6c" >
 </td>
     <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">[Lokalise](https://lokalise.com/) helps manage translations and localization workflows enabling efficient maintenance and updates of multilingual content in a centralized way.</td>
   </tr>
