@@ -42,7 +42,7 @@ Here's a listing of tools we use:
     <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">
 <img height="50" alt="sonar" src="https://github.com/user-attachments/assets/cb710e0c-4c07-41b0-a645-42cf20f00805" />
 </td>
-    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;"><a about="_blank" href="https://sonarcloud.io/">SonarCloud</a> analyzes code to help developrs identify bugs and vulnerabilities.</td>
+    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;"><a about="_blank" href="https://sonarcloud.io/">SonarCloud</a> analyzes code to help developers identify bugs and vulnerabilities.</td>
   </tr>
   <tr>
     <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">
