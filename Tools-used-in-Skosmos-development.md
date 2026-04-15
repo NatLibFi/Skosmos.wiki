@@ -12,7 +12,7 @@ Here's a listing of tools we use:
 <img height="50" alt="gh-actions" src="https://github.com/user-attachments/assets/ca875281-45ee-4414-a9b7-b37a03e89352" />
 </td>
     <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">
-<a about="_blank" href="https://github.com/features/actions">GitHub Actions</a> automates workflows for building, testing and validating code, helping streamline development processes (including running Cypress and PHPUnit tests).</td>
+<a about="_blank" href="https://github.com/features/actions">GitHub Actions</a> automates workflows for building, testing and validating code helping streamline development processes (including running Cypress and PHPUnit tests).</td>
   </tr>
   <tr>
     <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">
