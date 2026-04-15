@@ -12,43 +12,42 @@ Here's a listing of tools we use:
 <img height="50" alt="gh-actions" src="https://github.com/user-attachments/assets/ca875281-45ee-4414-a9b7-b37a03e89352" />
 </td>
     <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">
-[GitHub Actions](https://github.com/features/actions) automates workflows for building, testing and validating code, helping streamline development processes (including running Cypress and PHPUnit tests).</td>
+<a about="_blank" href="https://github.com/features/actions">GitHub Actions</a> automates workflows for building, testing and validating code, helping streamline development processes (including running Cypress and PHPUnit tests).</td>
   </tr>
   <tr>
     <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">
 <img height="50" alt="quayio" src="https://github.com/user-attachments/assets/fffe66d6-0685-4290-af9c-ff7ec6bcf97c" />
-
 </td>
-    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">[Quay.io](https://quay.io/) is a container registry that allows a developer team to store, manage and securely distribute container images (releases).</td>
+    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;"><a about="_blank" href="https://quay.io/">Quay.io</a> is a container registry that allows a developer team to store, manage and securely distribute container images (releases).</td>
   </tr>
   <tr>
     <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word; ">
 <img height="50" alt="lokalise" src="https://github.com/user-attachments/assets/368fe00d-c43c-4f30-b48a-df7f47038a0a" />
 </td>
-    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">[Lokalise](https://lokalise.com/) helps manage translations and localization workflows enabling efficient maintenance and updates of multilingual content in a centralized way.</td>
+    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;"><a about="_blank" href="https://lokalise.com/">Lokalise</a> helps manage translations and localization workflows enabling efficient maintenance and updates of multilingual content in a centralized way.</td>
   </tr>
   <tr>
     <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">
 <img height="50" alt="codecov" src="https://github.com/user-attachments/assets/a1525253-35ce-429f-a33d-deb5d95a604b" />
 </td>
-    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">[Codecov](https://about.codecov.io/) helps a developer team understand how well their tests (unit and integration tests) cover the codebase and highlights changes in coverage.</td>
+    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;"><a about="_blank" href="https://about.codecov.io/">Codecov</a> helps a developer team understand how well their tests (unit and integration tests) cover the codebase and highlights changes in coverage.</td>
   </tr>
   <tr>
     <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">
 <img height="50" alt="scrutinizer" src="https://github.com/user-attachments/assets/d41485c6-97d8-48fa-850f-b6a65d6f7d22" />
 </td>
-    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">[Scrutinizer](https://scrutinizer-ci.com/) analyzes code quality and provides numeric insights and recommendations to help a developer team maintain reliable code.</td>
+    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;"><a about="_blank" href="https://scrutinizer-ci.com/">Scrutinizer</a> analyzes code quality and provides numeric insights and recommendations to help a developer team maintain reliable code.</td>
   </tr>
   <tr>
     <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">
 <img height="50" alt="sonar" src="https://github.com/user-attachments/assets/cb710e0c-4c07-41b0-a645-42cf20f00805" />
 </td>
-    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">[SonarCloud](https://sonarcloud.io/) analyzes code to help developrs identify bugs and vulnerabilities.</td>
+    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;"><a about="_blank" href="https://sonarcloud.io/">SonarCloud</a> analyzes code to help developrs identify bugs and vulnerabilities.</td>
   </tr>
   <tr>
     <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">
 <img height="50" alt="qlty" src="https://github.com/user-attachments/assets/41f8e2d4-93ce-4a1d-b847-b4e45f5cb61b" />
 </td>
-    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">[Qlty](https://qlty.sh/) offers feedback on code quality and structure helping maintain a consistent codebase.</td>
+    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;"><a about="_blank" href="https://qlty.sh/">Qlty</a> offers feedback on code quality and structure helping maintain a consistent codebase.</td>
   </tr>
 </table>
