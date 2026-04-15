@@ -9,6 +9,8 @@ Skosmos-generated pages have predefined slots, usually `div` elements, for inser
 * `html-head`: the content will be inserted in the `head` element (useful for e.g. custom JavaScript)
 * `landing-top` and `landing-bottom`: the content will be added at the top/bottom of the landing page (before/after the main columns)
 * `landing-start` and `landing-end`: the content will be added inside the left (start) or right (column) of the landing page
+* `headerbar-top` and `headerbar-bottom`: the content will be added to the top/bottom of the header bar (with the vocabulary name) of all vocabulary specific pages
+* `main-content-top` and `main-content-bottom`: the content will be added to the top/bottom of the main content of all vocabulary specific pages
 
 # Overriding Skosmos templates
 
