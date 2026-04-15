@@ -12,19 +12,19 @@ Here's a listing of tools we use:
 <img height="50" alt="gh-actions" src="https://github.com/user-attachments/assets/ca875281-45ee-4414-a9b7-b37a03e89352" />
 </td>
     <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">
-<a about="_blank" href="https://github.com/features/actions">GitHub Actions</a> automates workflows for building, testing and validating code helping streamline development processes (including running Cypress and PHPUnit tests).</td>
+<a about="_blank" href="https://github.com/features/actions">GitHub Actions</a> automates workflows for building, testing and validating code helping streamline development processes (including running <a href="Cypress-UI-tests">Cypress UI tests</a> and <a href="Unit-and-integration-tests">PHPUnit tests</a>).</td>
   </tr>
   <tr>
     <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">
 <img height="50" alt="quayio" src="https://github.com/user-attachments/assets/fffe66d6-0685-4290-af9c-ff7ec6bcf97c" />
 </td>
-    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;"><a about="_blank" href="https://quay.io/">Quay.io</a> is a container registry that allows a developer team to store, manage and securely distribute container images (releases).</td>
+    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;"><a about="_blank" href="https://quay.io/">Quay.io</a> is a container registry that we use to distribute Docker container images of Skosmos releases.</td>
   </tr>
   <tr>
     <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word; ">
 <img height="50" alt="lokalise" src="https://github.com/user-attachments/assets/368fe00d-c43c-4f30-b48a-df7f47038a0a" />
 </td>
-    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;"><a about="_blank" href="https://lokalise.com/">Lokalise</a> helps manage translations and localization workflows enabling efficient maintenance and updates of multilingual content in a centralized way.</td>
+    <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;"><a about="_blank" href="https://lokalise.com/">Lokalise</a> helps manage UI translations enabling crowdsourced maintenance and updates of multilingual content in a centralized way.</td>
   </tr>
   <tr>
     <td style="padding: 2px; vertical-align: top; white-space: normal; word-break: break-word;">
