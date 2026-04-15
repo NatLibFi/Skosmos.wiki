@@ -4,7 +4,7 @@ Here's a listing of tools we use:
 
 <table style="border-collapse: collapse; width: 100%;">
   <colgroup>
-    <col width="200">
+    <col width="240">
     <col>
   </colgroup>
   <tr style="min-width:400px;">
