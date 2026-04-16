@@ -96,11 +96,14 @@ Use the `trans` filter to translate the message, e.g. `{{ "Hello world!" | trans
 2. Put the Vue component initialization inside a function body, so it can be initialized only after the translation service is ready
 3. Create a `computed` method for each message that needs to be translated, returning `$t("message to translate")`
 4. Use the computed method values within the Vue component
-5. Add a `waitForTranslationServiceXXX` method that calls the component initialization function (step 2) after the translation service is ready
+5. Add an `onTranslationReady(startXXXApp)` call that calls the initialization function (step 2) after the translation service is ready
 
 ### Plain JavaScript
 
-TBW
+1. Add a declaration that `$t` is a global function, e.g. `/* global $t */`
+2. Put the initialization code inside a function body, so it can be initialized only after the translation service is ready
+3. Use `$t("message to translate")` within your functions to get the translated message
+4. Add an `onTranslationReady(myInitializerFunction)` call that calls the initialization function (step 2) after the translation service is ready
 
 ### Special case: messages from variables
 
