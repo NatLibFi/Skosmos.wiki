@@ -87,6 +87,9 @@ backend default {
 }
 
 sub vcl_fetch {
+    # Strip Fuseki backend's no-store/no-cache headers to allow caching
+    unset beresp.http.Cache-Control;
+    unset beresp.http.Pragma;
     # store for a long time (1 week)
     set beresp.ttl = 1w;
     # always gzip before storing, to save space in the cache
