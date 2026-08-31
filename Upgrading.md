@@ -21,6 +21,10 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 3.3 to 3.4
+
+* The landing page DOM structure has been simplified, removing the two-column Bootstrap grid. You may have to adjust any landing page related customizations. If you need a multicolumn layout for the landing page, you can use a custom CSS file with CSS Grid rules.
+
 ## From Skosmos 3.2 to 3.3
 
 * There have been minor changes in CSS, mainly due to accessibility improvements. If you have customized CSS, you may have to adjust it.
