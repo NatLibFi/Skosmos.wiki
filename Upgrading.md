@@ -21,6 +21,10 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 3.4 to 3.5
+
+* There are quite a few accessibility improvements, many of which affect the DOM structure. In particular, heading levels H1/H2/H3 etc. have been adjusted for many page types. You may have to adjust any CSS customizations accordingly.
+
 ## From Skosmos 3.3 to 3.4
 
 * The landing page DOM structure has been simplified, removing the two-column Bootstrap grid. You may have to adjust any landing page related customizations. If you need a multicolumn layout for the landing page, you can use a custom CSS file with CSS Grid rules.
