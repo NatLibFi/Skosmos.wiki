@@ -359,7 +359,7 @@ $ sudo apt install git
 Then we can clone the Skosmos codebase from GitHub into `/srv/Skosmos`. We will use the maintenance branch for the latest 3.x release; the branch may contain bug fixes that were added after the release was made.
 
 ```sh
-$ git clone -b v3.4-maintenance https://github.com/NatLibFi/Skosmos.git /srv/Skosmos
+$ git clone -b v3.5-maintenance https://github.com/NatLibFi/Skosmos.git /srv/Skosmos
 ```
 
 After git has finished cloning the repository enter it and download and install Composer for managing the library dependencies.
