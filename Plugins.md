@@ -137,23 +137,23 @@ const VANILLA_JS_PLUGIN = {
   template: function () {
     return `<p id="vanilla-js-plugin-message">${ this.message }</p>`
   },
-  render: function() {
+  appendMountPoint: function () {
     // Check if the plugin already exists
     const existingPlugin = document.getElementById('vanilla-js-plugin')
     if (existingPlugin) {
       // Remove the existing plugin
       existingPlugin.remove()
     }
-
     // Create a new div for the plugin and add the template to it
     const newPlugin = document.createElement('div')
     newPlugin.id = 'vanilla-js-plugin'
-    newPlugin.innerHTML = this.template()
-
-    // Add the new plugin to the DOM
     document.getElementById('headerbar-bottom-slot').appendChild(newPlugin)
   },
-  remove: function() {
+  render: function () {
+    // Add the new plugin to the DOM
+    document.getElementById('vanilla-js-plugin').innerHTML = this.template()
+  },
+  remove: function () {
     // Remove the plugin if it exists
     const existingPlugin = document.getElementById('vanilla-js-plugin')
     if (existingPlugin) {
@@ -162,13 +162,13 @@ const VANILLA_JS_PLUGIN = {
   }
 }
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
   // Avoid polluting global namespace, or use meaningful and less likely to collide names
-  window.vanillaJSCallback = function(params) {
-    console.log('This is executed for each page, once loaded')
-
-    if (params.pageType == 'vocab-home') {
-      // Render plugin on the vocabulary home page
+  window.vanillaJSCallback = function (params) {
+    if (params.pageType === 'vocab-home') {
+      // Append plugin to DOM tree first to keep the plugin callback order instead of rendering order
+      VANILLA_JS_PLUGIN.appendMountPoint()
+      // Finally, render plugin on the concept page
       VANILLA_JS_PLUGIN.render()
     } else {
       // Remove plugin on any other page
@@ -224,9 +224,9 @@ Now we will go through each resource file used in this plugin. First, the JavaSc
 ```javascript
 const VUE_PLUGIN = {
   vueApp: null,
-  createVueApp: function() {
+  createVueApp: function () {
     return Vue.createApp({
-      data() {
+      data () {
         return {
           message: 'Vue plugin'
         }
@@ -234,7 +234,7 @@ const VUE_PLUGIN = {
       template: `<p id="vue-plugin-message">{{ message }}</p>`
     })
   },
-  render: function() {
+  appendMountPoint: function () {
     // Check if a mount point already exists
     const mountPoint = document.getElementById('vue-plugin')
     if (mountPoint) {
@@ -245,17 +245,17 @@ const VUE_PLUGIN = {
       // Remove the old mount point div
       mountPoint.remove()
     }
-
     // Create a new div for the Vue app
     const newMountPoint = document.createElement('div')
     newMountPoint.id = 'vue-plugin'
     document.getElementById('headerbar-bottom-slot').appendChild(newMountPoint)
-
+  },
+  render: function () {
     // Create a new Vue app instance and mount it to the new mount point
     this.vueApp = this.createVueApp()
     this.vueApp.mount('#vue-plugin')
   },
-  remove: function() {
+  remove: function () {
     // Unmount and remove the vue app if it exists
     if (this.vueApp) {
       this.vueApp.unmount()
@@ -264,11 +264,13 @@ const VUE_PLUGIN = {
   }
 }
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
   // Avoid polluting global namespace, or use meaningful and less likely to collide names
-  window.vueCallback = function(params) {
-    if (params.pageType == 'concept') {
-      // Render plugin on the concept page
+  window.vueCallback = function (params) {
+    if (params.pageType === 'concept') {
+      // Append plugin to DOM tree first to keep the plugin callback order instead of rendering order
+      VUE_PLUGIN.appendMountPoint()
+      // Finally, render plugin on the concept page
       VUE_PLUGIN.render()
     } else {
       // Remove plugin on any other page
