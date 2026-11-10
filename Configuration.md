@@ -42,6 +42,7 @@ The global gonfiguration settings, usually set at the top of the `config.ttl` fi
 | skosmos:feedbackHoneypotTime | optional | Customize the minimum time that needs to pass before the feedback form is submitted. Default value of 5 seconds should be fast enough for real users. | 5 |
 | skosmos:globalPlugins | optional | List of global [[Plugins]] to enable | `()` |
 | skosmos:rdfListItemsLimit | optional | Length limit for RDF lists. Lists longer than this will be truncated. | 1000 |
+| skosmos:changeListCutoffDays | optional | How far back in time to look in the New and Deprecated tab. Larger values can slow down the queries. This defaults to 365 days and can be overridden by vocabulary specific settings. | 365 |
 
 ## Namespace prefixes
 
@@ -101,6 +102,7 @@ skosmos:indexShowClass | optional | A property URI or an array of property URIs 
 skosmos:propertyLabelOverride | optional | Option for overriding the header labels displayed for concept properties in Skosmos concept info page. The object value is a blankNodePropertyList in the following format: `[ skosmos:property <property uri to be overridden> ; rdfs:label "Label override for this property"@UiLang ; rdfs:comment "New tooltip text"@UiLang ]` Can be used for overriding either the header label, or the tooltip text, or both. The special key `skosmos:foreignLabel` can be used to override the "In other languages" property label on the concept page. | (unset) |
 skosmos:sparqlDialect | optional | 'JenaText' or 'Generic' implementation used in the fuseki sparql endpoint | If not set, the global sparqlDialect setting will be used. |
 skosmos:useModifiedDate | optional | Boolean whether to use Last-Modified header information and send HTTP 304 responses for the browser for subsequent requests | false |
+| skosmos:changeListCutoffDays | optional | How far back in time to look in the New and Deprecated tab. Larger values can slow down the queries. When set, this overrides the global setting of the same name. | (unset) |
 
 In addition to vocabularies, the `config.ttl` file also contains a classification for the vocabularies expressed as SKOS. The categorization is used to group the vocabularies shown in the front page. Currently, only a flat list of categories is supported. Each category should be a skos:Concept and should have a `skos:prefLabel` property in all the UI languages configued for Skosmos.
 
