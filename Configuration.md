@@ -42,7 +42,7 @@ The global gonfiguration settings, usually set at the top of the `config.ttl` fi
 | skosmos:feedbackHoneypotTime | optional | Customize the minimum time that needs to pass before the feedback form is submitted. Default value of 5 seconds should be fast enough for real users. | 5 |
 | skosmos:globalPlugins | optional | List of global [[Plugins]] to enable | `()` |
 | skosmos:rdfListItemsLimit | optional | Length limit for RDF lists. Lists longer than this will be truncated. | 1000 |
-| skosmos:changeListCutoffDays | optional | How far back in time to look in the New and Deprecated tab. Larger values can slow down the queries. This defaults to 365 days and can be overridden by vocabulary specific settings. | 365 |
+| skosmos:changeListCutoffDays | optional | How far back in time to look in the New and Deprecated tab. Larger values can slow down the queries. Setting this to 0 disables the cutoff. This defaults to 365 days and can be overridden by vocabulary specific settings. | 365 |
 
 ## Namespace prefixes
 
