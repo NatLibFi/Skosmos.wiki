@@ -41,6 +41,7 @@ The global gonfiguration settings, usually set at the top of the `config.ttl` fi
 | skosmos:feedbackHoneypotEnabled | optional | Whether to include a more advanced honeypot in the feedback form. Should help with spam bots. Can be disabled in case of problems. | `true` |
 | skosmos:feedbackHoneypotTime | optional | Customize the minimum time that needs to pass before the feedback form is submitted. Default value of 5 seconds should be fast enough for real users. | 5 |
 | skosmos:globalPlugins | optional | List of global [[Plugins]] to enable | `()` |
+| skosmos:rdfListItemsLimit | optional | Length limit for RDF lists. Lists longer than this will be truncated. | 1000 |
 
 ## Namespace prefixes
 
