@@ -83,7 +83,7 @@ skosmos:propertyOrder | optional | Set the order of properties on the concept an
 skosmos:searchByNotation | optional | When set to true the scope of the search includes skos:notation codess in this vocabulary. N.B. The values of the notation property should be indexed in jena text if the global SPARQL dialect is set as "JenaText" | false |
 skosmos:shortName | optional | Short name for the vocabulary, to display in the UI when there's not enough room for the full name. | Derived from the localname of the URI |
 skosmos:showAlphabeticalIndex | optional | Set to false if you want to hide the alphabetical index tab from the sidebar. | true |
-skosmos:showDeprecatedChanges | optional | When set to true, shows deprecated concepts in the newest concepts sidebar tab. Requires skosmos:showChangeList set to true in order to show the newest concepts tab. (New in 2.13) | false |
+skosmos:showDeprecatedChanges | optional | When set to true, shows deprecated concepts in the `changes` sidebar tab. | false |
 skosmos:showDeprecated | optional | Set to true if you want deprecated concepts to be shown in alphabetical listing, hierarchical tree and full-text search results. See [the data model page](https://github.com/NatLibFi/Skosmos/wiki/Data-Model#deprecated-concepts) for more information. | false |
 skosmos:showNotation | optional | Set to false if you do not want Skosmos to show notation codes (skos:notation) alongside concept labels. | true |
 skosmos:showNotationAsProperty | optional | Set to false if you do not want Skosmos to show notation codes (skos:notation) and its optional datatype label in the properties on the concept page. | true |
