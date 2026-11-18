@@ -21,6 +21,10 @@ The normal upgrade procedure is:
 
 # Version specific notes
 
+## From Skosmos 3.5 to 3.6
+
+* There are some new [configuration](https://github.com/NatLibFi/Skosmos/wiki/Configuration) options: `skosmos:changeListCutoffDays` to control how far back in time to look in the New and Deprecated tab, and `skosmos:resultDistinguisher` to show distinguishing information in the autocomplete field for concepts with the same prefLabel.
+
 ## From Skosmos 3.4 to 3.5
 
 * There are quite a few accessibility improvements, many of which affect the DOM structure. In particular, heading levels H1/H2/H3 etc. have been adjusted for many page types. You may have to adjust any CSS customizations accordingly.
