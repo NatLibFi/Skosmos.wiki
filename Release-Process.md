@@ -1,4 +1,4 @@
-Steps to perform a Skosmos 3 release:
+## Steps to perform a minor release:
 
 1. Check that we are ready for release: no open issues or PRs in the Milestone, all the recently closed issues/PR:s have been tagged with the Milestone (unless there is a good reason not to). All tests must pass under CI.
 1. In your own dev environment: Make sure you have the latest `main` branch.  Make sure package dependencies are up to date and installable without any breakage: `php composer.phar self-update && php composer.phar update && npm install`
@@ -17,7 +17,7 @@ Steps to perform a Skosmos 3 release:
 1. Adjust issues and PRs: search for open issues and PRs tagged with the closed milestone and move them to the next one (or some other future milestone)
 1. In this document, change the version numbers for the next release
 
-Steps to perform a patch release:
+## Steps to perform a patch release:
 
 1. Fix any bugs first on the `main` branch using the normal PR/merge process.
 1. When a bugfix is ready in `main`, copy it to the current `v3.x-maintenance` branch using `git cherry-pick`. In practice: switch to the maintenance branch and run `git cherry-pick -x <commit-id>` for each commit that was included in the PR. (There are easier ways but this one is the most obvious method. You may want to skip or adjust some commits.)
